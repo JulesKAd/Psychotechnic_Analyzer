@@ -55,7 +55,7 @@
     /* SIDEBAR */
     .sidebar { width: 260px; background: var(--bg-sidebar); border-right: 1px solid var(--border); padding: 24px; display: flex; flex-direction: column; z-index: 20; }
     .brand { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; color: var(--primary); margin-bottom: 40px; }
-    .nav-links { list-style: none; padding: 0; margin: 0; flex: 1; }
+    .nav-links { list-style: none; padding: 0; margin: 0; flex: 1; overflow-y: auto; }
     .nav-item { margin-bottom: 8px; }
     .nav-btn { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; color: var(--text-muted); text-decoration: none; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
     .nav-btn:hover { background: rgba(79, 70, 229, 0.05); color: var(--primary); }
@@ -144,14 +144,43 @@
     .modal-close { position: absolute; top: 20px; right: 20px; background: transparent; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
     .modal-close:hover { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
 
+    /* TIER LIST */
+    .tierlist-section { margin-top: 30px; }
+    .tierlist-section h3 { font-size: 16px; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .tierlist-unranked { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; background: var(--bg-body); border: 1px dashed var(--border); border-radius: 12px; min-height: 52px; margin-bottom: 18px; transition: background 0.2s; }
+    .tierlist-unranked.drag-over { background: rgba(79, 70, 229, 0.07); border-color: var(--primary); }
+    .tier-row { display: flex; align-items: stretch; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 8px; }
+    .tier-label { width: 52px; min-width: 52px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; letter-spacing: 1px; flex-shrink: 0; }
+    .tier-label.s { background: #ef4444; color: white; }
+    .tier-label.a { background: #f97316; color: white; }
+    .tier-label.b { background: #eab308; color: #1e293b; }
+    .tier-label.c { background: #10b981; color: white; }
+    .tier-label.d { background: #3b82f6; color: white; }
+    .tier-drop { flex: 1; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; background: var(--bg-card); min-height: 52px; transition: background 0.2s; align-content: flex-start; }
+    .tier-drop.drag-over { background: rgba(79, 70, 229, 0.07); }
+    .tier-chip { padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; background: rgba(79, 70, 229, 0.12); color: var(--primary); border: 1px solid rgba(79, 70, 229, 0.2); cursor: grab; user-select: none; display: flex; align-items: center; gap: 6px; transition: transform 0.15s, box-shadow 0.15s; white-space: nowrap; }
+    .tier-chip:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(79,70,229,0.2); }
+    .tier-chip.dragging { opacity: 0.4; cursor: grabbing; }
+    .tierlist-hint { font-size: 12px; color: var(--text-muted); margin-bottom: 15px; display: flex; align-items: center; gap: 6px; }
+
+    /* EXAM MODE SPECIFICS */
+    .exam-timer-display { font-size: 48px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: center; color: var(--primary); background: rgba(79, 70, 229, 0.1); padding: 20px; border-radius: var(--radius); margin-bottom: 25px; border: 2px dashed var(--primary); }
+    .exam-timer-display.danger { color: var(--danger); background: rgba(239, 68, 68, 0.1); border-color: var(--danger); }
+    .exam-tests-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 25px; }
+    .exam-test-item { background: var(--bg-body); padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .exam-test-item .num { background: var(--primary); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+    .rank-meter-bg { background: var(--bg-body); height: 20px; border-radius: 10px; width: 100%; position: relative; overflow: hidden; border: 1px solid var(--border); margin: 15px 0; }
+    .rank-meter-fill { height: 100%; background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981); position: absolute; top:0; left:0; width: 100%; opacity: 0.5;}
+    .rank-marker { position: absolute; top: -5px; bottom: -5px; width: 4px; background: var(--text-main); border-radius: 2px; box-shadow: 0 0 5px rgba(0,0,0,0.5); z-index: 10; transition: left 1s ease-out;}
+
     /* MOBILE ADAPTATION */
     @media (max-width: 768px) {
       .app-shell { flex-direction: column; }
-      .sidebar { position: fixed; bottom: 0; left: 0; width: 100%; height: auto; border-right: none; border-top: 1px solid var(--border); flex-direction: row; padding: 10px 10px; justify-content: space-between; background: var(--bg-card); box-shadow: 0 -4px 20px rgba(0,0,0,0.1); }
+      .sidebar { position: fixed; bottom: 0; left: 0; width: 100%; height: auto; border-right: none; border-top: 1px solid var(--border); flex-direction: row; padding: 10px 10px; justify-content: space-between; background: var(--bg-card); box-shadow: 0 -4px 20px rgba(0,0,0,0.1); overflow-y: visible; overflow-x: auto; gap: 10px; z-index: 100; }
       .brand { display: none; }
-      .nav-links { display: flex; justify-content: space-around; width: 100%; }
+      .nav-links { display: flex; width: max-content; }
       .nav-item { margin: 0; }
-      .nav-btn { flex-direction: column; gap: 4px; padding: 6px; font-size: 10px; border-radius: 8px; text-align: center; min-width: 60px;}
+      .nav-btn { flex-direction: column; gap: 4px; padding: 6px; font-size: 10px; border-radius: 8px; text-align: center; min-width: 70px;}
       .nav-btn i { font-size: 20px; }
       .nav-text { font-size: 10px; }
       
@@ -194,6 +223,11 @@
         </a>
       </li>
       <li class="nav-item">
+        <a onclick="switchTab('exam')" id="nav-exam" class="nav-btn">
+          <i class="ph ph-graduation-cap"></i> <span class="nav-text">Examens</span>
+        </a>
+      </li>
+      <li class="nav-item">
         <a onclick="switchTab('settings')" id="nav-settings" class="nav-btn">
           <i class="ph ph-gear"></i> <span class="nav-text">Réglages</span>
         </a>
@@ -212,7 +246,7 @@
     
     <!-- HEADER MOBILE -->
     <div class="header-mobile">
-      <h1>Dashboard</h1>
+      <h1 id="mobileHeaderTitle">Dashboard</h1>
       <button onclick="toggleTheme()" class="btn btn-ghost" style="padding: 8px;">
         <i class="ph ph-moon" style="font-size: 20px;"></i>
       </button>
@@ -359,6 +393,52 @@
         </p>
       </div>
 
+      <!-- TIER LIST -->
+      <div class="card tierlist-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+          <h3 style="font-size: 16px; display: flex; align-items: center; gap: 8px; margin: 0;">
+            <i class="ph-fill ph-medal" style="color: var(--warning)"></i> Tier List — Mon ressenti
+          </h3>
+          <button class="btn btn-ghost" style="font-size: 12px; padding: 6px 12px;" onclick="resetTierList()" title="Remettre tous les tests en non classé">
+            <i class="ph ph-arrow-counter-clockwise"></i> <span class="desktop-only">Réinitialiser</span>
+          </button>
+        </div>
+        <p class="tierlist-hint">
+          <i class="ph ph-arrows-out-cardinal"></i>
+          Glissez-déposez vos tests dans les tiers selon votre ressenti. Sauvegarde automatique.
+        </p>
+
+        <!-- Pool non classé -->
+        <div style="margin-bottom: 6px; font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Non classés</div>
+        <div id="tierlist-unranked" class="tierlist-unranked" ondragover="tlDragOver(event, this)" ondragleave="tlDragLeave(this)" ondrop="tlDrop(event, 'unranked')">
+          <span id="tierlist-empty-hint" style="font-size: 13px; color: var(--text-muted); align-self: center;">Aucun test à classer — ajoutez des scores pour commencer.</span>
+        </div>
+
+        <!-- Tiers S → D -->
+        <div id="tierlist-rows">
+          <div class="tier-row">
+            <div class="tier-label s">S</div>
+            <div class="tier-drop" id="tier-s" ondragover="tlDragOver(event, this)" ondragleave="tlDragLeave(this)" ondrop="tlDrop(event, 's')"></div>
+          </div>
+          <div class="tier-row">
+            <div class="tier-label a">A</div>
+            <div class="tier-drop" id="tier-a" ondragover="tlDragOver(event, this)" ondragleave="tlDragLeave(this)" ondrop="tlDrop(event, 'a')"></div>
+          </div>
+          <div class="tier-row">
+            <div class="tier-label b">B</div>
+            <div class="tier-drop" id="tier-b" ondragover="tlDragOver(event, this)" ondragleave="tlDragLeave(this)" ondrop="tlDrop(event, 'b')"></div>
+          </div>
+          <div class="tier-row">
+            <div class="tier-label c">C</div>
+            <div class="tier-drop" id="tier-c" ondragover="tlDragOver(event, this)" ondragleave="tlDragLeave(this)" ondrop="tlDrop(event, 'c')"></div>
+          </div>
+          <div class="tier-row">
+            <div class="tier-label d">D</div>
+            <div class="tier-drop" id="tier-d" ondragover="tlDragOver(event, this)" ondragleave="tlDragLeave(this)" ondrop="tlDrop(event, 'd')"></div>
+          </div>
+        </div>
+      </div>
+
     </div>
 
     <!-- VIEW: ANALYTICS -->
@@ -481,6 +561,159 @@
         </div>
       </div>
     </div>
+
+    <!-- VIEW: EXAM (NOUVEAU) -->
+    <div id="view-exam" class="section">
+      
+      <!-- ETAT 0: LANDING & HISTORY -->
+      <div id="exam-landing">
+         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:15px;">
+            <h1 style="margin:0;">Mode Examen Intelligent</h1>
+            <button class="btn btn-primary" onclick="startExam()">
+              <i class="ph-bold ph-play"></i> Lancer un examen (1h30)
+            </button>
+         </div>
+         
+         <div class="card" style="border-left: 4px solid var(--primary);">
+            <p class="text-muted" style="margin:0; line-height: 1.5; font-size: 14px;">
+               Ce mode vous propose 12 exercices aléatoires (parmi vos tests connus) à réaliser d'affilée. Vous disposez de 90 minutes. À la fin, importez votre fichier de scores pour découvrir votre moyenne, votre classement sur 4000 candidats et l'estimation de votre réussite aux sélections (critères AF PSY0).
+            </p>
+         </div>
+
+         <h3>Historique de vos examens blancs</h3>
+         <div class="card" style="padding:0; overflow:hidden;">
+           <div class="table-container">
+             <table id="examHistoryTable">
+               <thead>
+                 <tr>
+                   <th>Date</th>
+                   <th>Tests Réussis</th>
+                   <th>Moyenne Stanine</th>
+                   <th>Classement Prédit</th>
+                   <th>Résultat</th>
+                   <th>Action</th>
+                 </tr>
+               </thead>
+               <tbody></tbody>
+             </table>
+           </div>
+         </div>
+      </div>
+
+      <!-- ETAT 1: EXAMEN EN COURS -->
+      <div id="exam-active" style="display:none;">
+         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
+           <h1 style="margin:0; display:flex; align-items:center; gap:10px;"><span style="display:inline-block; width:12px; height:12px; background:var(--danger); border-radius:50%; animation: pulse 2s infinite;"></span> Examen en cours</h1>
+           <button class="btn btn-danger" onclick="cancelExam()"><i class="ph-bold ph-x"></i> Abandonner</button>
+         </div>
+         
+         <div class="exam-timer-display" id="exam-timer">01:30:00</div>
+
+         <div class="card">
+            <h3>Programme de l'examen (Ordre suggéré)</h3>
+            <p class="text-muted" style="font-size:14px; margin-bottom: 20px;">Allez sur Pilotest, réalisez ces exercices, puis téléchargez votre CSV. Le système vérifiera l'horodatage pour s'assurer que vous les avez bien faits dans le temps imparti.</p>
+            <div class="exam-tests-grid" id="exam-tests-list"></div>
+         </div>
+
+         <div class="card" style="border-left: 4px solid var(--success); text-align: center; padding: 40px 20px;">
+             <h3><i class="ph-bold ph-upload-simple" style="color:var(--success); font-size: 24px; margin-bottom: 10px; display: block;"></i> Examen terminé ? Importez vos résultats</h3>
+             <p class="text-muted" style="margin-bottom:20px; font-size:14px; max-width: 500px; margin-left: auto; margin-right: auto;">
+                Importez le fichier CSV de vos scores Pilotest. Nous analyserons les 12 exercices demandés réalisés.
+             </p>
+             <button class="btn btn-primary" onclick="document.getElementById('examCsvFile').click();" style="font-size: 16px; padding: 12px 24px;">
+                Sélectionner le fichier CSV
+             </button>
+             <input type="file" id="examCsvFile" accept=".csv" style="display:none" />
+         </div>
+      </div>
+
+      <!-- ETAT 2: VALIDATION EXAMEN -->
+      <div id="exam-validation" style="display:none;">
+         <h1 style="margin-bottom: 5px;">Validation de l'examen</h1>
+         <p class="text-muted" style="margin-bottom: 20px;">Vérification des exercices trouvés dans le fichier (réalisés pendant l'examen).</p>
+         
+         <div class="card" style="padding:0; overflow:hidden; margin-bottom: 20px;">
+           <div class="table-container">
+             <table id="examValidationTable">
+               <thead>
+                 <tr>
+                   <th>#</th>
+                   <th>Exercice demandé</th>
+                   <th>Statut</th>
+                   <th>Score trouvé</th>
+                   <th>Stanine</th>
+                 </tr>
+               </thead>
+               <tbody></tbody>
+             </table>
+           </div>
+         </div>
+
+         <div id="exam-validation-alert" style="padding: 15px; border-radius: 8px; margin-bottom: 20px; background: rgba(245, 158, 11, 0.1); border: 1px solid var(--warning); color: var(--warning); display: none; font-weight: 600;">
+            <i class="ph-bold ph-warning"></i> Attention, certains exercices sont manquants ou ont été réalisés hors délai. Ils compteront pour un score de 0 (Stanine 1).
+         </div>
+
+         <div style="display:flex; gap: 15px;">
+            <button class="btn btn-primary" onclick="confirmExamValidation()">Valider et voir les résultats</button>
+            <button class="btn btn-ghost" onclick="cancelExam()">Annuler l'examen</button>
+         </div>
+      </div>
+
+      <!-- ETAT 3: RESULTAT EXAMEN -->
+      <div id="exam-result" style="display:none;">
+         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 25px;">
+            <div>
+               <h1 style="margin-bottom: 5px;">Bilan des Sélections PSY0</h1>
+               <div class="text-muted" id="res-exam-date"></div>
+            </div>
+            <button class="btn btn-ghost" onclick="closeExamResult()"><i class="ph-bold ph-arrow-left"></i> Retour aux examens</button>
+         </div>
+
+         <div class="card" id="res-exam-status-card" style="border-left: 6px solid var(--text-main); text-align: center; padding: 30px;">
+            <h2 id="res-exam-status" style="font-size: 28px; font-weight: 800; margin-bottom: 10px;">En attente</h2>
+            <p id="res-exam-message" style="font-size: 15px; color: var(--text-muted); max-width: 600px; margin: 0 auto;"></p>
+         </div>
+
+         <div class="grid-dashboard">
+            <div class="kpi-card">
+               <div class="kpi-label">Moyenne Stanines</div>
+               <div class="kpi-val" id="res-exam-avg-st">0.0</div>
+            </div>
+            <div class="kpi-card">
+               <div class="kpi-label">Moyenne Scores</div>
+               <div class="kpi-val" id="res-exam-avg-score">0%</div>
+            </div>
+            <div class="kpi-card" style="grid-column: span 2;">
+               <div class="kpi-label">Estimation du Rang (sur 4000 candidats)</div>
+               <div class="kpi-val" id="res-exam-rank">0</div>
+               <div class="rank-meter-bg">
+                  <div class="rank-meter-fill"></div>
+                  <div class="rank-marker" id="res-exam-rank-marker" style="left: 0%;"></div>
+               </div>
+               <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); font-weight:600;">
+                  <span>1er</span><span>2000e</span><span>4000e</span>
+               </div>
+            </div>
+         </div>
+
+         <h3>Détail de l'épreuve</h3>
+         <div class="card" style="padding:0; overflow:hidden;">
+           <div class="table-container">
+             <table id="examResultTable">
+               <thead>
+                 <tr>
+                   <th>Exercice</th>
+                   <th>Score</th>
+                   <th>Stanine Vraie</th>
+                 </tr>
+               </thead>
+               <tbody></tbody>
+             </table>
+           </div>
+         </div>
+      </div>
+    </div>
+    <!-- END VIEW: EXAM -->
 
     <!-- VIEW: SETTINGS -->
     <div id="view-settings" class="section">
@@ -608,13 +841,25 @@
     </div>
 
     <!-- MODAL ASTUCE -->
-    <div id="astuceModal" class="modal-overlay" onclick="if(event.target === this) closeAstuceModal()">
+    <div id="astuceModal" class="modal-overlay" onclick="if(event.target === this) window.closeAstuceModal()">
       <div class="modal-content">
-        <button class="modal-close" onclick="closeAstuceModal()"><i class="ph ph-x"></i></button>
+        <button class="modal-close" onclick="window.closeAstuceModal()"><i class="ph ph-x"></i></button>
         <h2 id="modalTitle" style="color:var(--text-main); display:flex; align-items:center; gap:10px; margin-bottom: 20px; font-size: 24px;">
           <i class="ph-fill ph-lightbulb" style="color:var(--warning)"></i> <span id="modalTitleText"></span>
         </h2>
         <div id="modalContentText" style="white-space: pre-wrap; line-height: 1.7; font-size: 16px; color: var(--text-main);"></div>
+      </div>
+    </div>
+
+    <!-- CUSTOM DIALOG MODAL -->
+    <div id="customDialogOverlay" class="modal-overlay" style="z-index: 10000; align-items: center; justify-content: center;">
+      <div class="modal-content" style="max-width: 400px; text-align: center; padding: 30px;">
+        <i id="customDialogIcon" class="ph-fill ph-warning-circle" style="font-size: 48px; color: var(--warning); margin-bottom: 15px;"></i>
+        <h3 id="customDialogMessage" style="font-size: 16px; margin-bottom: 25px; line-height: 1.5; color: var(--text-main); font-weight: 600;"></h3>
+        <div style="display: flex; gap: 10px; justify-content: center;">
+          <button class="btn btn-ghost" id="customDialogCancelBtn" onclick="window.closeCustomDialog()">Annuler</button>
+          <button class="btn btn-primary" id="customDialogConfirmBtn">Confirmer</button>
+        </div>
       </div>
     </div>
 
@@ -635,6 +880,8 @@ const BACKUP_KEY = 'pilotest_db_backup_v1';
 const CATEGORIES_KEY = 'pilotest_categories_v1';
 const PSY_DATES_KEY = 'pilotest_psy_dates_v1'; 
 const RECENT_LIMIT_KEY = 'pilotest_recent_limit_v1';
+const EXAMS_KEY = 'pilotest_exams_v1';
+const EXAM_STATE_KEY = 'pilotest_current_exam_v1';
 
 let DB = [];
 let ETALONNAGE = {};
@@ -643,11 +890,61 @@ let CATEGORIES = [];
 let chartInstances = {};
 let PSY_DATES = { psy0: '', psy1: '' }; 
 let RECENT_LIMIT = 0; // 0 = All
+let EXAMS = [];
+let CURRENT_EXAM = null; // { startTime: ms, tests: [string] }
+let PENDING_EXAM_RESULTS = null; 
+
+// Style dynamique animation
+const styleEl = document.createElement('style');
+styleEl.innerHTML = `@keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }`;
+document.head.appendChild(styleEl);
+
+/**
+ * CUSTOM DIALOGS (Remplace alert et confirm natifs)
+ */
+let dialogCallback = null;
+
+window.customConfirm = function(message, callback) {
+    document.getElementById('customDialogMessage').innerText = message;
+    document.getElementById('customDialogIcon').className = "ph-fill ph-warning-circle";
+    document.getElementById('customDialogIcon').style.color = "var(--warning)";
+    document.getElementById('customDialogCancelBtn').style.display = 'block';
+    document.getElementById('customDialogConfirmBtn').innerText = 'Confirmer';
+    dialogCallback = callback;
+    
+    const modal = document.getElementById('customDialogOverlay');
+    modal.style.display = 'flex';
+    setTimeout(() => modal.classList.add('active'), 10);
+};
+
+window.customAlert = function(message) {
+    document.getElementById('customDialogMessage').innerText = message;
+    document.getElementById('customDialogIcon').className = "ph-fill ph-info";
+    document.getElementById('customDialogIcon').style.color = "var(--info)";
+    document.getElementById('customDialogCancelBtn').style.display = 'none';
+    document.getElementById('customDialogConfirmBtn').innerText = 'OK';
+    dialogCallback = null;
+    
+    const modal = document.getElementById('customDialogOverlay');
+    modal.style.display = 'flex';
+    setTimeout(() => modal.classList.add('active'), 10);
+};
+
+window.closeCustomDialog = function() {
+    const modal = document.getElementById('customDialogOverlay');
+    modal.classList.remove('active');
+    setTimeout(() => modal.style.display = 'none', 300);
+};
+
+document.getElementById('customDialogConfirmBtn').onclick = function() {
+    if (dialogCallback) dialogCallback();
+    window.closeCustomDialog();
+};
 
 /**
  * INITIALIZATION & SANITIZATION
  */
-function init() {
+window.init = function() {
   const storedDB = localStorage.getItem(DB_KEY);
   if (storedDB) { 
     try { 
@@ -659,7 +956,7 @@ function init() {
           if (typeof e.score !== 'number' || isNaN(e.score) || e.score < 0 || e.score > 100) return false;
           return true;
       });
-      if (DB.length !== rawDB.length) saveDB();
+      if (DB.length !== rawDB.length) window.saveDB();
     } catch (e) { DB=[]; } 
   }
   
@@ -681,46 +978,48 @@ function init() {
   document.getElementById('datePsy0').value = PSY_DATES.psy0 || '';
   document.getElementById('datePsy1').value = PSY_DATES.psy1 || '';
 
+  const storedExams = localStorage.getItem(EXAMS_KEY);
+  if(storedExams) { try { EXAMS = JSON.parse(storedExams); } catch(e) { EXAMS=[]; } }
+
+  const storedCurExam = localStorage.getItem(EXAM_STATE_KEY);
+  if(storedCurExam) { try { CURRENT_EXAM = JSON.parse(storedCurExam); } catch(e) { CURRENT_EXAM=null; } }
+
   document.getElementById('inputDate').valueAsDate = new Date();
   document.getElementById('currentDateDisplay').innerText = dayjs().format('DD MMMM YYYY');
 
   document.getElementById('btnImport').onclick = () => document.getElementById('csvFile').click();
-  document.getElementById('btnRestore').onclick = restoreBackup;
-  document.getElementById('btnReset').onclick = resetDB;
-  document.getElementById('btnExport').onclick = exportCSV;
+  document.getElementById('btnRestore').onclick = window.restoreBackup;
+  document.getElementById('btnReset').onclick = window.resetDB;
+  document.getElementById('btnExport').onclick = window.exportCSV;
   
-  // NOUVEAU: Import/Export des Paramètres
   document.getElementById('btnImportSettings').onclick = () => document.getElementById('jsonFile').click();
-  document.getElementById('btnExportSettings').onclick = exportSettings;
+  document.getElementById('btnExportSettings').onclick = window.exportSettings;
 
-  document.getElementById('testSelector').onchange = updateDetailCharts;
-  document.getElementById('tableSearch').onkeyup = filterTable;
+  document.getElementById('testSelector').onchange = window.updateDetailCharts;
+  document.getElementById('tableSearch').onkeyup = window.filterTable;
   
-  document.getElementById('themeToggle').onclick = toggleTheme;
+  document.getElementById('themeToggle').onclick = window.toggleTheme;
   const savedTheme = localStorage.getItem('theme') || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
-  updateThemeIcon(savedTheme);
+  window.updateThemeIcon(savedTheme);
 
-  checkBackupAvailability();
-  updateUI();
+  window.checkBackupAvailability();
+  window.updateUI();
+  window.updateExamUI();
   
   window.addEventListener('resize', () => {
      clearTimeout(window.resizeTimer);
-     window.resizeTimer = setTimeout(updateGlobalCharts, 200);
+     window.resizeTimer = setTimeout(window.updateGlobalCharts, 200);
   });
-}
+
+  setInterval(window.updateExamTimer, 1000);
+};
 
 /**
  * PARAMETERS EXPORT / IMPORT (JSON)
  */
-function exportSettings() {
-    const config = {
-        etalonnage: ETALONNAGE,
-        astuces: ASTUCES,
-        categories: CATEGORIES,
-        psyDates: PSY_DATES,
-        recentLimit: RECENT_LIMIT
-    };
+window.exportSettings = function() {
+    const config = { etalonnage: ETALONNAGE, astuces: ASTUCES, categories: CATEGORIES, psyDates: PSY_DATES, recentLimit: RECENT_LIMIT };
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(config, null, 2));
     const a = document.createElement("a");
     a.setAttribute("href", dataStr);
@@ -728,42 +1027,21 @@ function exportSettings() {
     document.body.appendChild(a);
     a.click();
     a.remove();
-}
+};
 
 document.getElementById('jsonFile').addEventListener('change', function(e) {
     const file = e.target.files[0];
     if (!file) return;
-    
     const reader = new FileReader();
     reader.onload = function(evt) {
         try {
             const config = JSON.parse(evt.target.result);
-            
-            if (config.etalonnage) {
-                ETALONNAGE = config.etalonnage;
-                localStorage.setItem(ETA_KEY, JSON.stringify(ETALONNAGE));
-            }
-            if (config.astuces) {
-                ASTUCES = config.astuces;
-                localStorage.setItem(ASTUCES_KEY, JSON.stringify(ASTUCES));
-            }
-            if (config.categories) {
-                CATEGORIES = config.categories;
-                localStorage.setItem(CATEGORIES_KEY, JSON.stringify(CATEGORIES));
-            }
-            if (config.psyDates) {
-                PSY_DATES = config.psyDates;
-                localStorage.setItem(PSY_DATES_KEY, JSON.stringify(PSY_DATES));
-                document.getElementById('datePsy0').value = PSY_DATES.psy0 || '';
-                document.getElementById('datePsy1').value = PSY_DATES.psy1 || '';
-            }
-            if (config.recentLimit !== undefined) {
-                RECENT_LIMIT = config.recentLimit;
-                localStorage.setItem(RECENT_LIMIT_KEY, RECENT_LIMIT);
-                document.getElementById('recentLimitSelect').value = RECENT_LIMIT;
-            }
-            
-            updateUI();
+            if (config.etalonnage) { ETALONNAGE = config.etalonnage; localStorage.setItem(ETA_KEY, JSON.stringify(ETALONNAGE)); }
+            if (config.astuces) { ASTUCES = config.astuces; localStorage.setItem(ASTUCES_KEY, JSON.stringify(ASTUCES)); }
+            if (config.categories) { CATEGORIES = config.categories; localStorage.setItem(CATEGORIES_KEY, JSON.stringify(CATEGORIES)); }
+            if (config.psyDates) { PSY_DATES = config.psyDates; localStorage.setItem(PSY_DATES_KEY, JSON.stringify(PSY_DATES)); document.getElementById('datePsy0').value = PSY_DATES.psy0 || ''; document.getElementById('datePsy1').value = PSY_DATES.psy1 || ''; }
+            if (config.recentLimit !== undefined) { RECENT_LIMIT = config.recentLimit; localStorage.setItem(RECENT_LIMIT_KEY, RECENT_LIMIT); document.getElementById('recentLimitSelect').value = RECENT_LIMIT; }
+            window.updateUI();
             document.getElementById('importSettingsLog').innerHTML = `<span style="color:var(--success)">Paramètres restaurés avec succès !</span>`;
         } catch (err) {
             document.getElementById('importSettingsLog').innerHTML = `<span style="color:var(--danger)">Erreur: Format de fichier invalide.</span>`;
@@ -786,43 +1064,23 @@ window.savePsyDates = function() {
     btn.innerHTML = '<i class="ph-bold ph-check"></i> Sauvegardé';
     btn.style.background = 'var(--success)';
     setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 1500);
-
-    updatePsyIndicator();
+    window.updatePsyIndicator();
 };
 
-function updatePsyIndicator() {
+window.updatePsyIndicator = function() {
     const container = document.getElementById('psyIndicatorContainer');
-    if (!PSY_DATES.psy0 && !PSY_DATES.psy1) {
-        container.style.display = 'none';
-        return;
-    }
-    
-    container.style.display = 'flex';
-    container.style.flexWrap = 'wrap';
-    container.style.gap = '15px';
-    container.innerHTML = '';
-
+    if (!PSY_DATES.psy0 && !PSY_DATES.psy1) { container.style.display = 'none'; return; }
+    container.style.display = 'flex'; container.style.flexWrap = 'wrap'; container.style.gap = '15px'; container.innerHTML = '';
     const today = dayjs().startOf('day');
-
     ['0', '1'].forEach(num => {
         const dateStr = PSY_DATES[`psy${num}`];
         if (dateStr) {
             const d = dayjs(dateStr).startOf('day');
             const diff = d.diff(today, 'day');
-            let statusHtml = '';
-            let color = 'var(--primary)';
-            let bg = 'rgba(79, 70, 229, 0.1)';
-
-            if (diff > 0) {
-                statusHtml = `J - ${diff}`;
-                if (diff <= 7) { color = 'var(--warning)'; bg = 'rgba(245, 158, 11, 0.1)'; }
-            } else if (diff === 0) {
-                statusHtml = "C'est aujourd'hui !";
-                color = 'var(--danger)'; bg = 'rgba(239, 68, 68, 0.1)';
-            } else {
-                statusHtml = "Terminé";
-                color = 'var(--success)'; bg = 'rgba(16, 185, 129, 0.1)';
-            }
+            let statusHtml = ''; let color = 'var(--primary)'; let bg = 'rgba(79, 70, 229, 0.1)';
+            if (diff > 0) { statusHtml = `J - ${diff}`; if (diff <= 7) { color = 'var(--warning)'; bg = 'rgba(245, 158, 11, 0.1)'; } } 
+            else if (diff === 0) { statusHtml = "C'est aujourd'hui !"; color = 'var(--danger)'; bg = 'rgba(239, 68, 68, 0.1)'; } 
+            else { statusHtml = "Terminé"; color = 'var(--success)'; bg = 'rgba(16, 185, 129, 0.1)'; }
 
             container.innerHTML += `
                 <div style="flex:1; min-width: 250px; background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid ${color}; border-radius: var(--radius); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow);">
@@ -837,36 +1095,19 @@ function updatePsyIndicator() {
             `;
         }
     });
-}
+};
 
 /**
  * SAUVEGARDE & RESTAURATION
  */
-function createBackup() {
-   localStorage.setItem(BACKUP_KEY, JSON.stringify(DB));
-   checkBackupAvailability();
-}
-
-function checkBackupAvailability() {
-   const btn = document.getElementById('btnRestore');
-   if(localStorage.getItem(BACKUP_KEY)) {
-       btn.style.display = 'flex';
-   } else {
-       btn.style.display = 'none';
-   }
-}
-
-function restoreBackup() {
-   if(confirm("Voulez-vous restaurer la base de données à son état précédent ? Cela annulera le dernier import CSV ou le dernier effacement.")) {
+window.createBackup = function() { localStorage.setItem(BACKUP_KEY, JSON.stringify(DB)); window.checkBackupAvailability(); };
+window.checkBackupAvailability = function() { document.getElementById('btnRestore').style.display = localStorage.getItem(BACKUP_KEY) ? 'flex' : 'none'; };
+window.restoreBackup = function() {
+   window.customConfirm("Voulez-vous restaurer la base de données à son état précédent ? Cela annulera le dernier import CSV ou le dernier effacement.", () => {
        const bkp = localStorage.getItem(BACKUP_KEY);
-       if(bkp) {
-           DB = JSON.parse(bkp);
-           saveDB();
-           updateUI();
-           document.getElementById('importLog').innerHTML = `<span style="color:var(--success)">Sauvegarde restaurée avec succès !</span>`;
-       }
-   }
-}
+       if(bkp) { DB = JSON.parse(bkp); window.saveDB(); window.updateUI(); document.getElementById('importLog').innerHTML = `<span style="color:var(--success)">Sauvegarde restaurée avec succès !</span>`; }
+   });
+};
 
 // Navigation Logic
 window.switchTab = function(tabId) {
@@ -875,47 +1116,41 @@ window.switchTab = function(tabId) {
   document.getElementById('view-'+tabId).classList.add('active');
   document.getElementById('nav-'+tabId).classList.add('active');
   
-  if(tabId === 'dashboard') updateGlobalCharts();
-  if(tabId === 'analytics') updateDetailCharts();
+  if(tabId === 'dashboard') window.updateGlobalCharts();
+  if(tabId === 'analytics') window.updateDetailCharts();
+  if(tabId === 'exam') { window.updateExamUI(); }
   
-  const viewTitles = { 'dashboard':'Dashboard', 'analytics':'Analyses', 'astuces':'Astuces', 'history':'Historique', 'settings':'Réglages' };
-  const mobileHeader = document.querySelector('.header-mobile h1');
+  const viewTitles = { 'dashboard':'Dashboard', 'analytics':'Analyses', 'astuces':'Astuces', 'history':'Historique', 'exam':'Examens', 'settings':'Réglages' };
+  const mobileHeader = document.getElementById('mobileHeaderTitle');
   if(mobileHeader) mobileHeader.innerText = viewTitles[tabId];
-}
-window.goToAnalytics = function() { switchTab('analytics'); }
+};
+window.goToAnalytics = function() { window.switchTab('analytics'); };
 
 /**
  * THEME, FULLSCREEN & SETTINGS
  */
-function toggleTheme() {
+window.toggleTheme = function() {
   const current = document.documentElement.getAttribute('data-theme');
   const next = current === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', next);
   localStorage.setItem('theme', next);
-  updateThemeIcon(next);
-  updateGlobalCharts();
-  updateDetailCharts();
-}
-
-function updateThemeIcon(theme) {
+  window.updateThemeIcon(next);
+  window.updateGlobalCharts();
+  window.updateDetailCharts();
+};
+window.updateThemeIcon = function(theme) {
   const icon = theme === 'dark' ? '<i class="ph ph-sun"></i> Mode clair' : '<i class="ph ph-moon"></i> Mode sombre';
   const btn = document.getElementById('themeToggle');
   if(btn) btn.innerHTML = icon;
-}
-
-function toggleFullscreen(cardId) {
-    const card = document.getElementById(cardId);
-    const icon = document.getElementById('treemapFullscreenIcon');
+};
+window.toggleFullscreen = function(cardId) {
+    const card = document.getElementById(cardId); const icon = document.getElementById('treemapFullscreenIcon');
     card.classList.toggle('fullscreen');
-    if(card.classList.contains('fullscreen')) {
-        icon.classList.replace('ph-arrows-out', 'ph-arrows-in');
-    } else {
-        icon.classList.replace('ph-arrows-in', 'ph-arrows-out');
-    }
-    setTimeout(updateGlobalCharts, 100);
-}
-
-function saveRecentLimit() {
+    if(card.classList.contains('fullscreen')) { icon.classList.replace('ph-arrows-out', 'ph-arrows-in'); } 
+    else { icon.classList.replace('ph-arrows-in', 'ph-arrows-out'); }
+    setTimeout(window.updateGlobalCharts, 100);
+};
+window.saveRecentLimit = function() {
     const val = parseInt(document.getElementById('recentLimitSelect').value);
     RECENT_LIMIT = isNaN(val) ? 0 : val;
     localStorage.setItem(RECENT_LIMIT_KEY, RECENT_LIMIT);
@@ -925,64 +1160,47 @@ function saveRecentLimit() {
     btn.innerHTML = '<i class="ph-bold ph-check"></i>';
     btn.style.background = 'var(--success)';
     setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 1500);
-    
-    updateUI();
-}
+    window.updateUI();
+};
 
 /**
  * DATA CORE
  */
-function saveDB() {
-  DB.sort((a, b) => new Date(b.date) - new Date(a.date));
-  localStorage.setItem(DB_KEY, JSON.stringify(DB));
-}
+window.saveDB = function() { DB.sort((a, b) => new Date(b.date) - new Date(a.date)); localStorage.setItem(DB_KEY, JSON.stringify(DB)); };
 
 window.addManualEntry = function() {
   const dateVal = document.getElementById('inputDate').value;
   const testVal = document.getElementById('inputTest').value.trim();
   const scoreVal = parseFloat(document.getElementById('inputScore').value);
   const stanineVal = parseInt(document.getElementById('inputStanine').value);
-  if (!testVal || isNaN(scoreVal)) { alert("Nom et score requis."); return; }
-  const entry = {
-    id: `${testVal}_${new Date().getTime()}_man`,
-    test: testVal, score: scoreVal,
-    stanine: isNaN(stanineVal) ? null : stanineVal,
-    date: dateVal ? new Date(dateVal).toISOString() : new Date().toISOString()
-  };
-  DB.push(entry); saveDB(); updateUI();
+  if (!testVal || isNaN(scoreVal)) { window.customAlert("Nom et score requis."); return; }
+  const entry = { id: `${testVal}_${new Date().getTime()}_man`, test: testVal, score: scoreVal, stanine: isNaN(stanineVal) ? null : stanineVal, date: dateVal ? new Date(dateVal).toISOString() : new Date().toISOString() };
+  DB.push(entry); window.saveDB(); window.updateUI();
   
-  const btn = document.querySelector('.quick-add-grid .btn-primary');
-  const originalText = btn.innerHTML;
-  btn.innerHTML = '<i class="ph-bold ph-check"></i> Ajouté';
-  btn.style.background = 'var(--success)';
-  setTimeout(() => { 
-    btn.innerHTML = originalText; btn.style.background = '';
-    document.getElementById('inputTest').value = '';
-    document.getElementById('inputScore').value = '';
-    document.getElementById('inputStanine').value = '';
-  }, 1500);
-}
+  const btn = document.querySelector('.quick-add-grid .btn-primary'); const originalText = btn.innerHTML;
+  btn.innerHTML = '<i class="ph-bold ph-check"></i> Ajouté'; btn.style.background = 'var(--success)';
+  setTimeout(() => { btn.innerHTML = originalText; btn.style.background = ''; document.getElementById('inputTest').value = ''; document.getElementById('inputScore').value = ''; document.getElementById('inputStanine').value = ''; }, 1500);
+};
 
-function deleteEntry(id) {
-  if(confirm('Supprimer cette entrée ?')) {
-    createBackup();
-    DB = DB.filter(e => e.id !== id);
-    saveDB();
-    updateUI();
-  }
-}
+window.deleteEntry = function(id) { 
+  window.customConfirm("Supprimer cette entrée ?", () => { 
+      window.createBackup(); DB = DB.filter(e => e.id !== id); window.saveDB(); window.updateUI(); 
+  }); 
+};
 
-function resetDB() {
-  if (confirm("Tout effacer ? (Cela supprimera vos scores, vos étalonnages, catégories et vos astuces). Action irréversible.")) {
-    createBackup();
+window.resetDB = function() {
+  window.customConfirm("Tout effacer ? (Cela supprimera vos scores, vos étalonnages, catégories, astuces et examens). Action irréversible.", () => {
+    window.createBackup();
     DB = []; localStorage.removeItem(DB_KEY); 
     ETALONNAGE = {}; localStorage.removeItem(ETA_KEY); 
     ASTUCES = {}; localStorage.removeItem(ASTUCES_KEY);
     CATEGORIES = []; localStorage.removeItem(CATEGORIES_KEY);
     PSY_DATES = { psy0: '', psy1: '' }; localStorage.removeItem(PSY_DATES_KEY);
-    updateUI();
-  }
-}
+    EXAMS = []; localStorage.removeItem(EXAMS_KEY);
+    CURRENT_EXAM = null; localStorage.removeItem(EXAM_STATE_KEY);
+    window.updateUI();
+  });
+};
 
 /**
  * CATEGORY MANAGEMENT 
@@ -990,225 +1208,90 @@ function resetDB() {
 window.addCustomCategory = function() {
     const val = document.getElementById('newCategoryInput').value.trim();
     if(!val) return;
-    if(!CATEGORIES.includes(val)) {
-        CATEGORIES.push(val);
-        localStorage.setItem(CATEGORIES_KEY, JSON.stringify(CATEGORIES));
-        document.getElementById('newCategoryInput').value = '';
-        updateUI();
-    }
+    if(!CATEGORIES.includes(val)) { CATEGORIES.push(val); localStorage.setItem(CATEGORIES_KEY, JSON.stringify(CATEGORIES)); document.getElementById('newCategoryInput').value = ''; window.updateUI(); }
 };
-
 window.removeCustomCategory = function(cat) {
-    if(confirm(`Enlever "${cat}" de la liste des tests personnalisés ? (Ne supprime pas l'historique associé s'il en existe)`)) {
-        CATEGORIES = CATEGORIES.filter(c => c !== cat);
-        localStorage.setItem(CATEGORIES_KEY, JSON.stringify(CATEGORIES));
-        updateUI();
-    }
+    window.customConfirm(`Enlever "${cat}" de la liste des tests personnalisés ?`, () => { 
+        CATEGORIES = CATEGORIES.filter(c => c !== cat); localStorage.setItem(CATEGORIES_KEY, JSON.stringify(CATEGORIES)); window.updateUI(); 
+    });
 };
-
-function renderCategories() {
-    const container = document.getElementById('categoriesList');
-    if(!container) return;
+window.renderCategories = function() {
+    const container = document.getElementById('categoriesList'); if(!container) return;
     container.innerHTML = '';
     CATEGORIES.forEach(c => {
-        container.innerHTML += `
-            <div style="background: var(--bg-body); padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); display: flex; align-items: center; gap: 8px; font-size: 13px;">
-                ${c}
-                <i class="ph-bold ph-x" style="cursor:pointer; color:var(--danger);" onclick="removeCustomCategory('${c}')"></i>
-            </div>
-        `;
+        container.innerHTML += `<div style="background: var(--bg-body); padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); display: flex; align-items: center; gap: 8px; font-size: 13px;">${c} <i class="ph-bold ph-x" style="cursor:pointer; color:var(--danger);" onclick="window.removeCustomCategory('${c}')"></i></div>`;
     });
-}
+};
 
 /**
- * ASTUCES
+ * ASTUCES & ETALONNAGE
  */
-function loadAstuceForTest() {
-  const t = document.getElementById('astuceTest').value.trim();
-  const content = document.getElementById('astuceContent');
-  if (ASTUCES[t]) {
-    content.value = ASTUCES[t];
-  } else {
-    content.value = '';
-  }
-}
-
-function saveAstuce() {
-  const t = document.getElementById('astuceTest').value.trim();
-  const content = document.getElementById('astuceContent').value.trim();
-  if (!t) { alert("Veuillez renseigner le nom de l'épreuve."); return; }
+window.loadAstuceForTest = function() { const t = document.getElementById('astuceTest').value.trim(); const content = document.getElementById('astuceContent'); content.value = ASTUCES[t] ? ASTUCES[t] : ''; };
+window.saveAstuce = function() {
+  const t = document.getElementById('astuceTest').value.trim(); const content = document.getElementById('astuceContent').value.trim();
+  if (!t) { window.customAlert("Veuillez renseigner le nom de l'épreuve."); return; }
   if (content === '') { delete ASTUCES[t]; } else { ASTUCES[t] = content; }
-  
   localStorage.setItem(ASTUCES_KEY, JSON.stringify(ASTUCES));
-  
-  const btn = document.getElementById('btnSaveAstuce');
-  const originalText = btn.innerHTML;
-  btn.innerHTML = '<i class="ph-bold ph-check"></i> Enregistré';
-  btn.style.background = 'var(--success)';
-  setTimeout(() => { btn.innerHTML = originalText; btn.style.background = ''; }, 1500);
-  renderAstuces();
-}
-
-function editAstuce(testName) {
-  document.getElementById('astuceTest').value = testName;
-  document.getElementById('astuceContent').value = ASTUCES[testName] || '';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function deleteAstuce(testName) {
-  if (confirm(`Supprimer définitivement la fiche pour "${testName}" ?`)) {
-    delete ASTUCES[testName];
-    localStorage.setItem(ASTUCES_KEY, JSON.stringify(ASTUCES));
-    if (document.getElementById('astuceTest').value === testName) {
-      document.getElementById('astuceTest').value = '';
-      document.getElementById('astuceContent').value = '';
-    }
-    renderAstuces();
-  }
-}
-
-function openAstuceModal(title, content) {
-  document.getElementById('modalTitleText').innerText = title;
-  document.getElementById('modalContentText').innerText = content;
-  const modal = document.getElementById('astuceModal');
-  modal.style.display = 'flex';
-  setTimeout(() => modal.classList.add('active'), 10);
-}
-
-function closeAstuceModal() {
-  const modal = document.getElementById('astuceModal');
-  modal.classList.remove('active');
-  setTimeout(() => modal.style.display = 'none', 300);
-}
-
-function renderAstuces() {
-  const container = document.getElementById('astucesContainer');
-  if(!container) return;
+  const btn = document.getElementById('btnSaveAstuce'); const originalText = btn.innerHTML;
+  btn.innerHTML = '<i class="ph-bold ph-check"></i> Enregistré'; btn.style.background = 'var(--success)';
+  setTimeout(() => { btn.innerHTML = originalText; btn.style.background = ''; }, 1500); window.renderAstuces();
+};
+window.editAstuce = function(testName) { document.getElementById('astuceTest').value = testName; document.getElementById('astuceContent').value = ASTUCES[testName] || ''; window.scrollTo({ top: 0, behavior: 'smooth' }); };
+window.deleteAstuce = function(testName) { 
+  window.customConfirm(`Supprimer définitivement la fiche pour "${testName}" ?`, () => { 
+      delete ASTUCES[testName]; localStorage.setItem(ASTUCES_KEY, JSON.stringify(ASTUCES)); 
+      if (document.getElementById('astuceTest').value === testName) { 
+          document.getElementById('astuceTest').value = ''; document.getElementById('astuceContent').value = ''; 
+      } 
+      window.renderAstuces(); 
+  }); 
+};
+window.openAstuceModal = function(title, content) { document.getElementById('modalTitleText').innerText = title; document.getElementById('modalContentText').innerText = content; const modal = document.getElementById('astuceModal'); modal.style.display = 'flex'; setTimeout(() => modal.classList.add('active'), 10); };
+window.closeAstuceModal = function() { const modal = document.getElementById('astuceModal'); modal.classList.remove('active'); setTimeout(() => modal.style.display = 'none', 300); };
+window.renderAstuces = function() {
+  const container = document.getElementById('astucesContainer'); if(!container) return;
   container.innerHTML = '';
-  
   const tests = Object.keys(ASTUCES).sort();
-  if (tests.length === 0) {
-    container.innerHTML = '<div class="text-muted" style="grid-column: 1/-1;">Aucune fiche astuce enregistrée pour le moment. Créez-en une ci-dessus !</div>';
-    return;
-  }
-  
+  if (tests.length === 0) { container.innerHTML = '<div class="text-muted" style="grid-column: 1/-1;">Aucune fiche astuce enregistrée pour le moment. Créez-en une ci-dessus !</div>'; return; }
   tests.forEach(t => {
-    const card = document.createElement('div');
-    card.className = 'card astuce-card';
-    card.style.marginBottom = '0';
-    card.onclick = () => openAstuceModal(t, ASTUCES[t]);
-    
-    const header = document.createElement('div');
-    header.style.display = 'flex';
-    header.style.justifyContent = 'space-between';
-    header.style.alignItems = 'flex-start';
-    
-    const title = document.createElement('h4');
-    title.style.margin = '0';
-    title.style.color = 'var(--text-main)';
-    title.style.fontSize = '16px';
-    title.innerText = t;
-    
-    const actions = document.createElement('div');
-    actions.style.display = 'flex';
-    actions.style.gap = '5px';
-    
-    const btnEdit = document.createElement('button');
-    btnEdit.className = 'btn btn-ghost';
-    btnEdit.style.padding = '6px';
-    btnEdit.title = 'Modifier';
-    btnEdit.innerHTML = '<i class="ph ph-pencil-simple"></i>';
-    btnEdit.onclick = (e) => { e.stopPropagation(); editAstuce(t); }; 
-    
-    const btnDel = document.createElement('button');
-    btnDel.className = 'btn btn-ghost';
-    btnDel.style.padding = '6px';
-    btnDel.style.color = 'var(--danger)';
-    btnDel.title = 'Supprimer';
-    btnDel.innerHTML = '<i class="ph ph-trash"></i>';
-    btnDel.onclick = (e) => { e.stopPropagation(); deleteAstuce(t); }; 
-    
-    actions.appendChild(btnEdit);
-    actions.appendChild(btnDel);
-    header.appendChild(title);
-    header.appendChild(actions);
-    
-    const content = document.createElement('div');
-    content.className = 'astuce-preview';
-    content.innerText = ASTUCES[t];
-    
-    card.appendChild(header);
-    card.appendChild(content);
-    container.appendChild(card);
+    const card = document.createElement('div'); card.className = 'card astuce-card'; card.style.marginBottom = '0'; card.onclick = () => window.openAstuceModal(t, ASTUCES[t]);
+    const header = document.createElement('div'); header.style.display = 'flex'; header.style.justifyContent = 'space-between'; header.style.alignItems = 'flex-start';
+    const title = document.createElement('h4'); title.style.margin = '0'; title.style.color = 'var(--text-main)'; title.style.fontSize = '16px'; title.innerText = t;
+    const actions = document.createElement('div'); actions.style.display = 'flex'; actions.style.gap = '5px';
+    const btnEdit = document.createElement('button'); btnEdit.className = 'btn btn-ghost'; btnEdit.style.padding = '6px'; btnEdit.title = 'Modifier'; btnEdit.innerHTML = '<i class="ph ph-pencil-simple"></i>'; btnEdit.onclick = (e) => { e.stopPropagation(); window.editAstuce(t); }; 
+    const btnDel = document.createElement('button'); btnDel.className = 'btn btn-ghost'; btnDel.style.padding = '6px'; btnDel.style.color = 'var(--danger)'; btnDel.title = 'Supprimer'; btnDel.innerHTML = '<i class="ph ph-trash"></i>'; btnDel.onclick = (e) => { e.stopPropagation(); window.deleteAstuce(t); }; 
+    actions.appendChild(btnEdit); actions.appendChild(btnDel); header.appendChild(title); header.appendChild(actions);
+    const content = document.createElement('div'); content.className = 'astuce-preview'; content.innerText = ASTUCES[t];
+    card.appendChild(header); card.appendChild(content); container.appendChild(card);
   });
-}
+};
 
-/**
- * ETALONNAGE
- */
-function updateEtalonnageSelect() {
+window.updateEtalonnageSelect = function() {
   const uniq = [...new Set([...DB.map(e => e.test), ...CATEGORIES])].sort();
-  const sel = document.getElementById('etalonnageTest');
-  if(!sel) return;
-  const old = sel.value;
-  sel.innerHTML = '<option value="">-- Sélectionnez un test --</option>';
-  uniq.forEach(t => {
-    const o = document.createElement('option'); o.value = t; o.innerText = t; sel.appendChild(o);
-  });
-  if (old && uniq.includes(old)) {
-      sel.value = old;
-  } else if (uniq.length > 0) {
-      sel.value = uniq[0];
-  }
-  loadEtalonnageForm();
-}
-
-function loadEtalonnageForm() {
-  const t = document.getElementById('etalonnageTest').value;
-  const grid = document.getElementById('etalonnageGrid');
-  grid.innerHTML = '';
-  if(!t) return;
-
+  const sel = document.getElementById('etalonnageTest'); if(!sel) return;
+  const old = sel.value; sel.innerHTML = '<option value="">-- Sélectionnez un test --</option>';
+  uniq.forEach(t => { const o = document.createElement('option'); o.value = t; o.innerText = t; sel.appendChild(o); });
+  if (old && uniq.includes(old)) { sel.value = old; } else if (uniq.length > 0) { sel.value = uniq[0]; }
+  window.loadEtalonnageForm();
+};
+window.loadEtalonnageForm = function() {
+  const t = document.getElementById('etalonnageTest').value; const grid = document.getElementById('etalonnageGrid'); grid.innerHTML = ''; if(!t) return;
   const data = ETALONNAGE[t] || {};
-  for(let i=1; i<=9; i++) {
-     grid.innerHTML += `
-       <div>
-         <label class="form-label" style="font-size:11px">Cl. ${i} min</label>
-         <input type="number" id="eta_c${i}" value="${data[i] !== undefined ? data[i] : ''}" placeholder="%" style="padding: 8px;">
-       </div>
-     `;
-  }
-}
-
-function saveEtalonnage() {
-  const t = document.getElementById('etalonnageTest').value;
-  if(!t) return alert('Sélectionnez un test d\'abord.');
-  
-  const data = {};
-  for(let i=1; i<=9; i++) {
-    const val = parseFloat(document.getElementById(`eta_c${i}`).value);
-    if(!isNaN(val)) data[i] = val;
-  }
-  
-  ETALONNAGE[t] = data;
-  localStorage.setItem(ETA_KEY, JSON.stringify(ETALONNAGE));
-  
-  const btn = document.getElementById('btnSaveEta');
-  const originalText = btn.innerHTML;
-  btn.innerHTML = '<i class="ph-bold ph-check"></i> Sauvegardé';
-  btn.style.background = 'var(--success)';
-  setTimeout(() => { btn.innerHTML = originalText; btn.style.background = ''; }, 1500);
-  
-  updateDetailCharts();
-}
-
-function getClassForScore(score, thresholds) {
-   for(let i=9; i>=1; i--) {
-      if (thresholds[i] !== undefined && score >= thresholds[i]) return i;
-   }
-   if(Object.keys(thresholds).length > 0) return "< 1"; 
-   return null;
-}
+  for(let i=1; i<=9; i++) { grid.innerHTML += `<div><label class="form-label" style="font-size:11px">Cl. ${i} min</label><input type="number" id="eta_c${i}" value="${data[i] !== undefined ? data[i] : ''}" placeholder="%" style="padding: 8px;"></div>`; }
+};
+window.saveEtalonnage = function() {
+  const t = document.getElementById('etalonnageTest').value; if(!t) return window.customAlert("Sélectionnez un test d\'abord.");
+  const data = {}; for(let i=1; i<=9; i++) { const val = parseFloat(document.getElementById(`eta_c${i}`).value); if(!isNaN(val)) data[i] = val; }
+  ETALONNAGE[t] = data; localStorage.setItem(ETA_KEY, JSON.stringify(ETALONNAGE));
+  const btn = document.getElementById('btnSaveEta'); const originalText = btn.innerHTML;
+  btn.innerHTML = '<i class="ph-bold ph-check"></i> Sauvegardé'; btn.style.background = 'var(--success)';
+  setTimeout(() => { btn.innerHTML = originalText; btn.style.background = ''; }, 1500); window.updateDetailCharts();
+};
+window.getClassForScore = function(score, thresholds) {
+   thresholds = thresholds || {};
+   for(let i=9; i>=1; i--) { if (thresholds[i] !== undefined && score >= thresholds[i]) return i; }
+   if(Object.keys(thresholds).length > 0) return "< 1"; return null;
+};
 
 /**
  * IMPORT / EXPORT (SUPER EXTRACTEUR)
@@ -1217,225 +1300,473 @@ function parseFrenchDateRobust(str) {
   if (!str) return null;
   let clean = str.toLowerCase().replace(/[\u200B-\u200D\uFEFF\xA0]/g, ' ').trim();
   clean = clean.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  
   const regex = /(\d{1,2})\s+([^\s\d]+)\s+(\d{4})(?:\s*(?:a\s*)?(\d{1,2})[h:](\d{2})(?:[m:]\d{2})?)?/;
   const match = clean.match(regex);
-  
   if (match) {
-    const day = parseInt(match[1], 10);
-    const monthStr = match[2];
-    const year = parseInt(match[3], 10);
-    
+    const day = parseInt(match[1], 10); const monthStr = match[2]; const year = parseInt(match[3], 10);
     let m = -1;
-    if (monthStr.includes('jan')) m = 0;
-    else if (monthStr.includes('fev') || monthStr.includes('fã©v') || monthStr.includes('fÃ©v')) m = 1;
-    else if (monthStr.includes('mar')) m = 2;
-    else if (monthStr.includes('avr')) m = 3;
-    else if (monthStr.includes('mai')) m = 4;
-    else if (monthStr.includes('juin')) m = 5;
-    else if (monthStr.includes('juil')) m = 6;
-    else if (monthStr.includes('aou') || monthStr.includes('aoã') || monthStr.includes('aoÃ')) m = 7;
-    else if (monthStr.includes('sep')) m = 8;
-    else if (monthStr.includes('oct')) m = 9;
-    else if (monthStr.includes('nov')) m = 10;
+    if (monthStr.includes('jan')) m = 0; else if (monthStr.includes('fev') || monthStr.includes('fã©v') || monthStr.includes('fÃ©v')) m = 1;
+    else if (monthStr.includes('mar')) m = 2; else if (monthStr.includes('avr')) m = 3; else if (monthStr.includes('mai')) m = 4;
+    else if (monthStr.includes('juin')) m = 5; else if (monthStr.includes('juil')) m = 6; else if (monthStr.includes('aou') || monthStr.includes('aoã') || monthStr.includes('aoÃ')) m = 7;
+    else if (monthStr.includes('sep')) m = 8; else if (monthStr.includes('oct')) m = 9; else if (monthStr.includes('nov')) m = 10;
     else if (monthStr.includes('dec') || monthStr.includes('dã©c') || monthStr.includes('dÃ©c')) m = 11;
-    
-    if (m !== -1) {
-      const hour = match[4] ? parseInt(match[4], 10) : 12;
-      const minute = match[5] ? parseInt(match[5], 10) : 0;
-      return new Date(year, m, day, hour, minute);
-    }
+    if (m !== -1) { const hour = match[4] ? parseInt(match[4], 10) : 12; const minute = match[5] ? parseInt(match[5], 10) : 0; return new Date(year, m, day, hour, minute); }
   }
-  
   const formats = ['DD/MM/YYYY HH:mm:ss', 'DD/MM/YYYY HH:mm', 'DD/MM/YYYY HH[h]mm', 'DD/MM/YYYY', 'YYYY-MM-DD HH:mm:ss', 'YYYY-MM-DD HH:mm', 'YYYY-MM-DD'];
-  for (let f of formats) {
-     let d = dayjs(str.trim(), f);
-     if (d.isValid() && d.year() > 2000 && d.year() < 2100) return d.toDate();
-  }
-  
-  let nativeDate = new Date(str.trim());
-  if (!isNaN(nativeDate.getTime()) && nativeDate.getFullYear() > 2000) return nativeDate;
-  return null;
+  for (let f of formats) { let d = dayjs(str.trim(), f); if (d.isValid() && d.year() > 2000 && d.year() < 2100) return d.toDate(); }
+  let nativeDate = new Date(str.trim()); if (!isNaN(nativeDate.getTime()) && nativeDate.getFullYear() > 2000) return nativeDate; return null;
+}
+
+function extractDataFromCSV(text) {
+    const lines = text.split('\n');
+    let results = [];
+    lines.forEach(line => {
+        line = line.trim();
+        if (!line || line === '' || line.toLowerCase().startsWith('id,test') || line.toLowerCase().startsWith('test,score')) return;
+        let cleanLine = line;
+        if (cleanLine.startsWith('"') && cleanLine.endsWith('"')) { cleanLine = cleanLine.substring(1, cleanLine.length - 1).replace(/""/g, '"'); }
+        const bugRegex = /^([^,]+?)\s*,\s*(\d+(?:[.,]\d+)?)%?\s*,\s*(\d*)\s*,\s*((?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)?\s*\d{1,2}\s+[^\s\d]+\s+\d{4}\s+\d{1,2}[h:]\d{2})_/;
+        let match = cleanLine.match(bugRegex);
+        if (match) {
+            let date = parseFrenchDateRobust(match[4]);
+            if(date) results.push({ test: match[1], score: parseFloat(match[2].replace(',', '.')), stanine: parseInt(match[3]) || null, date, isCorrupted: true });
+            return;
+        }
+        const origRegex = /^([^,]+?)\s*,\s*(\d+(?:[.,]\d+)?)%?\s*,\s*(\d*)\s*,\s*((?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)?\s*\d{1,2}\s+[^\s\d]+\s+\d{4}\s+\d{1,2}[h:]\d{2})$/;
+        match = cleanLine.match(origRegex);
+        if (match) {
+            let date = parseFrenchDateRobust(match[4]);
+            if(date) results.push({ test: match[1], score: parseFloat(match[2].replace(',', '.')), stanine: parseInt(match[3]) || null, date, isCorrupted: false });
+            return;
+        }
+        const parsed = Papa.parse(cleanLine, {header: false}).data[0];
+        if (parsed) {
+            let t, s, st, dStr;
+            if (parsed.length >= 5) { t = parsed[1]; s = parsed[2]; st = parsed[3]; dStr = parsed.slice(4).join(','); } 
+            else if (parsed.length === 4) { t = parsed[0]; s = parsed[1]; st = parsed[2]; dStr = parsed[3]; }
+            if (t && s !== undefined && dStr) {
+                let score = parseFloat(String(s).replace('%','').replace(',','.'));
+                let stanine = parseInt(st); if(isNaN(stanine)) stanine = null;
+                let date = parseFrenchDateRobust(dStr) || new Date(dStr);
+                if (date && !isNaN(date.getTime()) && !isNaN(score)) {
+                    results.push({ test: t, score, stanine, date, isCorrupted: false });
+                }
+            }
+        }
+    });
+    return results;
 }
 
 document.getElementById('csvFile').addEventListener('change', function(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-
+    const file = e.target.files[0]; if (!file) return;
     const reader = new FileReader();
     reader.onload = function(evt) {
-        createBackup();
-        const text = evt.target.result;
-        const lines = text.split('\n');
-        let added = 0; let failedDates = 0; let ignored = 0; let rescued = 0;
-
-        function addIfUnique(test, score, stanine, date) {
-            test = String(test).replace(/\t/g, '').replace(/\s+/g, ' ').trim().replace(/Ãª/g, 'ê').replace(/Ã©/g, 'é');
-            if (test === '' || test.length > 80) return false;
-            if (isNaN(score) || score < 0 || score > 100) return false;
-            const id = `${test}_${date.getTime()}_${score}`;
+        window.createBackup();
+        const extracted = extractDataFromCSV(evt.target.result);
+        let added = 0, rescued = 0, ignored = 0;
+        extracted.forEach(entry => {
+            const testStr = String(entry.test).replace(/\t/g, '').replace(/\s+/g, ' ').trim().replace(/Ãª/g, 'ê').replace(/Ã©/g, 'é');
+            if (testStr === '' || testStr.length > 80 || isNaN(entry.score) || entry.score < 0 || entry.score > 100) return;
+            const id = `${testStr}_${entry.date.getTime()}_${entry.score}`;
             if (!DB.some(e => e.id === id)) { 
-                DB.push({ id, test, score, stanine, date: date.toISOString() }); 
-                return true;
+                DB.push({ id, test: testStr, score: entry.score, stanine: entry.stanine, date: entry.date.toISOString() });
+                if(entry.isCorrupted) rescued++; else added++;
             }
-            return false;
-        }
-
-        lines.forEach(line => {
-            line = line.trim();
-            if (!line || line === '' || line.toLowerCase().startsWith('id,test') || line.toLowerCase().startsWith('test,score')) return;
-            let cleanLine = line;
-            if (cleanLine.startsWith('"') && cleanLine.endsWith('"')) {
-                cleanLine = cleanLine.substring(1, cleanLine.length - 1).replace(/""/g, '"');
-            }
-            let matched = false;
-            const bugRegex = /^([^,]+?)\s*,\s*(\d+(?:[.,]\d+)?)%?\s*,\s*(\d*)\s*,\s*((?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)?\s*\d{1,2}\s+[^\s\d]+\s+\d{4}\s+\d{1,2}[h:]\d{2})_/;
-            const bugMatch = cleanLine.match(bugRegex);
-            if (bugMatch) {
-                let date = parseFrenchDateRobust(bugMatch[4]);
-                if (date) { if (addIfUnique(bugMatch[1], parseFloat(bugMatch[2].replace(',', '.')), parseInt(bugMatch[3]) || null, date)) rescued++; matched = true; } 
-                else failedDates++;
-            }
-            if(matched) return;
-            const origRegex = /^([^,]+?)\s*,\s*(\d+(?:[.,]\d+)?)%?\s*,\s*(\d*)\s*,\s*((?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)?\s*\d{1,2}\s+[^\s\d]+\s+\d{4}\s+\d{1,2}[h:]\d{2})$/;
-            const origMatch = cleanLine.match(origRegex);
-            if (origMatch) {
-                let date = parseFrenchDateRobust(origMatch[4]);
-                if (date) { if (addIfUnique(origMatch[1], parseFloat(origMatch[2].replace(',', '.')), parseInt(origMatch[3]) || null, date)) added++; matched = true; } 
-                else failedDates++;
-            }
-            if(matched) return;
-            const parsed = Papa.parse(cleanLine, {header: false}).data[0];
-            if (parsed) {
-                let t, s, st, dStr;
-                if (parsed.length >= 5) { t = parsed[1]; s = parsed[2]; st = parsed[3]; dStr = parsed.slice(4).join(','); } 
-                else if (parsed.length === 4) { t = parsed[0]; s = parsed[1]; st = parsed[2]; dStr = parsed[3]; }
-                if (t && s !== undefined && dStr) {
-                    let score = parseFloat(String(s).replace('%','').replace(',','.'));
-                    let stanine = parseInt(st); if(isNaN(stanine)) stanine = null;
-                    let date = parseFrenchDateRobust(dStr) || new Date(dStr);
-                    if (date && !isNaN(date.getTime()) && !isNaN(score)) {
-                        if (addIfUnique(t, score, stanine, date)) added++; matched = true;
-                    }
-                }
-            }
-            if(!matched) ignored++;
         });
-        saveDB(); updateUI();
+        window.saveDB(); window.updateUI();
         let logMsg = `${added} données intactes importées.`;
-        if (rescued > 0) logMsg += ` <br><span style="color:var(--success)">🩺 <strong>Sauvetage réussi :</strong> ${rescued} résultats corrompus par Excel ont été extraits et réparés !</span>`;
-        if (ignored > 0) logMsg += ` <br><span style="color:var(--text-muted)">🛡️ ${ignored} lignes Excel cassées ou vides ont été ignorées.</span>`;
-        document.getElementById('importLog').innerHTML = logMsg;
-        document.getElementById('csvFile').value = ''; 
+        if (rescued > 0) logMsg += ` <br><span style="color:var(--success)">🩺 <strong>Sauvetage réussi :</strong> ${rescued} résultats corrompus ont été réparés !</span>`;
+        document.getElementById('importLog').innerHTML = logMsg; document.getElementById('csvFile').value = ''; 
     };
     reader.readAsText(file);
 });
 
-function exportCSV() {
-  const csv = Papa.unparse(DB);
-  const a = document.createElement("a");
+window.exportCSV = function() {
+  const csv = Papa.unparse(DB); const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8;'}));
   a.download = `pilotest_export_${dayjs().format('YYYYMMDD')}.csv`;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
+};
+
+/**
+ * MODE EXAMEN INTELLIGENT (LOGIQUE & UI)
+ */
+function getAllTestNames() {
+  const names = new Set();
+  DB.forEach(e => names.add(e.test.trim()));
+  CATEGORIES.forEach(c => names.add(c.trim()));
+  return [...names].filter(n => n).sort();
 }
+
+window.startExam = function() {
+   const allTests = getAllTestNames();
+   if(allTests.length === 0) {
+       window.customAlert("Veuillez d'abord ajouter au moins un test ou une catégorie dans l'application pour utiliser le mode examen.");
+       return;
+   }
+   
+   const shuffled = allTests.sort(() => 0.5 - Math.random());
+   const selectedTests = shuffled.slice(0, 12);
+   
+   while (selectedTests.length < 12 && allTests.length > 0) {
+       selectedTests.push(allTests[Math.floor(Math.random() * allTests.length)]);
+   }
+
+   CURRENT_EXAM = { startTime: Date.now(), tests: selectedTests };
+   localStorage.setItem(EXAM_STATE_KEY, JSON.stringify(CURRENT_EXAM));
+   window.updateExamUI();
+};
+
+window.cancelExam = function() {
+   window.customConfirm("Voulez-vous vraiment annuler l'examen en cours ?", () => {
+       CURRENT_EXAM = null;
+       localStorage.removeItem(EXAM_STATE_KEY);
+       PENDING_EXAM_RESULTS = null;
+       window.updateExamUI();
+   });
+};
+
+window.updateExamTimer = function() {
+   if(!CURRENT_EXAM) return;
+   const timerEl = document.getElementById('exam-timer');
+   if(!timerEl) return;
+   
+   const now = Date.now();
+   const durationMs = 90 * 60 * 1000; 
+   const elapsed = now - CURRENT_EXAM.startTime;
+   const remaining = durationMs - elapsed;
+
+   if (remaining <= 0) {
+       timerEl.innerText = "00:00:00";
+       timerEl.classList.add('danger');
+   } else {
+       const h = Math.floor(remaining / 3600000);
+       const m = Math.floor((remaining % 3600000) / 60000);
+       const s = Math.floor((remaining % 60000) / 1000);
+       timerEl.innerText = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+       timerEl.classList.remove('danger');
+   }
+};
+
+document.getElementById('examCsvFile').addEventListener('change', function(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+        const extracted = extractDataFromCSV(evt.target.result);
+        
+        // FENETRE DE TEMPS ULTRA-LARGE (+/- 12 heures) pour bypasser tout problème UTC/Local Pilotest
+        const minTime = CURRENT_EXAM.startTime - (12 * 60 * 60 * 1000); 
+        const maxTime = CURRENT_EXAM.startTime + (12 * 60 * 60 * 1000);
+        
+        const validTimeEntries = extracted.filter(e => {
+            const time = e.date.getTime();
+            return time >= minTime && time <= maxTime;
+        });
+
+        let resultsToValidate = [];
+        let missingFound = false;
+
+        // Fonction pour retirer tous les accents, espaces et majuscules pour comparer les tests
+        const normalizeStr = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+
+        CURRENT_EXAM.tests.forEach(testReq => {
+            const reqNorm = normalizeStr(testReq);
+            const matches = validTimeEntries.filter(e => normalizeStr(e.test) === reqNorm);
+            
+            if (matches.length > 0) {
+                matches.sort((a,b) => b.score - a.score);
+                resultsToValidate.push({ test: testReq, found: true, score: matches[0].score, stanine: matches[0].stanine, date: matches[0].date });
+            } else {
+                resultsToValidate.push({ test: testReq, found: false, score: 0, stanine: null, date: new Date() });
+                missingFound = true;
+            }
+        });
+
+        PENDING_EXAM_RESULTS = resultsToValidate;
+        
+        document.getElementById('exam-active').style.display = 'none';
+        document.getElementById('exam-validation').style.display = 'block';
+        
+        const tbody = document.querySelector('#examValidationTable tbody');
+        tbody.innerHTML = '';
+        resultsToValidate.forEach((res, i) => {
+            let stHtml = '-';
+            if(res.found) {
+                let trueSt = window.getClassForScore(res.score, ETALONNAGE[res.test] || {});
+                if(trueSt === "< 1") trueSt = 1;
+                if(!trueSt && res.stanine) trueSt = res.stanine;
+                stHtml = trueSt ? `<span class="badge badge-green">St ${trueSt}</span>` : '-';
+            } else {
+                stHtml = `<span class="badge" style="background:var(--danger); color:white">St 1</span>`;
+            }
+
+            tbody.innerHTML += `
+              <tr>
+                <td>${i+1}</td>
+                <td style="font-weight:600">${res.test}</td>
+                <td>${res.found ? '<span style="color:var(--success)"><i class="ph-bold ph-check"></i> Trouvé</span>' : '<span style="color:var(--danger)"><i class="ph-bold ph-x"></i> Manquant</span>'}</td>
+                <td>${res.found ? res.score+'%' : '<span style="color:var(--danger)">0%</span>'}</td>
+                <td>${stHtml}</td>
+              </tr>
+            `;
+        });
+
+        document.getElementById('exam-validation-alert').style.display = missingFound ? 'block' : 'none';
+        document.getElementById('examCsvFile').value = ''; 
+    };
+    reader.readAsText(file);
+});
+
+window.confirmExamValidation = function() {
+    if(!PENDING_EXAM_RESULTS) return;
+
+    let totalSt = 0, validStCount = 0;
+    let totalScore = 0;
+    let minSt = 9;
+    let passedTestsCount = 0;
+
+    PENDING_EXAM_RESULTS.forEach(t => {
+        let trueSt = 1; 
+        if(t.found) {
+            passedTestsCount++;
+            let calc = window.getClassForScore(t.score, ETALONNAGE[t.test] || {});
+            if (calc === "< 1") trueSt = 1;
+            else if (!calc && t.stanine) trueSt = t.stanine;
+            else if (calc) trueSt = parseInt(calc);
+            else trueSt = 5; 
+        }
+        
+        t.trueStanine = trueSt;
+        totalSt += trueSt;
+        validStCount++;
+        totalScore += t.score;
+        if(trueSt < minSt) minSt = trueSt;
+        
+        if(t.found) {
+            const tStr = String(t.test).trim();
+            const id = `${tStr}_${t.date.getTime()}_${t.score}_exam`;
+            if (!DB.some(e => e.id === id)) { 
+                DB.push({ id, test: tStr, score: t.score, stanine: t.stanine, date: t.date.toISOString() });
+            }
+        }
+    });
+    
+    window.saveDB(); 
+
+    const avgSt = validStCount > 0 ? (totalSt / validStCount) : 0;
+    const avgScore = PENDING_EXAM_RESULTS.length > 0 ? (totalScore / PENDING_EXAM_RESULTS.length) : 0;
+
+    let rank = 2000;
+    if(avgSt >= 7.5) rank = Math.floor(Math.random()*100 + 150);
+    else if(avgSt >= 6.5) rank = Math.floor(Math.random()*100 + 350);
+    else if(avgSt >= 5.5) rank = Math.floor(Math.random()*300 + 700);
+    else if(avgSt >= 4.5) rank = Math.floor(Math.random()*500 + 1500);
+    else rank = Math.floor(Math.random()*1000 + 2500);
+
+    let status = "Éliminé";
+    let color = "var(--danger)";
+    let message = "";
+
+    if (minSt < 3) {
+        status = "Ajourné (Éliminatoire)";
+        message = `Note éliminatoire détectée (Stanine de classe ${minSt}). Les critères AF nécessitent l'absence de note éliminatoire (Cl. 1 ou 2).`;
+    } else if (avgSt >= 6.0) {
+        status = "Admissible (Sélectionné)";
+        color = "var(--success)";
+        message = "Excellents résultats, potentiellement sélectionné pour les PSY1 de la compagnie.";
+    } else if (avgSt >= 5.2) {
+        status = "Admissible (Liste Attente)";
+        color = "var(--warning)";
+        message = "Résultats corrects, possibilité d'être sur liste d'attente (dépendant du niveau des autres candidats de la session).";
+    } else {
+        status = "Ajourné (Moyenne faible)";
+        message = "Moyenne globale insuffisante pour se démarquer et être dans le haut du classement (Haut de courbe de Gauss).";
+    }
+
+    const examRecord = {
+        id: 'exam_' + Date.now(),
+        date: CURRENT_EXAM.startTime,
+        passedTestsCount,
+        avgSt: avgSt.toFixed(1),
+        avgScore: avgScore.toFixed(1),
+        rank, status, color, message, minSt,
+        details: PENDING_EXAM_RESULTS
+    };
+
+    EXAMS.unshift(examRecord);
+    localStorage.setItem(EXAMS_KEY, JSON.stringify(EXAMS));
+    
+    CURRENT_EXAM = null;
+    localStorage.removeItem(EXAM_STATE_KEY);
+    PENDING_EXAM_RESULTS = null;
+    
+    window.updateUI(); 
+    window.showExamResult(examRecord.id);
+};
+
+window.updateExamUI = function() {
+    if (document.getElementById('view-exam').classList.contains('active') === false) return;
+
+    if (CURRENT_EXAM) {
+        document.getElementById('exam-landing').style.display = 'none';
+        document.getElementById('exam-active').style.display = 'block';
+        document.getElementById('exam-validation').style.display = 'none';
+        document.getElementById('exam-result').style.display = 'none';
+        
+        const grid = document.getElementById('exam-tests-list');
+        grid.innerHTML = '';
+        CURRENT_EXAM.tests.forEach((t, i) => {
+             grid.innerHTML += `<div class="exam-test-item"><div class="num">${i+1}</div>${t}</div>`;
+        });
+        window.updateExamTimer();
+    } else {
+        document.getElementById('exam-active').style.display = 'none';
+        document.getElementById('exam-validation').style.display = 'none';
+        document.getElementById('exam-result').style.display = 'none';
+        document.getElementById('exam-landing').style.display = 'block';
+        window.renderExamHistory();
+    }
+};
+
+window.renderExamHistory = function() {
+    const tbody = document.querySelector('#examHistoryTable tbody');
+    tbody.innerHTML = '';
+    
+    if(EXAMS.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 20px; color:var(--text-muted);">Aucun examen blanc enregistré. Lancez votre premier examen ci-dessus !</td></tr>';
+        return;
+    }
+
+    EXAMS.forEach(ex => {
+        tbody.innerHTML += `
+            <tr style="cursor:pointer;" onclick="window.showExamResult('${ex.id}')">
+                <td style="font-weight:600;">${dayjs(ex.date).format('DD/MM/YYYY HH:mm')}</td>
+                <td>${ex.passedTestsCount} / 12</td>
+                <td style="font-weight:bold;">${ex.avgSt}</td>
+                <td>~${ex.rank} / 4000</td>
+                <td><span class="badge" style="background: ${ex.color}; color: white;">${ex.status}</span></td>
+                <td><button class="btn btn-ghost" style="padding:4px;" onclick="window.deleteExam(event, '${ex.id}')"><i class="ph ph-trash"></i></button></td>
+            </tr>
+        `;
+    });
+};
+
+window.deleteExam = function(e, id) {
+    if(e) e.stopPropagation();
+    window.customConfirm("Supprimer l'historique de cet examen ? (Les notes individuelles enregistrées resteront).", () => {
+        EXAMS = EXAMS.filter(e => e.id !== id);
+        localStorage.setItem(EXAMS_KEY, JSON.stringify(EXAMS));
+        window.renderExamHistory();
+    });
+};
+
+window.showExamResult = function(id) {
+    const ex = EXAMS.find(e => e.id === id);
+    if(!ex) return;
+
+    document.getElementById('exam-landing').style.display = 'none';
+    document.getElementById('exam-active').style.display = 'none';
+    document.getElementById('exam-validation').style.display = 'none';
+    document.getElementById('exam-result').style.display = 'block';
+
+    document.getElementById('res-exam-date').innerText = "Session du " + dayjs(ex.date).format('DD MMMM YYYY à HH:mm');
+    document.getElementById('res-exam-status-card').style.borderLeftColor = ex.color;
+    document.getElementById('res-exam-status').innerText = ex.status;
+    document.getElementById('res-exam-status').style.color = ex.color;
+    document.getElementById('res-exam-message').innerText = ex.message;
+
+    document.getElementById('res-exam-avg-st').innerText = ex.avgSt;
+    document.getElementById('res-exam-avg-score').innerText = ex.avgScore + '%';
+    document.getElementById('res-exam-rank').innerText = ex.rank;
+    
+    setTimeout(() => {
+        const pct = Math.max(0, Math.min(100, (ex.rank / 4000) * 100));
+        document.getElementById('res-exam-rank-marker').style.left = pct + '%';
+    }, 100);
+
+    const tbody = document.querySelector('#examResultTable tbody');
+    tbody.innerHTML = '';
+    ex.details.forEach(d => {
+        let stColor = d.trueStanine >= 6 ? 'var(--success)' : (d.trueStanine >= 4 ? 'var(--warning)' : 'var(--danger)');
+        tbody.innerHTML += `
+            <tr>
+                <td style="font-weight:600;">${d.test}</td>
+                <td>${d.score}%</td>
+                <td><span class="badge" style="background: ${stColor}; color: white; opacity:0.9;">St ${d.trueStanine}</span></td>
+            </tr>
+        `;
+    });
+};
+
+window.closeExamResult = function() {
+    window.updateExamUI();
+};
 
 /**
  * UI UPDATES & CHARTS
  */
-function updateUI() {
+window.updateUI = function() {
   const uniq = [...new Set([...DB.map(e => e.test), ...CATEGORIES])].sort();
-  
-  const dl = document.getElementById('testSuggestions');
-  dl.innerHTML = ''; uniq.forEach(t => { const o=document.createElement('option'); o.value=t; dl.appendChild(o); });
+  const dl = document.getElementById('testSuggestions'); dl.innerHTML = ''; uniq.forEach(t => { const o=document.createElement('option'); o.value=t; dl.appendChild(o); });
 
   document.getElementById('kpiTotal').innerText = DB.length;
   document.getElementById('kpiUnique').innerText = uniq.length;
   
-  // KPI Moyenne Globale basée sur RECENT_LIMIT
-  let globalSum = 0;
-  let globalCount = 0;
-  const recentScoresByTest = {};
-  uniq.forEach(t => recentScoresByTest[t] = []);
+  let globalSum = 0; let globalCount = 0;
+  const recentScoresByTest = {}; uniq.forEach(t => recentScoresByTest[t] = []);
   const dbSorted = [...DB].sort((a,b) => new Date(b.date) - new Date(a.date));
   dbSorted.forEach(r => {
       if(RECENT_LIMIT === 0 || recentScoresByTest[r.test].length < RECENT_LIMIT) {
-          recentScoresByTest[r.test].push(r);
-          globalSum += r.score;
-          globalCount++;
+          recentScoresByTest[r.test].push(r); globalSum += r.score; globalCount++;
       }
   });
   
   const avg = globalCount > 0 ? (globalSum / globalCount).toFixed(1) : 0;
   document.getElementById('kpiGlobalAvg').innerText = avg+'%';
-  
-  document.getElementById('kpiStreak').innerText = calculateStreak();
+  document.getElementById('kpiStreak').innerText = window.calculateStreak();
 
-  renderTable(DB);
-  renderAstuces();
-  renderCategories();
-  updatePsyIndicator(); 
+  window.renderTable(DB); window.renderAstuces(); window.renderCategories(); window.updatePsyIndicator(); 
 
-  const sel = document.getElementById('testSelector');
-  const oldVal = sel.value;
-  sel.innerHTML = '';
+  const sel = document.getElementById('testSelector'); const oldVal = sel.value; sel.innerHTML = '';
   uniq.forEach(t => { const o=document.createElement('option'); o.value=t; o.innerText=t; sel.appendChild(o); });
   if(oldVal && uniq.includes(oldVal)) sel.value = oldVal;
   
-  updateEtalonnageSelect();
-  updateGlobalCharts();
-  updateDetailCharts();
-  updateCoachAI();
+  window.updateEtalonnageSelect(); window.updateGlobalCharts(); window.updateDetailCharts(); window.updateCoachAI();
   
-  // Met à jour les sous-titres dynamiques
   const labelAvg = document.getElementById('labelStatAvg');
   if(labelAvg) labelAvg.innerText = RECENT_LIMIT > 0 ? `Moyenne (${RECENT_LIMIT} der.)` : `Moyenne Globale`;
   
   const subChart = document.getElementById('bottomChartSubtitle');
   if (subChart) {
-      if (RECENT_LIMIT > 0) {
-          subChart.innerHTML = `Ce graphique affiche <strong>tous vos tests</strong>. La couleur et le numéro indiquent votre <strong>Stanine Moyenne Vraie</strong> (calculée sur vos <strong>${RECENT_LIMIT} dernières sessions</strong> pour refléter votre niveau actuel).`;
-      } else {
-          subChart.innerHTML = `Ce graphique affiche <strong>tous vos tests</strong>. La couleur et le numéro indiquent votre <strong>Stanine Moyenne Vraie</strong> (calculée sur <strong>toutes vos sessions</strong> via vos paramètres d'étalonnage).`;
-      }
+      if (RECENT_LIMIT > 0) { subChart.innerHTML = `Ce graphique affiche <strong>tous vos tests</strong>. La couleur et le numéro indiquent votre <strong>Stanine Moyenne Vraie</strong> (calculée sur vos <strong>${RECENT_LIMIT} dernières sessions</strong> pour refléter votre niveau actuel).`; } 
+      else { subChart.innerHTML = `Ce graphique affiche <strong>tous vos tests</strong>. La couleur et le numéro indiquent votre <strong>Stanine Moyenne Vraie</strong> (calculée sur <strong>toutes vos sessions</strong> via vos paramètres d'étalonnage).`; }
   }
-}
+};
 
-function renderTable(dataArray) {
-  const tbody = document.querySelector('#dataTable tbody');
-  tbody.innerHTML = '';
+window.renderTable = function(dataArray) {
+  const tbody = document.querySelector('#dataTable tbody'); tbody.innerHTML = '';
   const displayData = dataArray.length > 100 && document.getElementById('tableSearch').value === '' ? dataArray.slice(0, 100) : dataArray;
   displayData.forEach((r, i) => {
     let trend = '<span style="color:var(--text-muted)">-</span>';
     const prev = dataArray.slice(i+1).find(x => x.test === r.test);
-    if(prev) {
-      if(r.score > prev.score) trend = '<span style="color:var(--success)">➚</span>';
-      else if(r.score < prev.score) trend = '<span style="color:var(--danger)">➘</span>';
-    }
+    if(prev) { if(r.score > prev.score) trend = '<span style="color:var(--success)">➚</span>'; else if(r.score < prev.score) trend = '<span style="color:var(--danger)">➘</span>'; }
     const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td style="color:var(--text-muted); font-family:monospace">${dayjs(r.date).format('DD/MM/YY')}</td>
-      <td style="font-weight:600">${r.test}</td>
-      <td>${r.score}%</td>
-      <td style="text-align:center">${trend}</td>
-      <td>${r.stanine ? `<span class="badge badge-green">St ${r.stanine}</span>` : '<span class="badge badge-gray">-</span>'}</td>
-      <td><button class="btn btn-ghost" style="padding:4px; height:auto" onclick="deleteEntry('${r.id}')"><i class="ph ph-trash"></i></button></td>
-    `;
+    tr.innerHTML = `<td style="color:var(--text-muted); font-family:monospace">${dayjs(r.date).format('DD/MM/YY')}</td><td style="font-weight:600">${r.test}</td><td>${r.score}%</td><td style="text-align:center">${trend}</td><td>${r.stanine ? `<span class="badge badge-green">St ${r.stanine}</span>` : '<span class="badge badge-gray">-</span>'}</td><td><button class="btn btn-ghost" style="padding:4px; height:auto" onclick="window.deleteEntry('${r.id}')"><i class="ph ph-trash"></i></button></td>`;
     tbody.appendChild(tr);
   });
-}
+};
 
-function filterTable() {
-    const term = document.getElementById('tableSearch').value.toLowerCase();
-    const filtered = DB.filter(item => item.test.toLowerCase().includes(term));
-    renderTable(filtered);
-}
+window.filterTable = function() { 
+    const term = document.getElementById('tableSearch').value.toLowerCase(); 
+    const filtered = DB.filter(item => item.test.toLowerCase().includes(term)); 
+    window.renderTable(filtered); 
+};
 
-function calculateStreak() {
+window.calculateStreak = function() {
   if (DB.length === 0) return 0;
   const uniqueDates = [...new Set(DB.map(d => dayjs(d.date).format('YYYY-MM-DD')))].sort().reverse();
   if (uniqueDates.length === 0) return 0;
-  const today = dayjs().format('YYYY-MM-DD');
-  const yesterday = dayjs().subtract(1, 'day').format('YYYY-MM-DD');
+  const today = dayjs().format('YYYY-MM-DD'); const yesterday = dayjs().subtract(1, 'day').format('YYYY-MM-DD');
   if (uniqueDates[0] !== today && uniqueDates[0] !== yesterday) return 0;
   let streak = 1; let currentCheck = uniqueDates[0];
   for (let i = 1; i < uniqueDates.length; i++) {
@@ -1443,33 +1774,23 @@ function calculateStreak() {
     if (currDate.diff(prevDate, 'day') === 1) { streak++; currentCheck = uniqueDates[i]; } else { break; }
   }
   return streak;
-}
+};
 
-function updateCoachAI() {
-  const titleEl = document.getElementById('coachRecommendation');
-  const reasonEl = document.getElementById('coachReason');
+window.updateCoachAI = function() {
+  const titleEl = document.getElementById('coachRecommendation'); const reasonEl = document.getElementById('coachReason');
   const quotes = ["La persévérance est la clé du succès.", "Chaque entraînement vous rapproche du but."];
   if (DB.length < 3) { titleEl.innerText = "Bienvenue !"; reasonEl.innerText = quotes[Math.floor(Math.random() * quotes.length)]; return; }
-
-  const stats = {}; const now = dayjs();
-  const dbSorted = [...DB].sort((a,b) => new Date(b.date) - new Date(a.date));
-
+  const stats = {}; const now = dayjs(); const dbSorted = [...DB].sort((a,b) => new Date(b.date) - new Date(a.date));
   dbSorted.forEach(r => {
     if (!stats[r.test]) { stats[r.test] = { name: r.test, count: 0, sum: 0, scores: [], lastDate: dayjs(r.date), totalCount: 0 }; }
     stats[r.test].totalCount++;
-    if (RECENT_LIMIT === 0 || stats[r.test].count < RECENT_LIMIT) {
-        stats[r.test].count++; 
-        stats[r.test].sum += r.score; 
-        stats[r.test].scores.push(r.score);
-    }
+    if (RECENT_LIMIT === 0 || stats[r.test].count < RECENT_LIMIT) { stats[r.test].count++; stats[r.test].sum += r.score; stats[r.test].scores.push(r.score); }
     const d = dayjs(r.date); if (d.isAfter(stats[r.test].lastDate)) stats[r.test].lastDate = d;
   });
-
   const tests = Object.values(stats);
   let recommended = null; let reason = "";
   const oldTests = tests.filter(t => t.totalCount > 1 && now.diff(t.lastDate, 'day') > 7);
   if (oldTests.length > 0) { oldTests.sort((a,b) => a.lastDate - b.lastDate); recommended = oldTests[0]; reason = `📅 Pas pratiqué depuis ${now.diff(recommended.lastDate, 'day')} jours.`; }
-  
   if (!recommended) {
     tests.forEach(t => t.avg = t.count > 0 ? t.sum / t.count : 0);
     const weakTests = tests.filter(t => t.totalCount >= 2).sort((a,b) => a.avg - b.avg);
@@ -1478,109 +1799,63 @@ function updateCoachAI() {
   if (recommended) {
     titleEl.innerText = `Focus : ${recommended.name}`; reasonEl.innerText = reason;
     const sel = document.getElementById('testSelector');
-    if(sel.value !== recommended.name) { setTimeout(() => { sel.value = recommended.name; updateDetailCharts(); }, 100); }
+    if(sel.value !== recommended.name) { setTimeout(() => { sel.value = recommended.name; window.updateDetailCharts(); }, 100); }
   }
-}
+};
 
-function getStandardDeviation(array) {
+window.getStandardDeviation = function(array) {
   if (array.length < 2) return 0;
   const n = array.length; const mean = array.reduce((a, b) => a + b) / n;
   return Math.sqrt(array.map(x => Math.pow(x - mean, 2)).reduce((a, b) => a + b) / n);
-}
+};
 
-function getChartColors() {
+window.getChartColors = function() {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     return { text: isDark ? '#94a3b8' : '#64748b', grid: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)', primary: '#4f46e5', success: '#10b981', danger: '#ef4444', warning: '#f59e0b' };
-}
+};
 
-function updateGlobalCharts() {
-  const cols = getChartColors();
+window.updateGlobalCharts = function() {
+  const cols = window.getChartColors();
   const allUniqFreq = [...new Set([...DB.map(e => e.test), ...CATEGORIES])].sort();
-  
-  // Dictionnaire universel des couleurs pour les Stanines
-  const stColorsMap = {
-      1: '#ef4444', // Rouge
-      2: '#ea580c', // Orange foncé
-      3: '#f97316', // Orange clair
-      4: '#eab308', // Jaune foncé
-      5: '#fde047', // Jaune clair
-      6: '#84cc16', // Vert jaune
-      7: '#10b981', // Vert
-      8: '#0ea5e9', // Bleu clair
-      9: '#3b82f6'  // Bleu foncé
-  };
+  const stColorsMap = { 1: '#ef4444', 2: '#ea580c', 3: '#f97316', 4: '#eab308', 5: '#fde047', 6: '#84cc16', 7: '#10b981', 8: '#0ea5e9', 9: '#3b82f6' };
   
   if(DB.length) {
       const dailyStats = {};
       DB.forEach(r => {
         const d = dayjs(r.date).format('YYYY-MM-DD');
         if(!dailyStats[d]) dailyStats[d] = { sum: 0, count: 0 };
-        dailyStats[d].sum += r.score;
-        dailyStats[d].count++;
+        dailyStats[d].sum += r.score; dailyStats[d].count++;
       });
-      
       const sortedDays = Object.keys(dailyStats).sort();
       const globalLabels = sortedDays.map(d => dayjs(d).format('DD/MM/YY'));
       const globalScores = sortedDays.map(d => parseFloat((dailyStats[d].sum / dailyStats[d].count).toFixed(1)));
-
-      const nG = globalScores.length;
-      let globalTrend = [];
+      const nG = globalScores.length; let globalTrend = [];
       if (nG > 1) {
-        let sx=0, sy=0, sxy=0, sxx=0;
-        globalScores.forEach((s, i) => { sx+=i; sy+=s; sxy+=i*s; sxx+=i*i; });
+        let sx=0, sy=0, sxy=0, sxx=0; globalScores.forEach((s, i) => { sx+=i; sy+=s; sxy+=i*s; sxx+=i*i; });
         const m = (nG*sxy - sx*sy)/(nG*sxx - sx*sx); const b = (sy - m*sx)/nG;
         globalTrend = globalScores.map((_, i) => m*i+b);
       }
-
       const ctxG = document.getElementById('globalTrendChart');
       if(ctxG) {
         if(chartInstances.globalTrend) chartInstances.globalTrend.destroy();
         chartInstances.globalTrend = new Chart(ctxG, {
-          type: 'line',
-          data: {
-            labels: globalLabels,
-            datasets: [
-              { label:'Moyenne journalière', data:globalScores, borderColor:cols.primary, backgroundColor:'rgba(79, 70, 229, 0.1)', fill:true, tension:0.3 },
-              { label:'Tendance globale', data:globalTrend, borderColor:cols.danger, borderDash:[4,4], pointRadius:0, borderWidth:2 }
-            ]
-          },
-          options: { 
-            responsive:true, maintainAspectRatio:false, 
-            scales:{ y:{beginAtZero:true, max:100, grid:{color:cols.grid}, ticks:{color:cols.text}}, x:{grid:{display:false}, ticks:{color:cols.text}} },
-            interaction: { intersect: false, mode: 'index' }, plugins: { legend: { display:false } }
-          }
+          type: 'line', data: { labels: globalLabels, datasets: [{ label:'Moyenne journalière', data:globalScores, borderColor:cols.primary, backgroundColor:'rgba(79, 70, 229, 0.1)', fill:true, tension:0.3 }, { label:'Tendance globale', data:globalTrend, borderColor:cols.danger, borderDash:[4,4], pointRadius:0, borderWidth:2 } ] },
+          options: { responsive:true, maintainAspectRatio:false, scales:{ y:{beginAtZero:true, max:100, grid:{color:cols.grid}, ticks:{color:cols.text}}, x:{grid:{display:false}, ticks:{color:cols.text}} }, interaction: { intersect: false, mode: 'index' }, plugins: { legend: { display:false } } }
         });
       }
 
-      // Bar Chart Top 10 (Base sur la limite récente)
-      const recentScoresByTest = {};
-      allUniqFreq.forEach(t => recentScoresByTest[t] = []);
+      const recentScoresByTest = {}; allUniqFreq.forEach(t => recentScoresByTest[t] = []);
       const dbSorted = [...DB].sort((a,b) => new Date(b.date) - new Date(a.date));
-      dbSorted.forEach(r => {
-          if(RECENT_LIMIT === 0 || recentScoresByTest[r.test].length < RECENT_LIMIT) {
-              recentScoresByTest[r.test].push(r);
-          }
-      });
-
-      const sums={};
-      const dbCounts={};
-      for(let t in recentScoresByTest) {
-          sums[t] = 0;
-          dbCounts[t] = recentScoresByTest[t].length;
-          recentScoresByTest[t].forEach(r => sums[t] += r.score);
-      }
-
+      dbSorted.forEach(r => { if(RECENT_LIMIT === 0 || recentScoresByTest[r.test].length < RECENT_LIMIT) { recentScoresByTest[r.test].push(r); } });
+      const sums={}; const dbCounts={};
+      for(let t in recentScoresByTest) { sums[t] = 0; dbCounts[t] = recentScoresByTest[t].length; recentScoresByTest[t].forEach(r => sums[t] += r.score); }
       const topLabs = Object.keys(dbCounts).filter(l => dbCounts[l] > 0);
       const sorted = topLabs.map(l=>({l, v:(sums[l]/dbCounts[l])})).sort((a,b)=>b.v-a.v).slice(0,10);
       
-      // Top 10 Colors based on True Stanine
       const barColors = sorted.map(item => {
-          const testName = item.l;
-          let stSum = 0; let stCount = 0;
+          const testName = item.l; let stSum = 0; let stCount = 0;
           recentScoresByTest[testName].forEach(r => {
-              let st = getClassForScore(r.score, ETALONNAGE[testName] || {});
-              if(st === "< 1") st = 1;
-              if(!st && r.stanine) st = r.stanine;
+              let st = window.getClassForScore(r.score, ETALONNAGE[testName] || {}); if(st === "< 1") st = 1; if(!st && r.stanine) st = r.stanine;
               if(st) { stSum += parseInt(st); stCount++; }
           });
           let avgStanine = stCount > 0 ? Math.round(stSum / stCount) : null;
@@ -1590,380 +1865,186 @@ function updateGlobalCharts() {
       const ctxB = document.getElementById('avgBarChart');
       if(chartInstances.bar) chartInstances.bar.destroy();
       chartInstances.bar = new Chart(ctxB, {
-        type: 'bar',
-        data: { labels: sorted.map(x=>x.l), datasets:[{ label:'Moyenne %', data:sorted.map(x=>x.v), backgroundColor: barColors, borderRadius:6 }] },
+        type: 'bar', data: { labels: sorted.map(x=>x.l), datasets:[{ label:'Moyenne %', data:sorted.map(x=>x.v), backgroundColor: barColors, borderRadius:6 }] },
         options: { indexAxis:'y', responsive:true, maintainAspectRatio:false, scales:{ x:{max:100, grid:{color:cols.grid}, ticks:{color:cols.text}}, y:{grid:{display:false}, ticks:{color:cols.text}} }, plugins:{legend:{display:false}} }
       });
   }
 
-  // --- DIAGRAMME REPARTITION EN CARRES (MOSAÏQUE / TREEMAP) ---
-  const counts = {};
-  allUniqFreq.forEach(t => counts[t] = 0);
-  DB.forEach(r => { counts[r.test]++; });
-  
+  // TREEMAP
+  const counts = {}; allUniqFreq.forEach(t => counts[t] = 0); DB.forEach(r => { counts[r.test]++; });
   const distData = allUniqFreq.map(l => ({ label: l, value: counts[l] })).sort((a,b) => b.value - a.value);
-  const distContainer = document.getElementById('squareDistribution');
-  const distLegend = document.getElementById('squareLegend');
+  const distContainer = document.getElementById('squareDistribution'); const distLegend = document.getElementById('squareLegend');
 
   if(distContainer && distLegend) {
-      distContainer.innerHTML = '';
-      distLegend.innerHTML = '';
-      
+      distContainer.innerHTML = ''; distLegend.innerHTML = '';
       const colors = ['#4f46e5','#3b82f6','#10b981','#f59e0b','#ef4444', '#8b5cf6', '#ec4899', '#14b8a6', '#f43f5e', '#06b6d4', '#d946ef', '#84cc16', '#6366f1', '#eab308', '#f97316'];
-
-      distData.forEach((d, i) => {
-           d.color = colors[allUniqFreq.indexOf(d.label) % colors.length];
-      });
-
+      distData.forEach((d, i) => { d.color = colors[allUniqFreq.indexOf(d.label) % colors.length]; });
       distData.forEach((d) => {
-          const legItem = document.createElement('div');
-          legItem.style.display = 'flex';
-          legItem.style.alignItems = 'center';
-          legItem.style.gap = '4px';
-          legItem.style.padding = '2px 6px';
-          legItem.style.borderRadius = '4px';
-          legItem.style.background = 'var(--bg-body)';
+          const legItem = document.createElement('div'); legItem.style.display = 'flex'; legItem.style.alignItems = 'center'; legItem.style.gap = '4px'; legItem.style.padding = '2px 6px'; legItem.style.borderRadius = '4px'; legItem.style.background = 'var(--bg-body)';
           legItem.innerHTML = `<span style="width:10px;height:10px;background:${d.value === 0 ? 'var(--text-muted)' : d.color};border-radius:2px; opacity:${d.value===0?'0.5':'1'}"></span> <span style="color:var(--text-main); font-weight:500;">${d.label}</span> <span style="color:var(--text-muted)">(${d.value})</span>`;
           distLegend.appendChild(legItem);
       });
-
       const nominalValue = Math.max(0.5, distData.reduce((sum, d)=>sum+d.value, 0) * 0.03);
       let totalWeight = distData.reduce((sum, d) => sum + (d.value === 0 ? nominalValue : d.value), 0);
-
       let x = 0, y = 0, w = 100, h = 100;
-      const rect = distContainer.getBoundingClientRect();
-      const cWidth = rect.width || 400;
-      const cHeight = rect.height || 220;
+      const rect = distContainer.getBoundingClientRect(); const cWidth = rect.width || 400; const cHeight = rect.height || 220;
 
       distData.forEach(d => {
-          const val = d.value === 0 ? nominalValue : d.value;
-          const ratio = totalWeight > 0 ? val / totalWeight : 0;
-
-          const pxW = (w / 100) * cWidth;
-          const pxH = (h / 100) * cHeight;
-
+          const val = d.value === 0 ? nominalValue : d.value; const ratio = totalWeight > 0 ? val / totalWeight : 0;
+          const pxW = (w / 100) * cWidth; const pxH = (h / 100) * cHeight;
           let chunkXPct = 0, chunkYPct = 0, chunkWPct = 0, chunkHPct = 0;
-
-          if (pxW > pxH) { 
-              chunkWPct = w * ratio;
-              chunkHPct = h;
-              chunkXPct = x;
-              chunkYPct = y;
-              x += chunkWPct;
-              w -= chunkWPct;
-          } else { 
-              chunkWPct = w;
-              chunkHPct = h * ratio;
-              chunkXPct = x;
-              chunkYPct = y;
-              y += chunkHPct;
-              h -= chunkHPct;
-          }
+          if (pxW > pxH) { chunkWPct = w * ratio; chunkHPct = h; chunkXPct = x; chunkYPct = y; x += chunkWPct; w -= chunkWPct; } else { chunkWPct = w; chunkHPct = h * ratio; chunkXPct = x; chunkYPct = y; y += chunkHPct; h -= chunkHPct; }
           totalWeight -= val;
-
-          const box = document.createElement('div');
-          box.style.position = 'absolute';
-          box.style.left = chunkXPct + '%';
-          box.style.top = chunkYPct + '%';
-          box.style.width = chunkWPct + '%';
-          box.style.height = chunkHPct + '%';
-          box.style.backgroundColor = d.value === 0 ? 'var(--border)' : d.color;
-          box.style.opacity = d.value === 0 ? '0.3' : '1';
-          box.style.border = '1px solid var(--bg-card)';
-          box.style.boxSizing = 'border-box';
-          box.style.overflow = 'hidden';
-          box.style.display = 'flex';
-          box.style.flexDirection = 'column';
-          box.style.alignItems = 'center';
-          box.style.justifyContent = 'center';
-          box.style.color = '#fff';
-          box.style.padding = '4px';
-          box.style.transition = '0.2s';
-          box.style.cursor = 'default';
-          box.title = `${d.label}: ${d.value} tests`;
-
-          if (d.value !== 0 && chunkWPct > 8 && chunkHPct > 15) {
-             box.innerHTML = `<span style="font-size:11px; font-weight:600; text-align:center; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.2;">${d.label}</span>
-                              <span style="font-size:14px; font-weight:800; margin-top:2px;">${d.value}</span>`;
-          }
-
+          const box = document.createElement('div'); box.style.position = 'absolute'; box.style.left = chunkXPct + '%'; box.style.top = chunkYPct + '%'; box.style.width = chunkWPct + '%'; box.style.height = chunkHPct + '%'; box.style.backgroundColor = d.value === 0 ? 'var(--border)' : d.color; box.style.opacity = d.value === 0 ? '0.3' : '1'; box.style.border = '1px solid var(--bg-card)'; box.style.boxSizing = 'border-box'; box.style.overflow = 'hidden'; box.style.display = 'flex'; box.style.flexDirection = 'column'; box.style.alignItems = 'center'; box.style.justifyContent = 'center'; box.style.color = '#fff'; box.style.padding = '4px'; box.style.transition = '0.2s'; box.style.cursor = 'default'; box.title = `${d.label}: ${d.value} tests`;
+          if (d.value !== 0 && chunkWPct > 8 && chunkHPct > 15) { box.innerHTML = `<span style="font-size:11px; font-weight:600; text-align:center; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.2;">${d.label}</span> <span style="font-size:14px; font-weight:800; margin-top:2px;">${d.value}</span>`; }
           box.onmouseenter = () => { box.style.filter = 'brightness(1.1)'; box.style.zIndex = '2'; };
           box.onmouseleave = () => { box.style.filter = 'brightness(1)'; box.style.zIndex = '1'; };
-
           distContainer.appendChild(box);
       });
   }
 
-  // --- DIAGRAMME EN BARRES (FREQUENCE ET STANINE VRAIE SUR LA LIMITE RECENTE) ---
-  const freqStats = {};
-  allUniqFreq.forEach(t => freqStats[t] = { totalCount: 0, stSum: 0, stValidCount: 0 });
-
+  // FREQUENCY BAR CHART 
+  const freqStats = {}; allUniqFreq.forEach(t => freqStats[t] = { totalCount: 0, stSum: 0, stValidCount: 0 });
   const dbSorted = [...DB].sort((a,b) => new Date(b.date) - new Date(a.date));
-  
   dbSorted.forEach(r => {
       if(freqStats[r.test]) {
           freqStats[r.test].totalCount++;
-          
           if(RECENT_LIMIT === 0 || freqStats[r.test].stValidCount < RECENT_LIMIT) {
-              let st = getClassForScore(r.score, ETALONNAGE[r.test] || {});
-              if(st === "< 1") st = 1;
-              if(!st && r.stanine) st = r.stanine;
-              
-              if(st) {
-                  freqStats[r.test].stSum += parseInt(st);
-                  freqStats[r.test].stValidCount++;
-              }
+              let st = window.getClassForScore(r.score, ETALONNAGE[r.test] || {}); if(st === "< 1") st = 1; if(!st && r.stanine) st = r.stanine;
+              if(st) { freqStats[r.test].stSum += parseInt(st); freqStats[r.test].stValidCount++; }
           }
       }
   });
 
   const freqData = allUniqFreq.map(t => {
-      const stat = freqStats[t];
-      let avgStanine = null;
-      if (stat.stValidCount > 0) {
-          avgStanine = Math.round(stat.stSum / stat.stValidCount);
-      }
+      const stat = freqStats[t]; let avgStanine = null; if (stat.stValidCount > 0) { avgStanine = Math.round(stat.stSum / stat.stValidCount); }
       return { label: t, count: stat.totalCount, stanine: avgStanine };
-  }).sort((a,b) => {
-      if (b.count !== a.count) return b.count - a.count;
-      return a.label.localeCompare(b.label);
-  });
+  }).sort((a,b) => { if (b.count !== a.count) return b.count - a.count; return a.label.localeCompare(b.label); });
 
-  const freqLabels = freqData.map(d => d.label);
-  const freqCounts = freqData.map(d => d.count);
+  const freqLabels = freqData.map(d => d.label); const freqCounts = freqData.map(d => d.count);
   const freqBgColors = freqData.map(d => d.stanine ? stColorsMap[d.stanine] || 'rgba(148, 163, 184, 0.5)' : 'rgba(148, 163, 184, 0.5)');
   const freqStanines = freqData.map(d => d.stanine);
 
   const containerFreq = document.getElementById('freqChartContainer');
-  if(containerFreq) {
-      containerFreq.style.minWidth = `max(100%, ${freqLabels.length * 35}px)`;
-  }
-
+  if(containerFreq) { containerFreq.style.minWidth = `max(100%, ${freqLabels.length * 35}px)`; }
   const ctxF = document.getElementById('freqBarChart');
   if(ctxF) {
       if(chartInstances.freq) chartInstances.freq.destroy();
       chartInstances.freq = new Chart(ctxF, {
-          type: 'bar',
-          data: {
-              labels: freqLabels,
-              datasets: [{
-                  label: 'Nombre de sessions',
-                  data: freqCounts,
-                  backgroundColor: freqBgColors,
-                  borderRadius: 4
-              }],
-              customStanines: freqStanines
-          },
-          options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              scales: {
-                  y: { beginAtZero: true, grid: { color: cols.grid }, ticks: { color: cols.text, stepSize: 1 } },
-                  x: { 
-                      grid: { display: false }, 
-                      ticks: { color: cols.text, font: { size: 10 }, autoSkip: false, maxRotation: 90, minRotation: 45 } 
-                  }
-              },
-              plugins: { 
-                  legend: { display: false },
-                  tooltip: {
-                      callbacks: {
-                          label: function(context) {
-                              const st = context.chart.data.customStanines[context.dataIndex];
-                              return `Sessions: ${context.parsed.y} | Stanine Moy. : ${st ? st : 'Non étalonné'}`;
-                          }
-                      }
-                  }
-              }
-          },
-          plugins: [{
-              id: 'stanineLabels',
-              afterDraw: chart => {
-                  const ctx = chart.ctx;
-                  ctx.save();
-                  ctx.textAlign = 'center';
-                  ctx.textBaseline = 'bottom';
-                  ctx.font = 'bold 10px "Plus Jakarta Sans", sans-serif';
-                  
-                  chart.data.datasets.forEach((dataset, i) => {
-                      const meta = chart.getDatasetMeta(i);
-                      meta.data.forEach((bar, index) => {
-                          const stanine = chart.data.customStanines[index];
-                          if(stanine && chart.data.labels[index]) {
-                              if(bar.height > 20) {
-                                  ctx.fillStyle = [4, 5].includes(stanine) ? '#1e293b' : '#ffffff';
-                                  ctx.fillText("St." + stanine, bar.x, bar.base - 5);
-                              } else {
-                                  ctx.fillStyle = cols.text;
-                                  ctx.fillText("St." + stanine, bar.x, bar.y - 5);
-                              }
-                          }
-                      });
-                  });
-                  ctx.restore();
-              }
-          }]
+          type: 'bar', data: { labels: freqLabels, datasets: [{ label: 'Nombre de sessions', data: freqCounts, backgroundColor: freqBgColors, borderRadius: 4 }], customStanines: freqStanines },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, grid: { color: cols.grid }, ticks: { color: cols.text, stepSize: 1 } }, x: { grid: { display: false }, ticks: { color: cols.text, font: { size: 10 }, autoSkip: false, maxRotation: 90, minRotation: 45 } } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: function(context) { const st = context.chart.data.customStanines[context.dataIndex]; return `Sessions: ${context.parsed.y} | Stanine Moy. : ${st ? st : 'Non étalonné'}`; } } } } },
+          plugins: [{ id: 'stanineLabels', afterDraw: chart => { const ctx = chart.ctx; ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.font = 'bold 10px "Plus Jakarta Sans", sans-serif'; chart.data.datasets.forEach((dataset, i) => { const meta = chart.getDatasetMeta(i); meta.data.forEach((bar, index) => { const stanine = chart.data.customStanines[index]; if(stanine && chart.data.labels[index]) { if(bar.height > 20) { ctx.fillStyle = [4, 5].includes(stanine) ? '#1e293b' : '#ffffff'; ctx.fillText("St." + stanine, bar.x, bar.base - 5); } else { ctx.fillStyle = cols.text; ctx.fillText("St." + stanine, bar.x, bar.y - 5); } } }); }); ctx.restore(); } }]
       });
   }
-}
+};
 
-function updateDetailCharts() {
+window.updateDetailCharts = function() {
   const name = document.getElementById('testSelector').value;
   const data = DB.filter(d=>d.test===name).sort((a,b)=>new Date(a.date)-new Date(b.date));
-  
   const etaBlock = document.getElementById('etalonnageFeedback');
-  
   if(!data.length) {
-    if(chartInstances.line) chartInstances.line.destroy();
-    if(chartInstances.stan) chartInstances.stan.destroy();
-    document.getElementById('statAvg').innerText = '—';
-    document.getElementById('statMax').innerText = '—';
-    document.getElementById('statLast').innerText = '—';
-    document.getElementById('statSD').innerText = '—';
-    etaBlock.style.display = 'none';
-    return;
+    if(chartInstances.line) chartInstances.line.destroy(); if(chartInstances.stan) chartInstances.stan.destroy();
+    document.getElementById('statAvg').innerText = '—'; document.getElementById('statMax').innerText = '—'; document.getElementById('statLast').innerText = '—'; document.getElementById('statSD').innerText = '—'; etaBlock.style.display = 'none'; return;
   }
   
-  // Limite Récente
-  let recentData = data;
-  if(RECENT_LIMIT > 0 && data.length > RECENT_LIMIT) {
-      recentData = data.slice(-RECENT_LIMIT);
-  }
-  
-  const cols = getChartColors();
-  
-  const recentScores = recentData.map(d=>d.score);
-  const avgNum = (recentScores.reduce((a,b)=>a+b,0)/recentScores.length);
-  const avg = avgNum.toFixed(1);
-  const sd = getStandardDeviation(recentScores).toFixed(1);
-  
-  // Record reste absolu (sur toutes les sessions)
+  let recentData = data; if(RECENT_LIMIT > 0 && data.length > RECENT_LIMIT) { recentData = data.slice(-RECENT_LIMIT); }
+  const cols = window.getChartColors();
+  const recentScores = recentData.map(d=>d.score); const avgNum = (recentScores.reduce((a,b)=>a+b,0)/recentScores.length); const avg = avgNum.toFixed(1); const sd = window.getStandardDeviation(recentScores).toFixed(1);
   const maxScore = Math.max(...data.map(d=>d.score));
   
-  document.getElementById('statAvg').innerText = avg+'%';
-  document.getElementById('statMax').innerText = maxScore+'%';
-  document.getElementById('statLast').innerText = scores = data[data.length-1].score + '%';
-  const sdEl = document.getElementById('statSD');
-  sdEl.innerText = `± ${sd}`;
-  sdEl.style.color = sd>15 ? cols.danger : (sd<5 ? cols.success : '#f59e0b');
+  document.getElementById('statAvg').innerText = avg+'%'; document.getElementById('statMax').innerText = maxScore+'%'; document.getElementById('statLast').innerText = data[data.length-1].score + '%';
+  const sdEl = document.getElementById('statSD'); sdEl.innerText = `± ${sd}`; sdEl.style.color = sd>15 ? cols.danger : (sd<5 ? cols.success : '#f59e0b');
 
-  const thresholds = ETALONNAGE[name];
-  let dsLines = []; 
-
+  const thresholds = ETALONNAGE[name]; let dsLines = []; 
   if (thresholds && Object.keys(thresholds).length > 0) {
       etaBlock.style.display = 'block';
-      
-      // Stanine Moyenne Vraie (calculée sur chaque session récente)
-      let trueStSum = 0;
-      let trueStCount = 0;
-      recentData.forEach(r => {
-          let st = getClassForScore(r.score, thresholds);
-          if (st === "< 1") st = 1;
-          if (!st && r.stanine) st = r.stanine;
-          if (st) { trueStSum += parseInt(st); trueStCount++; }
-      });
-      
-      let avgClass = trueStCount > 0 ? Math.round(trueStSum / trueStCount) : getClassForScore(avgNum, thresholds);
-      if (avgClass === "< 1") avgClass = 1;
-      
-      const maxClass = getClassForScore(maxScore, thresholds);
+      let trueStSum = 0; let trueStCount = 0;
+      recentData.forEach(r => { let st = window.getClassForScore(r.score, thresholds); if (st === "< 1") st = 1; if (!st && r.stanine) st = r.stanine; if (st) { trueStSum += parseInt(st); trueStCount++; } });
+      let avgClass = trueStCount > 0 ? Math.round(trueStSum / trueStCount) : window.getClassForScore(avgNum, thresholds); if (avgClass === "< 1") avgClass = 1;
+      const maxClass = window.getClassForScore(maxScore, thresholds);
       
       document.getElementById('etaAvgClass').innerHTML = `<span class="badge badge-primary" style="font-size:16px">Cl. ${avgClass}</span>`;
       document.getElementById('etaMaxClass').innerHTML = `<span class="badge badge-green" style="font-size:16px">Cl. ${maxClass}</span>`;
       
-      const numClass = parseInt(avgClass) || 1;
-      let nextClass = numClass < 9 ? numClass + 1 : 9;
-      let nextTarget = thresholds[nextClass];
-      
-      while(nextTarget === undefined && nextClass <= 9) {
-          nextClass++;
-          nextTarget = thresholds[nextClass];
-      }
-      
+      const numClass = parseInt(avgClass) || 1; let nextClass = numClass < 9 ? numClass + 1 : 9; let nextTarget = thresholds[nextClass];
+      while(nextTarget === undefined && nextClass <= 9) { nextClass++; nextTarget = thresholds[nextClass]; }
       if (nextTarget !== undefined && numClass < 9) {
-          const currentThresh = thresholds[numClass] || 0;
-          const range = nextTarget - currentThresh;
-          const progress = avgNum - currentThresh;
+          const currentThresh = thresholds[numClass] || 0; const range = nextTarget - currentThresh; const progress = avgNum - currentThresh;
           let pct = Math.max(0, Math.min(100, (progress / range) * 100));
-          
-          document.getElementById('etaProgress').style.width = pct + '%';
-          document.getElementById('etaProgress').style.background = 'var(--primary)';
-          document.getElementById('etaNextTarget').innerText = `Prochain palier (Cl. ${nextClass}) : ${nextTarget}%`;
+          document.getElementById('etaProgress').style.width = pct + '%'; document.getElementById('etaProgress').style.background = 'var(--primary)'; document.getElementById('etaNextTarget').innerText = `Prochain palier (Cl. ${nextClass}) : ${nextTarget}%`;
       } else {
-          document.getElementById('etaProgress').style.width = '100%';
-          document.getElementById('etaProgress').style.background = 'var(--success)';
-          document.getElementById('etaNextTarget').innerText = `Objectif Maximum Atteint !`;
+          document.getElementById('etaProgress').style.width = '100%'; document.getElementById('etaProgress').style.background = 'var(--success)'; document.getElementById('etaNextTarget').innerText = `Objectif Maximum Atteint !`;
       }
 
-      [4, 6, 8].forEach(c => {
-         if (thresholds[c] !== undefined) {
-             const cColor = c <= 4 ? cols.danger : (c <= 6 ? cols.warning : cols.success);
-             dsLines.push({
-                 label: `Seuil Cl. ${c}`,
-                 data: Array(data.length).fill(thresholds[c]), // Ligne s'étend sur tout le graphe complet
-                 borderColor: cColor,
-                 borderWidth: 1.5,
-                 borderDash: [5, 5],
-                 pointRadius: 0,
-                 fill: false
-             });
-         }
-      });
-  } else {
-      etaBlock.style.display = 'none';
-  }
+      [4, 6, 8].forEach(c => { if (thresholds[c] !== undefined) { const cColor = c <= 4 ? cols.danger : (c <= 6 ? cols.warning : cols.success); dsLines.push({ label: `Seuil Cl. ${c}`, data: Array(data.length).fill(thresholds[c]), borderColor: cColor, borderWidth: 1.5, borderDash: [5, 5], pointRadius: 0, fill: false }); } });
+  } else { etaBlock.style.display = 'none'; }
 
-  // Le graphique de ligne montre TOUTE L'HISTOIRE pour la visualisation
-  const ctxL = document.getElementById('scoreChart');
-  if(chartInstances.line) chartInstances.line.destroy();
-  
-  const fullScores = data.map(d=>d.score);
-  const n=data.length; let trend=[];
-  if(n>1) {
-    let sx=0, sy=0, sxy=0, sxx=0;
-    data.forEach((d,i)=>{ sx+=i; sy+=d.score; sxy+=i*d.score; sxx+=i*i; });
-    const m = (n*sxy - sx*sy)/(n*sxx - sx*sx); const b = (sy - m*sx)/n;
-    trend = data.map((_,i)=>m*i+b);
-  }
+  const ctxL = document.getElementById('scoreChart'); if(chartInstances.line) chartInstances.line.destroy();
+  const fullScores = data.map(d=>d.score); const n=data.length; let trend=[];
+  if(n>1) { let sx=0, sy=0, sxy=0, sxx=0; data.forEach((d,i)=>{ sx+=i; sy+=d.score; sxy+=i*d.score; sxx+=i*i; }); const m = (n*sxy - sx*sy)/(n*sxx - sx*sx); const b = (sy - m*sx)/n; trend = data.map((_,i)=>m*i+b); }
+  const chartDatasets = [ { label:'Score', data:fullScores, borderColor:cols.primary, backgroundColor: 'rgba(79, 70, 229, 0.1)', fill:true, tension:0.3 }, { label:'Tendance', data:trend, borderColor:cols.danger, borderDash:[4,4], pointRadius:0, borderWidth:2 }, ...dsLines ];
 
-  const chartDatasets = [
-    { label:'Score', data:fullScores, borderColor:cols.primary, backgroundColor: 'rgba(79, 70, 229, 0.1)', fill:true, tension:0.3 },
-    { label:'Tendance', data:trend, borderColor:cols.danger, borderDash:[4,4], pointRadius:0, borderWidth:2 },
-    ...dsLines
-  ];
-
-  chartInstances.line = new Chart(ctxL, {
-    type: 'line',
-    data: {
-      labels: data.map(d=>dayjs(d.date).format('DD/MM')),
-      datasets: chartDatasets
-    },
-    options: { 
-      responsive:true, maintainAspectRatio:false, 
-      scales:{ y:{beginAtZero:true, max:100, grid:{color:cols.grid}, ticks:{color:cols.text}}, x:{grid:{display:false}, ticks:{color:cols.text}} }, 
-      interaction: { intersect: false, mode: 'index' }, 
-      plugins: { legend: { display:false } } 
-    }
-  });
-
-  const ctxS = document.getElementById('stanineChart');
-  const sC = Array(9).fill(0); 
-  // Graphe stanine seulement sur les récentes
-  recentData.forEach(d=>{
-      let st = getClassForScore(d.score, thresholds);
-      if (st === "< 1") st = 1;
-      if (!st && d.stanine) st = d.stanine;
-      if (st) sC[st-1]++;
-  });
-  
+  chartInstances.line = new Chart(ctxL, { type: 'line', data: { labels: data.map(d=>dayjs(d.date).format('DD/MM')), datasets: chartDatasets }, options: { responsive:true, maintainAspectRatio:false, scales:{ y:{beginAtZero:true, max:100, grid:{color:cols.grid}, ticks:{color:cols.text}}, x:{grid:{display:false}, ticks:{color:cols.text}} }, interaction: { intersect: false, mode: 'index' }, plugins: { legend: { display:false } } } });
+  const ctxS = document.getElementById('stanineChart'); const sC = Array(9).fill(0); 
+  recentData.forEach(d=>{ let st = window.getClassForScore(d.score, thresholds); if (st === "< 1") st = 1; if (!st && d.stanine) st = d.stanine; if (st) sC[st-1]++; });
   if(chartInstances.stan) chartInstances.stan.destroy();
-  chartInstances.stan = new Chart(ctxS, {
-    type: 'bar',
-    data: { labels:[1,2,3,4,5,6,7,8,9], datasets:[{ data:sC, backgroundColor:sC.map((_,i)=>i>5?cols.success:(i>2?cols.primary:cols.danger)), borderRadius:4 }] },
-    options: { responsive:true, maintainAspectRatio:false, scales:{y:{display:false}, x:{grid:{display:false}, ticks:{color:cols.text}}}, plugins:{legend:{display:false}} }
+  chartInstances.stan = new Chart(ctxS, { type: 'bar', data: { labels:[1,2,3,4,5,6,7,8,9], datasets:[{ data:sC, backgroundColor:sC.map((_,i)=>i>5?cols.success:(i>2?cols.primary:cols.danger)), borderRadius:4 }] }, options: { responsive:true, maintainAspectRatio:false, scales:{y:{display:false}, x:{grid:{display:false}, ticks:{color:cols.text}}}, plugins:{legend:{display:false}} } });
+};
+
+/**
+ * TIER LIST
+ */
+const TIERLIST_KEY = 'pilotest_tierlist_v1';
+let TIERLIST = {};
+let tlDragging = null;
+
+window.saveTierList = function() { localStorage.setItem(TIERLIST_KEY, JSON.stringify(TIERLIST)); };
+window.loadTierList = function() { const stored = localStorage.getItem(TIERLIST_KEY); if (stored) { try { TIERLIST = JSON.parse(stored); } catch(e) { TIERLIST = {}; } } };
+window.renderTierList = function() {
+  window.loadTierList(); const allTests = getAllTestNames();
+  allTests.forEach(t => { if (!TIERLIST[t]) TIERLIST[t] = 'unranked'; });
+  const zones = ['unranked', 's', 'a', 'b', 'c', 'd'];
+  zones.forEach(z => { const el = z === 'unranked' ? document.getElementById('tierlist-unranked') : document.getElementById('tier-' + z); if (el) el.innerHTML = ''; });
+  allTests.forEach(name => {
+    const tier = TIERLIST[name] || 'unranked'; const chip = window.createTierChip(name);
+    const target = tier === 'unranked' ? document.getElementById('tierlist-unranked') : document.getElementById('tier-' + tier);
+    if (target) target.appendChild(chip);
   });
-}
-init();
+  const unrankedEl = document.getElementById('tierlist-unranked');
+  if (unrankedEl && unrankedEl.children.length === 0) {
+    const hint = document.createElement('span'); hint.id = 'tierlist-empty-hint'; hint.style.cssText = 'font-size:13px; color:var(--text-muted); align-self:center;';
+    hint.textContent = allTests.length === 0 ? 'Aucun test à classer — ajoutez des scores pour commencer.' : 'Tous les tests sont classés 🎉';
+    unrankedEl.appendChild(hint);
+  }
+};
+
+window.createTierChip = function(name) {
+  const chip = document.createElement('div'); chip.className = 'tier-chip'; chip.draggable = true; chip.dataset.test = name; chip.innerHTML = `<i class="ph ph-dots-six"></i>${name}`;
+  chip.addEventListener('dragstart', e => { tlDragging = chip; chip.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', name); });
+  chip.addEventListener('dragend', () => { chip.classList.remove('dragging'); tlDragging = null; });
+  return chip;
+};
+window.tlDragOver = function(e, zone) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; zone.classList.add('drag-over'); };
+window.tlDragLeave = function(zone) { zone.classList.remove('drag-over'); };
+window.tlDrop = function(e, tierKey) {
+  e.preventDefault();
+  const zone = tierKey === 'unranked' ? document.getElementById('tierlist-unranked') : document.getElementById('tier-' + tierKey);
+  if (zone) zone.classList.remove('drag-over');
+  const name = e.dataTransfer.getData('text/plain'); if (!name) return;
+  TIERLIST[name] = tierKey; window.saveTierList(); window.renderTierList();
+};
+window.resetTierList = function() { 
+  window.customConfirm('Remettre tous les tests en "Non classés" ?', () => { 
+      TIERLIST = {}; window.saveTierList(); window.renderTierList(); 
+  }); 
+};
+
+const _baseUpdateUI = window.updateUI;
+window.updateUI = function() { _baseUpdateUI.apply(this, arguments); window.renderTierList(); };
+
+// Démarrage
+window.init();
+
 </script>
 </body>
 </html>
