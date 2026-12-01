@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>Pilotest – Smart Coach (v5.18)</title>
+  <title>Pilotest – Smart Coach (v5.20)</title>
   
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,6 +82,7 @@
     .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 15px rgba(79, 70, 229, 0.3); }
     .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
     .btn-ghost:hover { background: rgba(0,0,0,0.03); color: var(--text-main); border-color: var(--text-muted); }
+    .btn-ghost.active { background: var(--primary); color: white; border-color: var(--primary); }
     .btn-danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
     .btn-danger:hover { background: rgba(239, 68, 68, 0.2); }
     
@@ -94,12 +95,21 @@
 
     /* DASHBOARD GRID */
     .grid-dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 25px; }
+    .grid-dimensions { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
     .bento-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 25px; }
     .bento-col { display: flex; flex-direction: column; gap: 20px; }
     .kpi-card { background: var(--bg-card); padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); display: flex; flex-direction: column; position: relative; overflow: hidden; }
     .kpi-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(79, 70, 229, 0.1); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 12px; }
     .kpi-val { font-size: 32px; font-weight: 800; color: var(--text-main); }
     .kpi-label { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* DIMENSION KPI CARD */
+    .dim-card { background: var(--bg-body); padding: 16px; border-radius: 14px; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: transform 0.2s, border-color 0.2s; }
+    .dim-card:hover { transform: translateY(-2px); border-color: var(--primary-light); }
+    .dim-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .dim-title { font-size: 13px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
+    .dim-score { font-size: 26px; font-weight: 800; color: var(--text-main); line-height: 1.1; }
+    .dim-meta { font-size: 11px; color: var(--text-muted); margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
 
     /* COACH AI CARD */
     .card-coach { background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%); color: white; border: none; }
@@ -118,10 +128,12 @@
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: rgba(0,0,0,0.02); }
     
-    .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
     .badge-green { background: rgba(16, 185, 129, 0.15); color: #10b981; }
     .badge-gray { background: rgba(148, 163, 184, 0.15); color: var(--text-muted); }
     .badge-primary { background: rgba(79, 70, 229, 0.15); color: var(--primary); }
+    .badge-psy { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
+    .badge-dim { background: rgba(14, 165, 233, 0.15); color: #0ea5e9; }
 
     /* PROGRESS BAR ETA */
     .eta-bar-bg { width: 100%; background: var(--bg-body); height: 10px; border-radius: 5px; overflow: hidden; position: relative; margin-top: 5px; border: 1px solid var(--border); }
@@ -173,6 +185,32 @@
     .rank-meter-fill { height: 100%; background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981); position: absolute; top:0; left:0; width: 100%; opacity: 0.5;}
     .rank-marker { position: absolute; top: -5px; bottom: -5px; width: 4px; background: var(--text-main); border-radius: 2px; box-shadow: 0 0 5px rgba(0,0,0,0.5); z-index: 10; transition: left 1s ease-out;}
 
+    /* FIREBASE AUTH & SYNC WIDGETS */
+    .auth-sidebar-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sync-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--text-muted);
+    }
+    .sync-indicator.synced { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+    .sync-indicator.syncing { background: rgba(14, 165, 233, 0.15); color: var(--info); }
+    .sync-indicator.error { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
     /* MOBILE ADAPTATION */
     @media (max-width: 768px) {
       .app-shell { flex-direction: column; }
@@ -185,10 +223,11 @@
       .nav-text { font-size: 10px; }
       
       .main-content { padding: 20px 15px 100px 15px; }
-      .header-mobile { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+      .header-mobile { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 8px; }
       .header-mobile h1 { font-size: 20px; margin: 0; color: var(--text-main); }
       
       .grid-dashboard, .bento-grid, .quick-add-grid { grid-template-columns: 1fr; }
+      .grid-dimensions { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
       .desktop-only { display: none; }
     }
   </style>
@@ -235,6 +274,20 @@
     </ul>
     
     <div style="margin-top:auto" class="desktop-only">
+      <!-- FIREBASE AUTH WIDGET (DESKTOP) -->
+      <div class="auth-sidebar-box" id="sidebarAuthBox">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="sync-indicator" id="cloudSyncBadge"><i class="ph-fill ph-cloud-slash"></i> Hors-ligne</span>
+        </div>
+        <div id="sidebarUserInfo" style="display:none; font-size:12px; font-weight:600; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+        <button id="sidebarLoginBtn" onclick="window.openAuthModal()" class="btn btn-primary" style="width:100%; justify-content:center; padding: 8px 12px; font-size:13px;">
+          <i class="ph-bold ph-sign-in"></i> Connexion Cloud
+        </button>
+        <button id="sidebarLogoutBtn" onclick="window.firebaseLogout()" class="btn btn-ghost" style="display:none; width:100%; justify-content:center; padding: 6px 12px; font-size:12px; color:var(--danger);">
+          <i class="ph-bold ph-sign-out"></i> Déconnexion
+        </button>
+      </div>
+
       <button id="themeToggle" class="btn btn-ghost" style="width:100%">
         <i class="ph ph-moon"></i> Mode sombre
       </button>
@@ -247,9 +300,14 @@
     <!-- HEADER MOBILE -->
     <div class="header-mobile">
       <h1 id="mobileHeaderTitle">Dashboard</h1>
-      <button onclick="toggleTheme()" class="btn btn-ghost" style="padding: 8px;">
-        <i class="ph ph-moon" style="font-size: 20px;"></i>
-      </button>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button id="mobileAuthBtn" onclick="window.openAuthModal()" class="btn btn-ghost" style="padding: 8px;" title="Connexion Cloud">
+          <i class="ph ph-cloud" id="mobileCloudIcon" style="font-size: 20px;"></i>
+        </button>
+        <button onclick="toggleTheme()" class="btn btn-ghost" style="padding: 8px;">
+          <i class="ph ph-moon" style="font-size: 20px;"></i>
+        </button>
+      </div>
     </div>
 
     <!-- VIEW: DASHBOARD -->
@@ -257,6 +315,20 @@
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 25px;">
         <h1 style="margin: 0;" class="desktop-only">Vue d'ensemble</h1>
         <div class="desktop-only text-muted" id="currentDateDisplay"></div>
+      </div>
+
+      <!-- TABS DASHBOARD (PSY 0 / PSY 1) -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 25px;">
+        <div id="dashboard-tabs" style="display: flex; gap: 8px; background: var(--bg-card); padding: 6px; border-radius: 12px; border: 1px solid var(--border); width: fit-content; flex-wrap: wrap;">
+           <button class="btn btn-primary" id="btn-filter-ALL" onclick="setDashboardFilter('ALL')">Tous les tests</button>
+           <button class="btn btn-ghost" id="btn-filter-PSY0" onclick="setDashboardFilter('PSY0')">Dashboard PSY 0</button>
+           <button class="btn btn-ghost" id="btn-filter-PSY1" onclick="setDashboardFilter('PSY1')">Dashboard PSY 1</button>
+        </div>
+        <div id="activeStartDateBanner" style="display: none; align-items: center; gap: 8px; background: rgba(14, 165, 233, 0.12); color: var(--info); border: 1px solid rgba(14, 165, 233, 0.3); padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;">
+           <i class="ph-fill ph-calendar-check"></i>
+           <span id="activeStartDateText"></span>
+           <button onclick="clearStartDateFilter()" style="background: transparent; border: none; color: var(--info); cursor: pointer; font-weight: bold; padding: 0 4px;" title="Retirer le filtre de date">✕</button>
+        </div>
       </div>
 
       <!-- INDICATEURS PSY 0 / PSY 1 -->
@@ -309,6 +381,21 @@
           <div class="kpi-icon" style="color:var(--warning); background:rgba(245,158,11,0.1)"><i class="ph ph-target"></i></div>
           <div class="kpi-val" id="kpiUnique">0</div>
           <div class="kpi-label">Types de Tests</div>
+        </div>
+      </div>
+
+      <!-- KPI SCORES PAR DIMENSION (PSY 0 / PSY 1 / ALL) -->
+      <div class="card" style="padding: 20px; margin-bottom: 25px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+          <h3 style="font-size: 16px; margin: 0; display: flex; align-items: center; gap: 8px;">
+            <i class="ph-fill ph-squares-four" style="color: var(--info)"></i> Scores par Dimension Cognitive
+          </h3>
+          <button class="btn btn-ghost" style="font-size: 12px; padding: 6px 12px;" onclick="switchTab('settings')">
+            <i class="ph ph-sliders"></i> Configurer les familles
+          </button>
+        </div>
+        <div id="dimensionsKpiGrid" class="grid-dimensions">
+          <!-- Injecté dynamiquement en JS -->
         </div>
       </div>
 
@@ -383,7 +470,6 @@
           <i class="ph-fill ph-chart-bar" style="color: var(--primary)"></i> Fréquence des tests & Niveau Actuel (Stanines)
         </h3>
         <div style="overflow-x: auto; border-radius: 8px; padding-bottom: 10px;">
-          <!-- Hauteur fixée à 400px -->
           <div id="freqChartContainer" style="height: 400px; min-width: 100%;">
             <canvas id="freqBarChart"></canvas>
           </div>
@@ -405,7 +491,7 @@
         </div>
         <p class="tierlist-hint">
           <i class="ph ph-arrows-out-cardinal"></i>
-          Glissez-déposez vos tests dans les tiers selon votre ressenti. Sauvegarde automatique.
+          Glissez-déposez vos tests dans les tiers selon votre ressenti. (Adapté selon les filtres PSY0/PSY1 du Dashboard).
         </p>
 
         <!-- Pool non classé -->
@@ -539,7 +625,7 @@
         <h1>Historique complet</h1>
         <div style="position:relative; width: 300px;">
           <i class="ph-magnifying-glass" style="position:absolute; left:12px; top:12px; color:var(--text-muted)"></i>
-          <input type="text" id="tableSearch" placeholder="Rechercher un test..." style="padding-left:35px">
+          <input type="text" id="tableSearch" placeholder="Rechercher un test ou dimension..." style="padding-left:35px">
         </div>
       </div>
       
@@ -550,6 +636,7 @@
               <tr>
                 <th>Date</th>
                 <th>Test</th>
+                <th>Phase / Dimension</th>
                 <th>Score</th>
                 <th>Trend</th>
                 <th>Stanine</th>
@@ -562,7 +649,7 @@
       </div>
     </div>
 
-    <!-- VIEW: EXAM (NOUVEAU) -->
+    <!-- VIEW: EXAM -->
     <div id="view-exam" class="section">
       
       <!-- ETAT 0: LANDING & HISTORY -->
@@ -576,7 +663,7 @@
          
          <div class="card" style="border-left: 4px solid var(--primary);">
             <p class="text-muted" style="margin:0; line-height: 1.5; font-size: 14px;">
-               Ce mode vous propose 12 exercices aléatoires (parmi vos tests connus) à réaliser d'affilée. Vous disposez de 90 minutes. À la fin, importez votre fichier de scores pour découvrir votre moyenne, votre classement sur 4000 candidats et l'estimation de votre réussite aux sélections (critères AF PSY0).
+               Ce mode vous propose 12 exercices aléatoires (parmi vos tests connus, basés sur le filtre de votre Dashboard) à réaliser d'affilée. Vous disposez de 90 minutes. À la fin, importez votre fichier de scores pour découvrir votre moyenne, votre classement sur 4000 candidats et l'estimation de votre réussite aux sélections.
             </p>
          </div>
 
@@ -663,7 +750,7 @@
       <div id="exam-result" style="display:none;">
          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 25px;">
             <div>
-               <h1 style="margin-bottom: 5px;">Bilan des Sélections PSY0</h1>
+               <h1 style="margin-bottom: 5px;">Bilan des Sélections</h1>
                <div class="text-muted" id="res-exam-date"></div>
             </div>
             <button class="btn btn-ghost" onclick="closeExamResult()"><i class="ph-bold ph-arrow-left"></i> Retour aux examens</button>
@@ -713,19 +800,51 @@
          </div>
       </div>
     </div>
-    <!-- END VIEW: EXAM -->
 
     <!-- VIEW: SETTINGS -->
     <div id="view-settings" class="section">
       <h1>Réglages & Données</h1>
 
-      <!-- NIVEAU ACTUEL (LIMIT) -->
+      <!-- COMPTE CLOUD & SYNCHRONISATION FIREBASE -->
+      <div class="card" style="border-left: 4px solid var(--primary);" id="settingsCloudCard">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:15px;">
+          <h3 style="display:flex; align-items:center; gap:8px; margin:0;"><i class="ph-fill ph-cloud-check" style="color:var(--primary)"></i> Compte & Synchronisation Cloud (Firebase)</h3>
+          <span class="sync-indicator" id="settingsCloudSyncBadge"><i class="ph-fill ph-cloud-slash"></i> Non connecté</span>
+        </div>
+        <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Connectez-vous pour sauvegarder automatiquement l'ensemble de vos scores, étalonnages, dimensions, fiches d'astuces, tier-list et examens dans le Cloud et y accéder depuis tous vos appareils.</p>
+        
+        <div id="settingsCloudLoggedOut">
+          <button class="btn btn-primary" onclick="window.openAuthModal()">
+            <i class="ph-bold ph-sign-in"></i> Se connecter ou créer un compte
+          </button>
+        </div>
+
+        <div id="settingsCloudLoggedIn" style="display:none; flex-direction:column; gap:15px;">
+          <div style="background:var(--bg-body); padding:15px; border-radius:12px; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-size:12px; color:var(--text-muted); font-weight:600;">COMPTE CONNECTÉ</div>
+              <div id="settingsUserEmail" style="font-size:16px; font-weight:700; color:var(--text-main); margin-top:2px;">—</div>
+              <div id="settingsLastSyncText" style="font-size:12px; color:var(--text-muted); margin-top:4px;">En attente de synchronisation...</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-ghost" onclick="window.forceCloudUpload()" title="Forcer l'envoi des données locales vers le Cloud">
+                <i class="ph-bold ph-cloud-arrow-up"></i> Forcer l'envoi
+              </button>
+              <button class="btn btn-danger" onclick="window.firebaseLogout()">
+                <i class="ph-bold ph-sign-out"></i> Déconnexion
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NIVEAU ACTUEL (LIMIT & DATE DE DEBUT) -->
       <div class="card" style="border-left: 4px solid var(--info);">
         <h3 style="display:flex; align-items:center; gap:8px;"><i class="ph-fill ph-clock" style="color:var(--info)"></i> Fenêtre d'Analyse (Niveau Actuel)</h3>
-        <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Calculez votre niveau (Stanine, Moyennes, conseils IA) uniquement sur vos dernières tentatives pour refléter votre niveau <strong>actuel</strong> (et non vos notes de débutants).</p>
+        <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Calculez votre niveau (Stanine, Moyennes, Dimensions, conseils IA) uniquement sur vos dernières tentatives ou <strong>à partir d'une date précise</strong> pour refléter votre niveau actuel.</p>
         
-        <div class="form-group" style="display: flex; gap: 10px; max-width: 400px; align-items: flex-end;">
-          <div style="flex:1">
+        <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end;">
+          <div style="flex: 1; min-width: 220px;">
              <label class="form-label">Prendre en compte :</label>
              <select id="recentLimitSelect">
                 <option value="0">Toutes les sessions (Historique complet)</option>
@@ -734,13 +853,22 @@
                 <option value="20">Les 20 dernières sessions</option>
              </select>
           </div>
-          <button class="btn btn-primary" onclick="saveRecentLimit()" id="btnSaveRecentLimit"><i class="ph-bold ph-floppy-disk"></i></button>
+          <div style="flex: 1; min-width: 220px;">
+             <label class="form-label">À partir de (Date de début) :</label>
+             <div style="display: flex; gap: 6px;">
+               <input type="date" id="startDateFilterInput">
+               <button class="btn btn-ghost" onclick="clearStartDateFilter()" title="Effacer la date" style="padding: 0 12px;"><i class="ph ph-x"></i></button>
+             </div>
+          </div>
+          <button class="btn btn-primary" onclick="saveRecentLimit()" id="btnSaveRecentLimit" style="height: 44px;">
+            <i class="ph-bold ph-floppy-disk"></i> Appliquer
+          </button>
         </div>
       </div>
 
       <!-- DATES PSY 0 / PSY 1 -->
-      <div class="card" style="border-left: 4px solid #8b5cf6;">
-        <h3 style="display:flex; align-items:center; gap:8px;"><i class="ph-fill ph-calendar" style="color:#8b5cf6"></i> Dates Sélections (PSY 0 / PSY 1)</h3>
+      <div class="card" style="border-left: 4px solid #ec4899;">
+        <h3 style="display:flex; align-items:center; gap:8px;"><i class="ph-fill ph-calendar" style="color:#ec4899"></i> Dates Sélections (PSY 0 / PSY 1)</h3>
         <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Indiquez les dates de vos épreuves pour afficher un compte à rebours sur le tableau de bord.</p>
         
         <div style="display:flex; gap:15px; flex-wrap:wrap;">
@@ -757,37 +885,69 @@
             <i class="ph-bold ph-floppy-disk"></i> Enregistrer les dates
         </button>
       </div>
-
-      <!-- CATEGORIES SETUP -->
-      <div class="card" style="border-left: 4px solid var(--success);">
-        <h3 style="display:flex; align-items:center; gap:8px;"><i class="ph-fill ph-list-plus" style="color:var(--success)"></i> Gérer les Catégories (Tests)</h3>
-        <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Ajoutez manuellement le nom d'un test que vous n'avez pas encore passé. Il apparaîtra dans le graphique de répartition (en gris) et dans les listes.</p>
+      
+      <!-- FAMILLES DE DIMENSIONS -->
+      <div class="card" style="border-left: 4px solid #0ea5e9;">
+        <h3 style="display:flex; align-items:center; gap:8px;"><i class="ph-fill ph-squares-four" style="color:#0ea5e9"></i> Familles de Dimensions Cognitives</h3>
+        <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Ajoutez, renommez ou supprimez des familles de dimensions pour regrouper vos épreuves sur les Dashboards PSY 0 et PSY 1.</p>
         
-        <div class="form-group" style="display: flex; gap: 10px; max-width: 400px;">
-          <input type="text" id="newCategoryInput" placeholder="Nouveau test (ex: M2 Back...)">
-          <button class="btn btn-primary" onclick="addCustomCategory()"><i class="ph-bold ph-plus"></i></button>
+        <div class="form-group" style="display: flex; gap: 10px; max-width: 420px;">
+          <input type="text" id="newDimensionInput" placeholder="Nouvelle dimension (ex: Raisonnement...)" onkeydown="if(event.key==='Enter') addDimension()">
+          <button class="btn btn-primary" onclick="addDimension()" title="Ajouter la famille"><i class="ph-bold ph-plus"></i> Ajouter</button>
         </div>
         
-        <div id="categoriesList" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px;">
+        <div id="dimensionsList" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px;">
           <!-- JS fills this -->
         </div>
       </div>
-      
+
+      <!-- ÉTALONNAGE & CLASSIFICATION DES TESTS -->
       <div class="card" style="border-left: 4px solid var(--primary);">
-        <h3 style="display:flex; align-items:center; gap:8px;"><i class="ph-fill ph-crosshair" style="color:var(--primary)"></i> Étalonnage des Classes (Stanines)</h3>
-        <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Pour chaque test, renseignez le score minimum (%) correspondant à chaque classe pour vous situer par rapport aux autres candidats et afficher les seuils sur vos graphiques.</p>
+        <h3 style="display:flex; align-items:center; gap:8px;"><i class="ph-fill ph-crosshair" style="color:var(--primary)"></i> Étalonnage & Classification des tests</h3>
+        <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Pour chaque test, renseignez sa phase (PSY 0 ou PSY 1), sa famille de dimension cognitive, ainsi que le score minimum (%) correspondant à chaque classe.</p>
         
-        <div class="form-group" style="max-width: 400px;">
-          <label class="form-label">Sélectionnez le test à étalonner</label>
-          <select id="etalonnageTest" onchange="loadEtalonnageForm()"></select>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px;">
+            <div class="form-group" style="flex: 2; min-width: 200px; margin-bottom: 0;">
+                <label class="form-label">Sélectionnez le test</label>
+                <select id="etalonnageTest" onchange="loadEtalonnageForm()"></select>
+            </div>
+            <div class="form-group" style="flex: 1; min-width: 150px; margin-bottom: 0;">
+                <label class="form-label">Phase de l'épreuve</label>
+                <select id="etalonnageType">
+                    <option value="ALL">Non défini / Les deux</option>
+                    <option value="PSY0">PSY 0</option>
+                    <option value="PSY1">PSY 1</option>
+                </select>
+            </div>
+            <div class="form-group" style="flex: 1.5; min-width: 180px; margin-bottom: 0;">
+                <label class="form-label">Famille de Dimension</label>
+                <select id="etalonnageDimension">
+                    <option value="">-- Non classé --</option>
+                </select>
+            </div>
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 15px; margin-bottom: 20px;" id="etalonnageGrid">
           <!-- JS fills this -->
         </div>
         <button class="btn btn-primary" onclick="saveEtalonnage()" id="btnSaveEta">
-          <i class="ph-bold ph-floppy-disk"></i> Enregistrer les seuils
+          <i class="ph-bold ph-floppy-disk"></i> Enregistrer pour ce test
         </button>
+      </div>
+
+      <!-- CATEGORIES SETUP -->
+      <div class="card" style="border-left: 4px solid var(--success);">
+        <h3 style="display:flex; align-items:center; gap:8px;"><i class="ph-fill ph-list-plus" style="color:var(--success)"></i> Ajouter un test manuel</h3>
+        <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Ajoutez le nom d'un test que vous n'avez pas encore passé pour qu'il apparaisse dans l'étalonnage et les listes.</p>
+        
+        <div class="form-group" style="display: flex; gap: 10px; max-width: 400px;">
+          <input type="text" id="newCategoryInput" placeholder="Nouveau test (ex: M2 Back...)" onkeydown="if(event.key==='Enter') addCustomCategory()">
+          <button class="btn btn-primary" onclick="addCustomCategory()"><i class="ph-bold ph-plus"></i></button>
+        </div>
+        
+        <div id="categoriesList" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px;">
+          <!-- JS fills this -->
+        </div>
       </div>
 
       <!-- SAUVEGARDES GLOBALES -->
@@ -813,7 +973,7 @@
 
         <div class="card">
           <h3><i class="ph-fill ph-sliders" style="color:var(--text-main)"></i> Paramètres (JSON)</h3>
-          <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Sauvegardez ou restaurez l'intégralité de vos réglages (Étalo., fiches d'astuces, catégories personnalisées, dates PSY).</p>
+          <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Sauvegardez ou restaurez l'intégralité de vos réglages (Étalo., classifications PSY, dimensions, fiches d'astuces, dates).</p>
           
           <button id="btnImportSettings" class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:10px;">
              <i class="ph-bold ph-upload-simple"></i> Importer paramètres
@@ -828,7 +988,7 @@
 
         <div class="card">
           <h3><i class="ph-fill ph-warning" style="color:var(--danger)"></i> Zone de Danger</h3>
-          <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Attention, ces actions suppriment vos données de l'ordinateur.</p>
+          <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Attention, ces actions suppriment vos données de l'ordinateur (et du Cloud si connecté).</p>
           <button id="btnReset" class="btn btn-danger" style="width:100%; justify-content:center">
              <i class="ph-bold ph-trash"></i> Tout effacer
           </button>
@@ -836,7 +996,74 @@
       </div>
       
       <div class="text-center text-muted" style="text-align:center; font-size:12px; margin-top:20px;">
-        Pilotest Smart Coach v5.18 • Données stockées localement
+        Pilotest Smart Coach v5.20 • Synchronisation Cloud Firebase & Stockage Local
+      </div>
+    </div>
+
+    <!-- MODAL AUTHENTIFICATION FIREBASE -->
+    <div id="authModal" class="modal-overlay" style="z-index: 10001;" onclick="if(event.target === this) window.closeAuthModal()">
+      <div class="modal-content" style="max-width: 430px; padding: 30px;">
+        <button class="modal-close" onclick="window.closeAuthModal()"><i class="ph ph-x"></i></button>
+        
+        <div id="authModalLoggedOutView">
+          <div style="text-align:center; margin-bottom:20px;">
+            <div style="width:48px; height:48px; border-radius:14px; background:rgba(79,70,229,0.12); color:var(--primary); display:inline-flex; align-items:center; justify-content:center; font-size:24px; margin-bottom:10px;">
+              <i class="ph-fill ph-cloud-arrow-up"></i>
+            </div>
+            <h2 style="margin:0 0 6px 0; font-size:22px;">Synchronisation Cloud</h2>
+            <p class="text-muted" style="margin:0; font-size:13px;">Sauvegardez et synchronisez vos résultats Pilotest en temps réel.</p>
+          </div>
+
+          <div style="display:flex; gap:8px; background:var(--bg-body); padding:4px; border-radius:10px; border:1px solid var(--border); margin-bottom:18px;">
+            <button id="authTabLogin" class="btn btn-primary" style="flex:1; justify-content:center; padding:8px;" onclick="window.switchAuthMode('login')">Connexion</button>
+            <button id="authTabSignup" class="btn btn-ghost" style="flex:1; justify-content:center; padding:8px; border:none;" onclick="window.switchAuthMode('signup')">Inscription</button>
+          </div>
+
+          <div id="authErrorBox" style="display:none; background:rgba(239,68,68,0.1); border:1px solid var(--danger); color:var(--danger); padding:10px 12px; border-radius:10px; font-size:13px; margin-bottom:15px;"></div>
+
+          <form onsubmit="window.handleEmailAuth(event)">
+            <div class="form-group">
+              <label class="form-label">Adresse Email</label>
+              <input type="email" id="authEmailInput" required placeholder="pilote@exemple.fr">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mot de passe</label>
+              <input type="password" id="authPasswordInput" required minlength="6" placeholder="••••••••">
+            </div>
+            <button type="submit" id="authSubmitBtn" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;">
+              Se connecter
+            </button>
+          </form>
+
+          <div style="display:flex; align-items:center; gap:10px; margin:18px 0; color:var(--text-muted); font-size:12px;">
+            <div style="flex:1; height:1px; background:var(--border);"></div>
+            <span>OU</span>
+            <div style="flex:1; height:1px; background:var(--border);"></div>
+          </div>
+
+          <button type="button" onclick="window.handleGoogleAuth()" class="btn btn-ghost" style="width:100%; justify-content:center; padding:11px; font-weight:600;">
+            <i class="ph-bold ph-google-logo" style="font-size:18px; color:#ea4335;"></i> Continuer avec Google
+          </button>
+        </div>
+
+        <div id="authModalLoggedInView" style="display:none; text-align:center;">
+          <div style="width:54px; height:54px; border-radius:50%; background:rgba(16,185,129,0.15); color:var(--success); display:inline-flex; align-items:center; justify-content:center; font-size:28px; margin-bottom:12px;">
+            <i class="ph-fill ph-check-circle"></i>
+          </div>
+          <h2 style="margin:0 0 6px 0; font-size:20px;">Compte Connecté</h2>
+          <p id="modalUserEmail" style="font-weight:700; color:var(--primary); margin:0 0 15px 0; font-size:14px;"></p>
+          <p class="text-muted" style="font-size:13px; margin-bottom:20px; line-height:1.5;">
+            Vos données sont automatiquement enregistrées et synchronisées dans Firebase Firestore à chaque modification.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button class="btn btn-ghost" style="width:100%; justify-content:center;" onclick="window.forceCloudUpload(); window.closeAuthModal();">
+              <i class="ph-bold ph-cloud-arrow-up"></i> Synchroniser maintenant
+            </button>
+            <button class="btn btn-danger" style="width:100%; justify-content:center;" onclick="window.firebaseLogout(); window.closeAuthModal();">
+              <i class="ph-bold ph-sign-out"></i> Se déconnecter
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -848,6 +1075,24 @@
           <i class="ph-fill ph-lightbulb" style="color:var(--warning)"></i> <span id="modalTitleText"></span>
         </h2>
         <div id="modalContentText" style="white-space: pre-wrap; line-height: 1.7; font-size: 16px; color: var(--text-main);"></div>
+      </div>
+    </div>
+
+    <!-- MODAL RENOMMER DIMENSION -->
+    <div id="renameDimModal" class="modal-overlay" onclick="if(event.target === this) window.closeRenameDimModal()">
+      <div class="modal-content" style="max-width: 420px; padding: 28px;">
+        <button class="modal-close" onclick="window.closeRenameDimModal()"><i class="ph ph-x"></i></button>
+        <h3 style="margin-bottom: 15px; display:flex; align-items:center; gap:8px;">
+          <i class="ph-fill ph-pencil-simple" style="color:var(--primary)"></i> Renommer la dimension
+        </h3>
+        <div class="form-group">
+          <label class="form-label">Nouveau nom</label>
+          <input type="text" id="renameDimInput" onkeydown="if(event.key==='Enter') window.confirmRenameDim()">
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top: 20px;">
+          <button class="btn btn-ghost" onclick="window.closeRenameDimModal()">Annuler</button>
+          <button class="btn btn-primary" onclick="window.confirmRenameDim()">Enregistrer</button>
+        </div>
       </div>
     </div>
 
@@ -866,6 +1111,351 @@
   </main>
 </div>
 
+<!-- FIREBASE SDK MODULE (AUTH + FIRESTORE) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+  import {
+    getAuth,
+    onAuthStateChanged,
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    onSnapshot
+  } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAUPD1Q3NafGhwMzPR5DWpoYkzytmVjxi0",
+    authDomain: "psyanalyzer.firebaseapp.com",
+    projectId: "psyanalyzer",
+    storageBucket: "psyanalyzer.firebasestorage.app",
+    messagingSenderId: "564945704168",
+    appId: "1:564945704168:web:0fd8555f0590b361e0a55d"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const googleProvider = new GoogleAuthProvider();
+
+  let currentUser = null;
+  let unsubscribeSnapshot = null;
+  let isApplyingRemoteUpdate = false;
+  let syncDebounceTimer = null;
+  let authMode = 'login';
+
+  function updateSyncStatus(state, label) {
+    const badges = [
+      document.getElementById('cloudSyncBadge'),
+      document.getElementById('settingsCloudSyncBadge')
+    ];
+    const mobileIcon = document.getElementById('mobileCloudIcon');
+    const lastSyncText = document.getElementById('settingsLastSyncText');
+
+    badges.forEach(badge => {
+      if (!badge) return;
+      badge.className = 'sync-indicator ' + (state || '');
+      if (state === 'synced') {
+        badge.innerHTML = `<i class="ph-fill ph-cloud-check"></i> ${label || 'Synchronisé'}`;
+      } else if (state === 'syncing') {
+        badge.innerHTML = `<i class="ph-bold ph-arrows-clockwise"></i> ${label || 'Synchronisation...'}`;
+      } else if (state === 'error') {
+        badge.innerHTML = `<i class="ph-fill ph-warning-circle"></i> ${label || 'Erreur Sync'}`;
+      } else {
+        badge.innerHTML = `<i class="ph-fill ph-cloud-slash"></i> ${label || 'Hors-ligne'}`;
+      }
+    });
+
+    if (mobileIcon) {
+      if (state === 'synced') {
+        mobileIcon.className = 'ph-fill ph-cloud-check';
+        mobileIcon.style.color = 'var(--success)';
+      } else if (state === 'syncing') {
+        mobileIcon.className = 'ph-bold ph-arrows-clockwise';
+        mobileIcon.style.color = 'var(--info)';
+      } else if (state === 'error') {
+        mobileIcon.className = 'ph-fill ph-warning-circle';
+        mobileIcon.style.color = 'var(--danger)';
+      } else {
+        mobileIcon.className = 'ph ph-cloud';
+        mobileIcon.style.color = '';
+      }
+    }
+
+    if (lastSyncText && state === 'synced') {
+      lastSyncText.innerText = `Dernière synchronisation : ${window.dayjs ? window.dayjs().format('DD/MM/YYYY à HH:mm:ss') : new Date().toLocaleTimeString()}`;
+    }
+  }
+
+  function updateAuthUI(user) {
+    const sbUserInfo = document.getElementById('sidebarUserInfo');
+    const sbLoginBtn = document.getElementById('sidebarLoginBtn');
+    const sbLogoutBtn = document.getElementById('sidebarLogoutBtn');
+
+    const stLoggedOut = document.getElementById('settingsCloudLoggedOut');
+    const stLoggedIn = document.getElementById('settingsCloudLoggedIn');
+    const stUserEmail = document.getElementById('settingsUserEmail');
+
+    const modalLoggedOut = document.getElementById('authModalLoggedOutView');
+    const modalLoggedIn = document.getElementById('authModalLoggedInView');
+    const modalUserEmail = document.getElementById('modalUserEmail');
+
+    if (user) {
+      const displayLabel = user.email || user.displayName || 'Utilisateur connecté';
+      if (sbUserInfo) { sbUserInfo.style.display = 'block'; sbUserInfo.innerText = displayLabel; sbUserInfo.title = displayLabel; }
+      if (sbLoginBtn) sbLoginBtn.style.display = 'none';
+      if (sbLogoutBtn) sbLogoutBtn.style.display = 'flex';
+
+      if (stLoggedOut) stLoggedOut.style.display = 'none';
+      if (stLoggedIn) stLoggedIn.style.display = 'flex';
+      if (stUserEmail) stUserEmail.innerText = displayLabel;
+
+      if (modalLoggedOut) modalLoggedOut.style.display = 'none';
+      if (modalLoggedIn) modalLoggedIn.style.display = 'block';
+      if (modalUserEmail) modalUserEmail.innerText = displayLabel;
+    } else {
+      if (sbUserInfo) sbUserInfo.style.display = 'none';
+      if (sbLoginBtn) sbLoginBtn.style.display = 'flex';
+      if (sbLogoutBtn) sbLogoutBtn.style.display = 'none';
+
+      if (stLoggedOut) stLoggedOut.style.display = 'block';
+      if (stLoggedIn) stLoggedIn.style.display = 'none';
+
+      if (modalLoggedOut) modalLoggedOut.style.display = 'block';
+      if (modalLoggedIn) modalLoggedIn.style.display = 'none';
+
+      updateSyncStatus('', 'Hors-ligne');
+    }
+  }
+
+  function buildFullStatePayload() {
+    return {
+      db: window.getAppState ? window.getAppState().DB : [],
+      etalonnage: window.getAppState ? window.getAppState().ETALONNAGE : {},
+      astuces: window.getAppState ? window.getAppState().ASTUCES : {},
+      categories: window.getAppState ? window.getAppState().CATEGORIES : [],
+      psyDates: window.getAppState ? window.getAppState().PSY_DATES : { psy0: '', psy1: '' },
+      recentLimit: window.getAppState ? window.getAppState().RECENT_LIMIT : 0,
+      startDateFilter: window.getAppState ? window.getAppState().START_DATE_FILTER : '',
+      exams: window.getAppState ? window.getAppState().EXAMS : [],
+      currentExam: window.getAppState ? window.getAppState().CURRENT_EXAM : null,
+      testTypes: window.getAppState ? window.getAppState().TEST_TYPES : {},
+      dimensions: window.getAppState ? window.getAppState().DIMENSIONS : [],
+      testDimensions: window.getAppState ? window.getAppState().TEST_DIMENSIONS : {},
+      tierlist: window.getAppState ? window.getAppState().TIERLIST : {},
+      updatedAt: Date.now()
+    };
+  }
+
+  function hasLocalData() {
+    if (!window.getAppState) return false;
+    const s = window.getAppState();
+    return (
+      (s.DB && s.DB.length > 0) ||
+      (s.ETALONNAGE && Object.keys(s.ETALONNAGE).length > 0) ||
+      (s.ASTUCES && Object.keys(s.ASTUCES).length > 0) ||
+      (s.CATEGORIES && s.CATEGORIES.length > 0) ||
+      (s.EXAMS && s.EXAMS.length > 0)
+    );
+  }
+
+  async function saveStateToFirestore(immediate = false) {
+    if (!currentUser || isApplyingRemoteUpdate) return;
+    clearTimeout(syncDebounceTimer);
+
+    const runSave = async () => {
+      if (!currentUser) return;
+      updateSyncStatus('syncing', 'Sauvegarde...');
+      try {
+        const userDocRef = doc(db, 'users', currentUser.uid);
+        const payload = buildFullStatePayload();
+        await setDoc(userDocRef, payload, { merge: true });
+        updateSyncStatus('synced', 'Synchronisé');
+      } catch (err) {
+        console.error('Erreur sauvegarde Firestore:', err);
+        updateSyncStatus('error', 'Erreur Sync');
+      }
+    };
+
+    if (immediate) {
+      await runSave();
+    } else {
+      syncDebounceTimer = setTimeout(runSave, 500);
+    }
+  }
+
+  window.syncCloudNow = function(immediate = false) {
+    saveStateToFirestore(immediate);
+  };
+
+  window.forceCloudUpload = async function() {
+    if (!currentUser) {
+      window.openAuthModal();
+      return;
+    }
+    await saveStateToFirestore(true);
+  };
+
+  function startFirestoreListener(user) {
+    if (unsubscribeSnapshot) {
+      unsubscribeSnapshot();
+      unsubscribeSnapshot = null;
+    }
+
+    const userDocRef = doc(db, 'users', user.uid);
+    updateSyncStatus('syncing', 'Connexion DB...');
+
+    unsubscribeSnapshot = onSnapshot(userDocRef, async (docSnap) => {
+      if (docSnap.exists()) {
+        const remoteData = docSnap.data();
+        if (window.applyRemoteState) {
+          isApplyingRemoteUpdate = true;
+          try {
+            window.applyRemoteState(remoteData);
+          } finally {
+            isApplyingRemoteUpdate = false;
+          }
+        }
+        updateSyncStatus('synced', 'Synchronisé');
+      } else {
+        // Premier accès au Cloud : si l'utilisateur a des données locales, on les migre vers Firestore
+        if (hasLocalData()) {
+          await saveStateToFirestore(true);
+        } else {
+          await setDoc(userDocRef, buildFullStatePayload());
+          updateSyncStatus('synced', 'Synchronisé');
+        }
+      }
+    }, (error) => {
+      console.error('Erreur écoute Firestore:', error);
+      updateSyncStatus('error', 'Erreur DB');
+    });
+  }
+
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    updateAuthUI(user);
+    if (user) {
+      startFirestoreListener(user);
+    } else {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+    }
+  });
+
+  // UI Handlers Auth Modal
+  window.openAuthModal = function() {
+    const errBox = document.getElementById('authErrorBox');
+    if (errBox) { errBox.style.display = 'none'; errBox.innerText = ''; }
+    const modal = document.getElementById('authModal');
+    if (modal) {
+      modal.style.display = 'flex';
+      setTimeout(() => modal.classList.add('active'), 10);
+    }
+  };
+
+  window.closeAuthModal = function() {
+    const modal = document.getElementById('authModal');
+    if (modal) {
+      modal.classList.remove('active');
+      setTimeout(() => modal.style.display = 'none', 300);
+    }
+  };
+
+  window.switchAuthMode = function(mode) {
+    authMode = mode;
+    const tabLogin = document.getElementById('authTabLogin');
+    const tabSignup = document.getElementById('authTabSignup');
+    const submitBtn = document.getElementById('authSubmitBtn');
+    const errBox = document.getElementById('authErrorBox');
+    if (errBox) errBox.style.display = 'none';
+
+    if (mode === 'login') {
+      tabLogin.className = 'btn btn-primary';
+      tabSignup.className = 'btn btn-ghost';
+      tabSignup.style.border = 'none';
+      submitBtn.innerText = 'Se connecter';
+    } else {
+      tabSignup.className = 'btn btn-primary';
+      tabLogin.className = 'btn btn-ghost';
+      tabLogin.style.border = 'none';
+      submitBtn.innerText = 'Créer un compte';
+    }
+  };
+
+  function formatFirebaseAuthError(code) {
+    switch (code) {
+      case 'auth/invalid-email': return 'Adresse email invalide.';
+      case 'auth/user-disabled': return 'Ce compte a été désactivé.';
+      case 'auth/user-not-found':
+      case 'auth/wrong-password':
+      case 'auth/invalid-credential': return 'Email ou mot de passe incorrect.';
+      case 'auth/email-already-in-use': return 'Un compte existe déjà avec cette adresse email.';
+      case 'auth/weak-password': return 'Le mot de passe doit contenir au moins 6 caractères.';
+      case 'auth/popup-closed-by-user': return 'Fenêtre de connexion fermée.';
+      case 'auth/unauthorized-domain': return 'Domaine non autorisé dans la console Firebase.';
+      default: return 'Erreur d’authentification (' + code + ').';
+    }
+  }
+
+  window.handleEmailAuth = async function(e) {
+    e.preventDefault();
+    const email = document.getElementById('authEmailInput').value.trim();
+    const password = document.getElementById('authPasswordInput').value;
+    const errBox = document.getElementById('authErrorBox');
+    const submitBtn = document.getElementById('authSubmitBtn');
+
+    errBox.style.display = 'none';
+    const origText = submitBtn.innerText;
+    submitBtn.disabled = true;
+    submitBtn.innerText = 'Chargement...';
+
+    try {
+      if (authMode === 'login') {
+        await signInWithEmailAndPassword(auth, email, password);
+      } else {
+        await createUserWithEmailAndPassword(auth, email, password);
+      }
+      window.closeAuthModal();
+    } catch (err) {
+      errBox.innerText = formatFirebaseAuthError(err.code);
+      errBox.style.display = 'block';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerText = origText;
+    }
+  };
+
+  window.handleGoogleAuth = async function() {
+    const errBox = document.getElementById('authErrorBox');
+    errBox.style.display = 'none';
+    try {
+      await signInWithPopup(auth, googleProvider);
+      window.closeAuthModal();
+    } catch (err) {
+      errBox.innerText = formatFirebaseAuthError(err.code);
+      errBox.style.display = 'block';
+    }
+  };
+
+  window.firebaseLogout = async function() {
+    try {
+      await signOut(auth);
+    } catch (err) {
+      console.error('Erreur déconnexion:', err);
+    }
+  };
+</script>
+
 <script>
 /**
  * CONFIG & UTILS
@@ -880,8 +1470,22 @@ const BACKUP_KEY = 'pilotest_db_backup_v1';
 const CATEGORIES_KEY = 'pilotest_categories_v1';
 const PSY_DATES_KEY = 'pilotest_psy_dates_v1'; 
 const RECENT_LIMIT_KEY = 'pilotest_recent_limit_v1';
+const START_DATE_KEY = 'pilotest_start_date_v1';
 const EXAMS_KEY = 'pilotest_exams_v1';
 const EXAM_STATE_KEY = 'pilotest_current_exam_v1';
+const TEST_TYPES_KEY = 'pilotest_test_types_v1';
+const DIMENSIONS_KEY = 'pilotest_dimensions_v1';
+const TEST_DIMENSIONS_KEY = 'pilotest_test_dimensions_v1';
+
+const DEFAULT_DIMENSIONS = [
+  'Numérique',
+  'Spatiale',
+  'Attention',
+  'Intellectuelle',
+  'Psychomoteur',
+  'Verbale',
+  'Mémorisation'
+];
 
 let DB = [];
 let ETALONNAGE = {};
@@ -890,9 +1494,129 @@ let CATEGORIES = [];
 let chartInstances = {};
 let PSY_DATES = { psy0: '', psy1: '' }; 
 let RECENT_LIMIT = 0; // 0 = All
+let START_DATE_FILTER = ''; // YYYY-MM-DD
 let EXAMS = [];
-let CURRENT_EXAM = null; // { startTime: ms, tests: [string] }
+let CURRENT_EXAM = null;
 let PENDING_EXAM_RESULTS = null; 
+let TEST_TYPES = {};
+let DIMENSIONS = [...DEFAULT_DIMENSIONS];
+let TEST_DIMENSIONS = {};
+let DASHBOARD_FILTER = 'ALL'; // ALL, PSY0, PSY1
+let renamingDimensionOldName = null;
+
+// Pont entre localStorage et Firebase Firestore (synchro transparente sans modifier les fonctionnalités)
+const _nativeSetItem = localStorage.setItem.bind(localStorage);
+const _nativeRemoveItem = localStorage.removeItem.bind(localStorage);
+const SYNCED_STORAGE_KEYS = new Set([
+  DB_KEY, ETA_KEY, ASTUCES_KEY, CATEGORIES_KEY, PSY_DATES_KEY,
+  RECENT_LIMIT_KEY, START_DATE_KEY, EXAMS_KEY, EXAM_STATE_KEY,
+  TEST_TYPES_KEY, DIMENSIONS_KEY, TEST_DIMENSIONS_KEY, 'pilotest_tierlist_v1'
+]);
+
+localStorage.setItem = function(key, value) {
+  _nativeSetItem(key, value);
+  if (SYNCED_STORAGE_KEYS.has(key) && typeof window.syncCloudNow === 'function') {
+    window.syncCloudNow(false);
+  }
+};
+
+localStorage.removeItem = function(key) {
+  _nativeRemoveItem(key);
+  if (SYNCED_STORAGE_KEYS.has(key) && typeof window.syncCloudNow === 'function') {
+    window.syncCloudNow(false);
+  }
+};
+
+window.getAppState = function() {
+  return {
+    DB,
+    ETALONNAGE,
+    ASTUCES,
+    CATEGORIES,
+    PSY_DATES,
+    RECENT_LIMIT,
+    START_DATE_FILTER,
+    EXAMS,
+    CURRENT_EXAM,
+    TEST_TYPES,
+    DIMENSIONS,
+    TEST_DIMENSIONS,
+    TIERLIST: typeof TIERLIST !== 'undefined' ? TIERLIST : {}
+  };
+};
+
+window.applyRemoteState = function(remoteData) {
+  if (!remoteData || typeof remoteData !== 'object') return;
+
+  if (Array.isArray(remoteData.db)) {
+    DB = remoteData.db.filter(e => e && e.test && typeof e.score === 'number' && !isNaN(e.score));
+    DB.sort((a, b) => new Date(b.date) - new Date(a.date));
+    _nativeSetItem(DB_KEY, JSON.stringify(DB));
+  }
+  if (remoteData.etalonnage && typeof remoteData.etalonnage === 'object') {
+    ETALONNAGE = remoteData.etalonnage;
+    _nativeSetItem(ETA_KEY, JSON.stringify(ETALONNAGE));
+  }
+  if (remoteData.astuces && typeof remoteData.astuces === 'object') {
+    ASTUCES = remoteData.astuces;
+    _nativeSetItem(ASTUCES_KEY, JSON.stringify(ASTUCES));
+  }
+  if (Array.isArray(remoteData.categories)) {
+    CATEGORIES = remoteData.categories;
+    _nativeSetItem(CATEGORIES_KEY, JSON.stringify(CATEGORIES));
+  }
+  if (remoteData.psyDates && typeof remoteData.psyDates === 'object') {
+    PSY_DATES = remoteData.psyDates;
+    _nativeSetItem(PSY_DATES_KEY, JSON.stringify(PSY_DATES));
+    const el0 = document.getElementById('datePsy0');
+    const el1 = document.getElementById('datePsy1');
+    if (el0) el0.value = PSY_DATES.psy0 || '';
+    if (el1) el1.value = PSY_DATES.psy1 || '';
+  }
+  if (remoteData.recentLimit !== undefined) {
+    RECENT_LIMIT = parseInt(remoteData.recentLimit) || 0;
+    _nativeSetItem(RECENT_LIMIT_KEY, String(RECENT_LIMIT));
+    const rlSel = document.getElementById('recentLimitSelect');
+    if (rlSel) rlSel.value = RECENT_LIMIT;
+  }
+  if (remoteData.startDateFilter !== undefined) {
+    START_DATE_FILTER = remoteData.startDateFilter || '';
+    _nativeSetItem(START_DATE_KEY, START_DATE_FILTER);
+    const sdInp = document.getElementById('startDateFilterInput');
+    if (sdInp) sdInp.value = START_DATE_FILTER;
+  }
+  if (Array.isArray(remoteData.exams)) {
+    EXAMS = remoteData.exams;
+    _nativeSetItem(EXAMS_KEY, JSON.stringify(EXAMS));
+  }
+  if (remoteData.currentExam !== undefined) {
+    CURRENT_EXAM = remoteData.currentExam;
+    if (CURRENT_EXAM) {
+      _nativeSetItem(EXAM_STATE_KEY, JSON.stringify(CURRENT_EXAM));
+    } else {
+      _nativeRemoveItem(EXAM_STATE_KEY);
+    }
+  }
+  if (remoteData.testTypes && typeof remoteData.testTypes === 'object') {
+    TEST_TYPES = remoteData.testTypes;
+    _nativeSetItem(TEST_TYPES_KEY, JSON.stringify(TEST_TYPES));
+  }
+  if (Array.isArray(remoteData.dimensions)) {
+    DIMENSIONS = remoteData.dimensions;
+    _nativeSetItem(DIMENSIONS_KEY, JSON.stringify(DIMENSIONS));
+  }
+  if (remoteData.testDimensions && typeof remoteData.testDimensions === 'object') {
+    TEST_DIMENSIONS = remoteData.testDimensions;
+    _nativeSetItem(TEST_DIMENSIONS_KEY, JSON.stringify(TEST_DIMENSIONS));
+  }
+  if (remoteData.tierlist && typeof remoteData.tierlist === 'object') {
+    if (typeof TIERLIST !== 'undefined') TIERLIST = remoteData.tierlist;
+    _nativeSetItem('pilotest_tierlist_v1', JSON.stringify(remoteData.tierlist));
+  }
+
+  window.updateUI();
+  window.updateExamUI();
+};
 
 // Style dynamique animation
 const styleEl = document.createElement('style');
@@ -900,7 +1624,7 @@ styleEl.innerHTML = `@keyframes pulse { 0% { transform: scale(0.95); box-shadow:
 document.head.appendChild(styleEl);
 
 /**
- * CUSTOM DIALOGS (Remplace alert et confirm natifs)
+ * CUSTOM DIALOGS
  */
 let dialogCallback = null;
 
@@ -963,6 +1687,22 @@ window.init = function() {
   const storedEta = localStorage.getItem(ETA_KEY);
   if (storedEta) { try { ETALONNAGE = JSON.parse(storedEta); } catch (e) { ETALONNAGE={}; } }
   
+  const storedTypes = localStorage.getItem(TEST_TYPES_KEY);
+  if (storedTypes) { try { TEST_TYPES = JSON.parse(storedTypes); } catch (e) { TEST_TYPES={}; } }
+
+  const storedDims = localStorage.getItem(DIMENSIONS_KEY);
+  if (storedDims) {
+    try {
+      const parsed = JSON.parse(storedDims);
+      if (Array.isArray(parsed)) DIMENSIONS = parsed;
+    } catch (e) { DIMENSIONS = [...DEFAULT_DIMENSIONS]; }
+  } else {
+    _nativeSetItem(DIMENSIONS_KEY, JSON.stringify(DIMENSIONS));
+  }
+
+  const storedTestDims = localStorage.getItem(TEST_DIMENSIONS_KEY);
+  if (storedTestDims) { try { TEST_DIMENSIONS = JSON.parse(storedTestDims); } catch (e) { TEST_DIMENSIONS={}; } }
+
   const storedAstuces = localStorage.getItem(ASTUCES_KEY);
   if (storedAstuces) { try { ASTUCES = JSON.parse(storedAstuces); } catch (e) { ASTUCES={}; } }
 
@@ -972,6 +1712,10 @@ window.init = function() {
   const storedLimit = localStorage.getItem(RECENT_LIMIT_KEY);
   if (storedLimit) { RECENT_LIMIT = parseInt(storedLimit); }
   document.getElementById('recentLimitSelect').value = RECENT_LIMIT;
+
+  const storedStartDate = localStorage.getItem(START_DATE_KEY);
+  if (storedStartDate) { START_DATE_FILTER = storedStartDate; }
+  document.getElementById('startDateFilterInput').value = START_DATE_FILTER;
 
   const storedPsy = localStorage.getItem(PSY_DATES_KEY);
   if (storedPsy) { try { PSY_DATES = JSON.parse(storedPsy); } catch (e) {} }
@@ -1004,7 +1748,7 @@ window.init = function() {
   window.updateThemeIcon(savedTheme);
 
   window.checkBackupAvailability();
-  window.updateUI();
+  window.setDashboardFilter('ALL');
   window.updateExamUI();
   
   window.addEventListener('resize', () => {
@@ -1015,11 +1759,225 @@ window.init = function() {
   setInterval(window.updateExamTimer, 1000);
 };
 
+window.setDashboardFilter = function(filter) {
+    DASHBOARD_FILTER = filter;
+    document.getElementById('btn-filter-ALL').className = filter === 'ALL' ? 'btn btn-primary' : 'btn btn-ghost';
+    document.getElementById('btn-filter-PSY0').className = filter === 'PSY0' ? 'btn btn-primary' : 'btn btn-ghost';
+    document.getElementById('btn-filter-PSY1').className = filter === 'PSY1' ? 'btn btn-primary' : 'btn btn-ghost';
+    window.updateUI();
+};
+
+window.getDateFilteredDB = function() {
+    if (!START_DATE_FILTER) return DB;
+    const minDate = dayjs(START_DATE_FILTER).startOf('day');
+    if (!minDate.isValid()) return DB;
+    return DB.filter(e => !dayjs(e.date).isBefore(minDate));
+};
+
+window.getFilteredDB = function() {
+    const baseDB = window.getDateFilteredDB();
+    if (DASHBOARD_FILTER === 'ALL') return baseDB;
+    return baseDB.filter(e => TEST_TYPES[e.test] === DASHBOARD_FILTER);
+};
+
+window.getFilteredCategories = function() {
+    if (DASHBOARD_FILTER === 'ALL') return CATEGORIES;
+    return CATEGORIES.filter(c => TEST_TYPES[c] === DASHBOARD_FILTER);
+};
+
+/**
+ * DIMENSIONS MANAGEMENT & KPI
+ */
+window.saveDimensions = function() {
+    localStorage.setItem(DIMENSIONS_KEY, JSON.stringify(DIMENSIONS));
+    localStorage.setItem(TEST_DIMENSIONS_KEY, JSON.stringify(TEST_DIMENSIONS));
+};
+
+window.addDimension = function() {
+    const input = document.getElementById('newDimensionInput');
+    const val = input.value.trim();
+    if (!val) return;
+    if (DIMENSIONS.some(d => d.toLowerCase() === val.toLowerCase())) {
+        window.customAlert("Cette famille de dimension existe déjà.");
+        return;
+    }
+    DIMENSIONS.push(val);
+    window.saveDimensions();
+    input.value = '';
+    window.updateUI();
+};
+
+window.openRenameDimModal = function(dimName) {
+    renamingDimensionOldName = dimName;
+    document.getElementById('renameDimInput').value = dimName;
+    const modal = document.getElementById('renameDimModal');
+    modal.style.display = 'flex';
+    setTimeout(() => {
+        modal.classList.add('active');
+        document.getElementById('renameDimInput').focus();
+    }, 10);
+};
+
+window.closeRenameDimModal = function() {
+    const modal = document.getElementById('renameDimModal');
+    modal.classList.remove('active');
+    setTimeout(() => { modal.style.display = 'none'; renamingDimensionOldName = null; }, 300);
+};
+
+window.confirmRenameDim = function() {
+    if (!renamingDimensionOldName) return;
+    const newName = document.getElementById('renameDimInput').value.trim();
+    if (!newName) return;
+    if (newName !== renamingDimensionOldName && DIMENSIONS.some(d => d.toLowerCase() === newName.toLowerCase())) {
+        window.customAlert("Une dimension porte déjà ce nom.");
+        return;
+    }
+    const idx = DIMENSIONS.indexOf(renamingDimensionOldName);
+    if (idx !== -1) DIMENSIONS[idx] = newName;
+    Object.keys(TEST_DIMENSIONS).forEach(test => {
+        if (TEST_DIMENSIONS[test] === renamingDimensionOldName) {
+            TEST_DIMENSIONS[test] = newName;
+        }
+    });
+    window.saveDimensions();
+    window.closeRenameDimModal();
+    window.updateUI();
+};
+
+window.removeDimension = function(dimName) {
+    window.customConfirm(`Supprimer la dimension "${dimName}" ? Les tests associés deviendront "Non classés".`, () => {
+        DIMENSIONS = DIMENSIONS.filter(d => d !== dimName);
+        Object.keys(TEST_DIMENSIONS).forEach(test => {
+            if (TEST_DIMENSIONS[test] === dimName) {
+                delete TEST_DIMENSIONS[test];
+            }
+        });
+        window.saveDimensions();
+        window.updateUI();
+    });
+};
+
+window.renderDimensionsSettings = function() {
+    const container = document.getElementById('dimensionsList');
+    if (!container) return;
+    container.innerHTML = '';
+    DIMENSIONS.forEach(dim => {
+        const countTests = Object.values(TEST_DIMENSIONS).filter(d => d === dim).length;
+        const badge = document.createElement('div');
+        badge.style.cssText = 'background: var(--bg-body); padding: 8px 14px; border-radius: 20px; border: 1px solid var(--border); display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;';
+        badge.innerHTML = `
+            <span style="color: var(--info);"><i class="ph-fill ph-tag"></i></span>
+            <span>${dim}</span>
+            <span style="font-size:11px; color:var(--text-muted); font-weight:500;">(${countTests})</span>
+            <i class="ph ph-pencil-simple" style="cursor:pointer; color:var(--text-muted); margin-left:4px;" title="Renommer" onclick="window.openRenameDimModal('${dim.replace(/'/g, "\\'")}')"></i>
+            <i class="ph-bold ph-x" style="cursor:pointer; color:var(--danger);" title="Supprimer" onclick="window.removeDimension('${dim.replace(/'/g, "\\'")}')"></i>
+        `;
+        container.appendChild(badge);
+    });
+};
+
+window.renderDimensionsKPI = function(activeDb) {
+    const grid = document.getElementById('dimensionsKpiGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    const stColorsMap = {
+        1: '#ef4444', 2: '#ea580c', 3: '#f97316',
+        4: '#eab308', 5: '#fde047', 6: '#84cc16',
+        7: '#10b981', 8: '#0ea5e9', 9: '#3b82f6'
+    };
+
+    const dimIcons = {
+        'Numérique': 'ph-calculator',
+        'Spatiale': 'ph-cube',
+        'Attention': 'ph-eye',
+        'Intellectuelle': 'ph-brain',
+        'Psychomoteur': 'ph-game-controller',
+        'Verbale': 'ph-chat-text',
+        'Mémorisation': 'ph-memory'
+    };
+
+    // Regrouper les sessions récentes par test dans activeDb
+    const dbSorted = [...activeDb].sort((a, b) => new Date(b.date) - new Date(a.date));
+    const recentByTest = {};
+    dbSorted.forEach(r => {
+        if (!recentByTest[r.test]) recentByTest[r.test] = [];
+        if (RECENT_LIMIT === 0 || recentByTest[r.test].length < RECENT_LIMIT) {
+            recentByTest[r.test].push(r);
+        }
+    });
+
+    const activeCats = window.getFilteredCategories();
+    const allPhaseTests = [...new Set([...activeDb.map(e => e.test), ...activeCats])];
+
+    DIMENSIONS.forEach(dim => {
+        const testsInDim = allPhaseTests.filter(t => TEST_DIMENSIONS[t] === dim);
+        let scoreSum = 0;
+        let scoreCount = 0;
+        let stSum = 0;
+        let stCount = 0;
+
+        testsInDim.forEach(t => {
+            const entries = recentByTest[t] || [];
+            entries.forEach(r => {
+                scoreSum += r.score;
+                scoreCount++;
+                let st = window.getClassForScore(r.score, ETALONNAGE[t] || {});
+                if (st === "< 1") st = 1;
+                if (!st && r.stanine) st = r.stanine;
+                if (st) {
+                    stSum += parseInt(st);
+                    stCount++;
+                }
+            });
+        });
+
+        const avgScore = scoreCount > 0 ? (scoreSum / scoreCount).toFixed(1) + '%' : '—';
+        const avgSt = stCount > 0 ? Math.round(stSum / stCount) : null;
+        const avgStExact = stCount > 0 ? (stSum / stCount).toFixed(1) : null;
+        const stBg = avgSt ? stColorsMap[avgSt] : 'rgba(148, 163, 184, 0.2)';
+        const stTextCol = avgSt ? ([4, 5].includes(avgSt) ? '#1e293b' : '#ffffff') : 'var(--text-muted)';
+        const iconClass = dimIcons[dim] || 'ph-squares-four';
+
+        const card = document.createElement('div');
+        card.className = 'dim-card';
+        card.style.borderLeft = avgSt ? `4px solid ${stBg}` : '1px solid var(--border)';
+        card.innerHTML = `
+            <div class="dim-header">
+                <div class="dim-title"><i class="ph-fill ${iconClass}" style="color:var(--primary)"></i> ${dim}</div>
+                <span class="badge" style="background: ${stBg}; color: ${stTextCol}; font-size: 11px;">
+                    ${avgSt ? `St ${avgStExact}` : 'N/A'}
+                </span>
+            </div>
+            <div class="dim-score">${avgScore}</div>
+            <div class="dim-meta">
+                <span>${testsInDim.length} test${testsInDim.length > 1 ? 's' : ''}</span>
+                <span>${scoreCount} session${scoreCount > 1 ? 's' : ''}</span>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+
+    if (DIMENSIONS.length === 0) {
+        grid.innerHTML = '<div class="text-muted" style="grid-column:1/-1; font-size:13px;">Aucune dimension configurée. Ajoutez-en dans les Réglages.</div>';
+    }
+};
+
 /**
  * PARAMETERS EXPORT / IMPORT (JSON)
  */
 window.exportSettings = function() {
-    const config = { etalonnage: ETALONNAGE, astuces: ASTUCES, categories: CATEGORIES, psyDates: PSY_DATES, recentLimit: RECENT_LIMIT };
+    const config = { 
+        etalonnage: ETALONNAGE, 
+        astuces: ASTUCES, 
+        categories: CATEGORIES, 
+        psyDates: PSY_DATES, 
+        recentLimit: RECENT_LIMIT, 
+        startDateFilter: START_DATE_FILTER,
+        testTypes: TEST_TYPES,
+        dimensions: DIMENSIONS,
+        testDimensions: TEST_DIMENSIONS
+    };
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(config, null, 2));
     const a = document.createElement("a");
     a.setAttribute("href", dataStr);
@@ -1037,10 +1995,14 @@ document.getElementById('jsonFile').addEventListener('change', function(e) {
         try {
             const config = JSON.parse(evt.target.result);
             if (config.etalonnage) { ETALONNAGE = config.etalonnage; localStorage.setItem(ETA_KEY, JSON.stringify(ETALONNAGE)); }
+            if (config.testTypes) { TEST_TYPES = config.testTypes; localStorage.setItem(TEST_TYPES_KEY, JSON.stringify(TEST_TYPES)); }
+            if (config.dimensions && Array.isArray(config.dimensions)) { DIMENSIONS = config.dimensions; localStorage.setItem(DIMENSIONS_KEY, JSON.stringify(DIMENSIONS)); }
+            if (config.testDimensions) { TEST_DIMENSIONS = config.testDimensions; localStorage.setItem(TEST_DIMENSIONS_KEY, JSON.stringify(TEST_DIMENSIONS)); }
             if (config.astuces) { ASTUCES = config.astuces; localStorage.setItem(ASTUCES_KEY, JSON.stringify(ASTUCES)); }
             if (config.categories) { CATEGORIES = config.categories; localStorage.setItem(CATEGORIES_KEY, JSON.stringify(CATEGORIES)); }
             if (config.psyDates) { PSY_DATES = config.psyDates; localStorage.setItem(PSY_DATES_KEY, JSON.stringify(PSY_DATES)); document.getElementById('datePsy0').value = PSY_DATES.psy0 || ''; document.getElementById('datePsy1').value = PSY_DATES.psy1 || ''; }
             if (config.recentLimit !== undefined) { RECENT_LIMIT = config.recentLimit; localStorage.setItem(RECENT_LIMIT_KEY, RECENT_LIMIT); document.getElementById('recentLimitSelect').value = RECENT_LIMIT; }
+            if (config.startDateFilter !== undefined) { START_DATE_FILTER = config.startDateFilter; localStorage.setItem(START_DATE_KEY, START_DATE_FILTER); document.getElementById('startDateFilterInput').value = START_DATE_FILTER; }
             window.updateUI();
             document.getElementById('importSettingsLog').innerHTML = `<span style="color:var(--success)">Paramètres restaurés avec succès !</span>`;
         } catch (err) {
@@ -1100,7 +2062,7 @@ window.updatePsyIndicator = function() {
 /**
  * SAUVEGARDE & RESTAURATION
  */
-window.createBackup = function() { localStorage.setItem(BACKUP_KEY, JSON.stringify(DB)); window.checkBackupAvailability(); };
+window.createBackup = function() { _nativeSetItem(BACKUP_KEY, JSON.stringify(DB)); window.checkBackupAvailability(); };
 window.checkBackupAvailability = function() { document.getElementById('btnRestore').style.display = localStorage.getItem(BACKUP_KEY) ? 'flex' : 'none'; };
 window.restoreBackup = function() {
    window.customConfirm("Voulez-vous restaurer la base de données à son état précédent ? Cela annulera le dernier import CSV ou le dernier effacement.", () => {
@@ -1154,12 +2116,22 @@ window.saveRecentLimit = function() {
     const val = parseInt(document.getElementById('recentLimitSelect').value);
     RECENT_LIMIT = isNaN(val) ? 0 : val;
     localStorage.setItem(RECENT_LIMIT_KEY, RECENT_LIMIT);
+
+    START_DATE_FILTER = document.getElementById('startDateFilterInput').value || '';
+    localStorage.setItem(START_DATE_KEY, START_DATE_FILTER);
     
     const btn = document.getElementById('btnSaveRecentLimit');
     const orig = btn.innerHTML;
-    btn.innerHTML = '<i class="ph-bold ph-check"></i>';
+    btn.innerHTML = '<i class="ph-bold ph-check"></i> Enregistré';
     btn.style.background = 'var(--success)';
     setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 1500);
+    window.updateUI();
+};
+
+window.clearStartDateFilter = function() {
+    document.getElementById('startDateFilterInput').value = '';
+    START_DATE_FILTER = '';
+    localStorage.removeItem(START_DATE_KEY);
     window.updateUI();
 };
 
@@ -1189,15 +2161,20 @@ window.deleteEntry = function(id) {
 };
 
 window.resetDB = function() {
-  window.customConfirm("Tout effacer ? (Cela supprimera vos scores, vos étalonnages, catégories, astuces et examens). Action irréversible.", () => {
+  window.customConfirm("Tout effacer ? (Cela supprimera vos scores, vos étalonnages, catégories, dimensions, astuces et examens). Action irréversible.", () => {
     window.createBackup();
     DB = []; localStorage.removeItem(DB_KEY); 
     ETALONNAGE = {}; localStorage.removeItem(ETA_KEY); 
+    TEST_TYPES = {}; localStorage.removeItem(TEST_TYPES_KEY);
+    DIMENSIONS = [...DEFAULT_DIMENSIONS]; localStorage.setItem(DIMENSIONS_KEY, JSON.stringify(DIMENSIONS));
+    TEST_DIMENSIONS = {}; localStorage.removeItem(TEST_DIMENSIONS_KEY);
     ASTUCES = {}; localStorage.removeItem(ASTUCES_KEY);
     CATEGORIES = []; localStorage.removeItem(CATEGORIES_KEY);
     PSY_DATES = { psy0: '', psy1: '' }; localStorage.removeItem(PSY_DATES_KEY);
+    START_DATE_FILTER = ''; localStorage.removeItem(START_DATE_KEY); document.getElementById('startDateFilterInput').value = '';
     EXAMS = []; localStorage.removeItem(EXAMS_KEY);
     CURRENT_EXAM = null; localStorage.removeItem(EXAM_STATE_KEY);
+    TIERLIST = {}; localStorage.removeItem(TIERLIST_KEY);
     window.updateUI();
   });
 };
@@ -1219,7 +2196,7 @@ window.renderCategories = function() {
     const container = document.getElementById('categoriesList'); if(!container) return;
     container.innerHTML = '';
     CATEGORIES.forEach(c => {
-        container.innerHTML += `<div style="background: var(--bg-body); padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); display: flex; align-items: center; gap: 8px; font-size: 13px;">${c} <i class="ph-bold ph-x" style="cursor:pointer; color:var(--danger);" onclick="window.removeCustomCategory('${c}')"></i></div>`;
+        container.innerHTML += `<div style="background: var(--bg-body); padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); display: flex; align-items: center; gap: 8px; font-size: 13px;">${c} <i class="ph-bold ph-x" style="cursor:pointer; color:var(--danger);" onclick="window.removeCustomCategory('${c.replace(/'/g, "\\'")}')"></i></div>`;
     });
 };
 
@@ -1272,21 +2249,56 @@ window.updateEtalonnageSelect = function() {
   const old = sel.value; sel.innerHTML = '<option value="">-- Sélectionnez un test --</option>';
   uniq.forEach(t => { const o = document.createElement('option'); o.value = t; o.innerText = t; sel.appendChild(o); });
   if (old && uniq.includes(old)) { sel.value = old; } else if (uniq.length > 0) { sel.value = uniq[0]; }
+
+  // Mettre à jour le sélecteur de dimension dans les réglages
+  const dimSel = document.getElementById('etalonnageDimension');
+  if (dimSel) {
+      dimSel.innerHTML = '<option value="">-- Non classé --</option>';
+      DIMENSIONS.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.innerText = d;
+          dimSel.appendChild(opt);
+      });
+  }
+
   window.loadEtalonnageForm();
 };
+
 window.loadEtalonnageForm = function() {
   const t = document.getElementById('etalonnageTest').value; const grid = document.getElementById('etalonnageGrid'); grid.innerHTML = ''; if(!t) return;
+  
+  document.getElementById('etalonnageType').value = TEST_TYPES[t] || 'ALL';
+  const dimSel = document.getElementById('etalonnageDimension');
+  if (dimSel) {
+      dimSel.value = (TEST_DIMENSIONS[t] && DIMENSIONS.includes(TEST_DIMENSIONS[t])) ? TEST_DIMENSIONS[t] : '';
+  }
+
   const data = ETALONNAGE[t] || {};
   for(let i=1; i<=9; i++) { grid.innerHTML += `<div><label class="form-label" style="font-size:11px">Cl. ${i} min</label><input type="number" id="eta_c${i}" value="${data[i] !== undefined ? data[i] : ''}" placeholder="%" style="padding: 8px;"></div>`; }
 };
+
 window.saveEtalonnage = function() {
-  const t = document.getElementById('etalonnageTest').value; if(!t) return window.customAlert("Sélectionnez un test d\'abord.");
+  const t = document.getElementById('etalonnageTest').value; if(!t) return window.customAlert("Sélectionnez un test d'abord.");
   const data = {}; for(let i=1; i<=9; i++) { const val = parseFloat(document.getElementById(`eta_c${i}`).value); if(!isNaN(val)) data[i] = val; }
+  
+  TEST_TYPES[t] = document.getElementById('etalonnageType').value;
+  localStorage.setItem(TEST_TYPES_KEY, JSON.stringify(TEST_TYPES));
+
+  const selectedDim = document.getElementById('etalonnageDimension').value;
+  if (selectedDim) {
+      TEST_DIMENSIONS[t] = selectedDim;
+  } else {
+      delete TEST_DIMENSIONS[t];
+  }
+  localStorage.setItem(TEST_DIMENSIONS_KEY, JSON.stringify(TEST_DIMENSIONS));
+
   ETALONNAGE[t] = data; localStorage.setItem(ETA_KEY, JSON.stringify(ETALONNAGE));
   const btn = document.getElementById('btnSaveEta'); const originalText = btn.innerHTML;
   btn.innerHTML = '<i class="ph-bold ph-check"></i> Sauvegardé'; btn.style.background = 'var(--success)';
-  setTimeout(() => { btn.innerHTML = originalText; btn.style.background = ''; }, 1500); window.updateDetailCharts();
+  setTimeout(() => { btn.innerHTML = originalText; btn.style.background = ''; }, 1500); window.updateUI();
 };
+
 window.getClassForScore = function(score, thresholds) {
    thresholds = thresholds || {};
    for(let i=9; i>=1; i--) { if (thresholds[i] !== undefined && score >= thresholds[i]) return i; }
@@ -1363,7 +2375,7 @@ document.getElementById('csvFile').addEventListener('change', function(e) {
     reader.onload = function(evt) {
         window.createBackup();
         const extracted = extractDataFromCSV(evt.target.result);
-        let added = 0, rescued = 0, ignored = 0;
+        let added = 0, rescued = 0;
         extracted.forEach(entry => {
             const testStr = String(entry.test).replace(/\t/g, '').replace(/\s+/g, ' ').trim().replace(/Ãª/g, 'ê').replace(/Ã©/g, 'é');
             if (testStr === '' || testStr.length > 80 || isNaN(entry.score) || entry.score < 0 || entry.score > 100) return;
@@ -1391,17 +2403,13 @@ window.exportCSV = function() {
 /**
  * MODE EXAMEN INTELLIGENT (LOGIQUE & UI)
  */
-function getAllTestNames() {
-  const names = new Set();
-  DB.forEach(e => names.add(e.test.trim()));
-  CATEGORIES.forEach(c => names.add(c.trim()));
-  return [...names].filter(n => n).sort();
-}
-
 window.startExam = function() {
-   const allTests = getAllTestNames();
+   const activeCats = window.getFilteredCategories();
+   const activeDb = window.getFilteredDB();
+   const allTests = [...new Set([...activeDb.map(e => e.test), ...activeCats])].sort();
+
    if(allTests.length === 0) {
-       window.customAlert("Veuillez d'abord ajouter au moins un test ou une catégorie dans l'application pour utiliser le mode examen.");
+       window.customAlert("Veuillez d'abord ajouter des tests au Dashboard sélectionné pour utiliser le mode examen.");
        return;
    }
    
@@ -1454,7 +2462,6 @@ document.getElementById('examCsvFile').addEventListener('change', function(e) {
     reader.onload = function(evt) {
         const extracted = extractDataFromCSV(evt.target.result);
         
-        // FENETRE DE TEMPS ULTRA-LARGE (+/- 12 heures) pour bypasser tout problème UTC/Local Pilotest
         const minTime = CURRENT_EXAM.startTime - (12 * 60 * 60 * 1000); 
         const maxTime = CURRENT_EXAM.startTime + (12 * 60 * 60 * 1000);
         
@@ -1466,7 +2473,6 @@ document.getElementById('examCsvFile').addEventListener('change', function(e) {
         let resultsToValidate = [];
         let missingFound = false;
 
-        // Fonction pour retirer tous les accents, espaces et majuscules pour comparer les tests
         const normalizeStr = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
 
         CURRENT_EXAM.tests.forEach(testReq => {
@@ -1573,7 +2579,7 @@ window.confirmExamValidation = function() {
     } else if (avgSt >= 6.0) {
         status = "Admissible (Sélectionné)";
         color = "var(--success)";
-        message = "Excellents résultats, potentiellement sélectionné pour les PSY1 de la compagnie.";
+        message = "Excellents résultats, potentiellement sélectionné pour la suite des épreuves.";
     } else if (avgSt >= 5.2) {
         status = "Admissible (Liste Attente)";
         color = "var(--warning)";
@@ -1706,15 +2712,31 @@ window.closeExamResult = function() {
  * UI UPDATES & CHARTS
  */
 window.updateUI = function() {
-  const uniq = [...new Set([...DB.map(e => e.test), ...CATEGORIES])].sort();
-  const dl = document.getElementById('testSuggestions'); dl.innerHTML = ''; uniq.forEach(t => { const o=document.createElement('option'); o.value=t; dl.appendChild(o); });
+  const allUniq = [...new Set([...DB.map(e => e.test), ...CATEGORIES])].sort();
+  
+  const dl = document.getElementById('testSuggestions'); dl.innerHTML = ''; 
+  allUniq.forEach(t => { const o=document.createElement('option'); o.value=t; dl.appendChild(o); });
 
-  document.getElementById('kpiTotal').innerText = DB.length;
-  document.getElementById('kpiUnique').innerText = uniq.length;
+  const banner = document.getElementById('activeStartDateBanner');
+  if (banner) {
+      if (START_DATE_FILTER && dayjs(START_DATE_FILTER).isValid()) {
+          banner.style.display = 'inline-flex';
+          document.getElementById('activeStartDateText').innerText = `Depuis le ${dayjs(START_DATE_FILTER).format('DD/MM/YYYY')}`;
+      } else {
+          banner.style.display = 'none';
+      }
+  }
+
+  const activeDb = window.getFilteredDB();
+  const activeCats = window.getFilteredCategories();
+  const dashboardUniq = [...new Set([...activeDb.map(e => e.test), ...activeCats])].sort();
+
+  document.getElementById('kpiTotal').innerText = activeDb.length;
+  document.getElementById('kpiUnique').innerText = dashboardUniq.length;
   
   let globalSum = 0; let globalCount = 0;
-  const recentScoresByTest = {}; uniq.forEach(t => recentScoresByTest[t] = []);
-  const dbSorted = [...DB].sort((a,b) => new Date(b.date) - new Date(a.date));
+  const recentScoresByTest = {}; dashboardUniq.forEach(t => recentScoresByTest[t] = []);
+  const dbSorted = [...activeDb].sort((a,b) => new Date(b.date) - new Date(a.date));
   dbSorted.forEach(r => {
       if(RECENT_LIMIT === 0 || recentScoresByTest[r.test].length < RECENT_LIMIT) {
           recentScoresByTest[r.test].push(r); globalSum += r.score; globalCount++;
@@ -1723,23 +2745,35 @@ window.updateUI = function() {
   
   const avg = globalCount > 0 ? (globalSum / globalCount).toFixed(1) : 0;
   document.getElementById('kpiGlobalAvg').innerText = avg+'%';
-  document.getElementById('kpiStreak').innerText = window.calculateStreak();
+  document.getElementById('kpiStreak').innerText = window.calculateStreak(activeDb);
 
-  window.renderTable(DB); window.renderAstuces(); window.renderCategories(); window.updatePsyIndicator(); 
+  // Mise à jour des KPI par dimension selon le filtre PSY 0 / PSY 1 / ALL
+  window.renderDimensionsKPI(activeDb);
+
+  const dateFilteredDB = window.getDateFilteredDB();
+  window.renderTable(dateFilteredDB); 
+  window.renderAstuces(); 
+  window.renderCategories(); 
+  window.renderDimensionsSettings(); 
+  window.updatePsyIndicator(); 
 
   const sel = document.getElementById('testSelector'); const oldVal = sel.value; sel.innerHTML = '';
-  uniq.forEach(t => { const o=document.createElement('option'); o.value=t; o.innerText=t; sel.appendChild(o); });
-  if(oldVal && uniq.includes(oldVal)) sel.value = oldVal;
+  allUniq.forEach(t => { const o=document.createElement('option'); o.value=t; o.innerText=t; sel.appendChild(o); });
+  if(oldVal && allUniq.includes(oldVal)) sel.value = oldVal;
   
-  window.updateEtalonnageSelect(); window.updateGlobalCharts(); window.updateDetailCharts(); window.updateCoachAI();
+  window.updateEtalonnageSelect(); 
+  window.updateGlobalCharts(); 
+  window.updateDetailCharts(); 
+  window.updateCoachAI(activeDb);
   
   const labelAvg = document.getElementById('labelStatAvg');
   if(labelAvg) labelAvg.innerText = RECENT_LIMIT > 0 ? `Moyenne (${RECENT_LIMIT} der.)` : `Moyenne Globale`;
   
   const subChart = document.getElementById('bottomChartSubtitle');
   if (subChart) {
-      if (RECENT_LIMIT > 0) { subChart.innerHTML = `Ce graphique affiche <strong>tous vos tests</strong>. La couleur et le numéro indiquent votre <strong>Stanine Moyenne Vraie</strong> (calculée sur vos <strong>${RECENT_LIMIT} dernières sessions</strong> pour refléter votre niveau actuel).`; } 
-      else { subChart.innerHTML = `Ce graphique affiche <strong>tous vos tests</strong>. La couleur et le numéro indiquent votre <strong>Stanine Moyenne Vraie</strong> (calculée sur <strong>toutes vos sessions</strong> via vos paramètres d'étalonnage).`; }
+      const dateSuffix = START_DATE_FILTER ? ` depuis le <strong>${dayjs(START_DATE_FILTER).format('DD/MM/YYYY')}</strong>` : '';
+      if (RECENT_LIMIT > 0) { subChart.innerHTML = `Ce graphique affiche <strong>les tests de ce Dashboard</strong>${dateSuffix}. La couleur et le numéro indiquent votre <strong>Stanine Moyenne Vraie</strong> (calculée sur vos <strong>${RECENT_LIMIT} dernières sessions</strong> pour refléter votre niveau actuel).`; } 
+      else { subChart.innerHTML = `Ce graphique affiche <strong>les tests de ce Dashboard</strong>${dateSuffix}. La couleur et le numéro indiquent votre <strong>Stanine Moyenne Vraie</strong> (calculée sur <strong>toutes vos sessions</strong>${dateSuffix}).`; }
   }
 };
 
@@ -1751,20 +2785,33 @@ window.renderTable = function(dataArray) {
     const prev = dataArray.slice(i+1).find(x => x.test === r.test);
     if(prev) { if(r.score > prev.score) trend = '<span style="color:var(--success)">➚</span>'; else if(r.score < prev.score) trend = '<span style="color:var(--danger)">➘</span>'; }
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td style="color:var(--text-muted); font-family:monospace">${dayjs(r.date).format('DD/MM/YY')}</td><td style="font-weight:600">${r.test}</td><td>${r.score}%</td><td style="text-align:center">${trend}</td><td>${r.stanine ? `<span class="badge badge-green">St ${r.stanine}</span>` : '<span class="badge badge-gray">-</span>'}</td><td><button class="btn btn-ghost" style="padding:4px; height:auto" onclick="window.deleteEntry('${r.id}')"><i class="ph ph-trash"></i></button></td>`;
+    
+    let catBadge = '';
+    const cat = TEST_TYPES[r.test];
+    if(cat === 'PSY0') catBadge = '<span class="badge badge-psy">PSY 0</span>';
+    else if (cat === 'PSY1') catBadge = '<span class="badge badge-psy" style="background:rgba(236,72,153,0.15); color:#ec4899">PSY 1</span>';
+    else catBadge = '<span class="badge badge-gray" style="font-size:10px">Non défini</span>';
+
+    const dim = TEST_DIMENSIONS[r.test];
+    const dimBadge = dim ? `<span class="badge badge-dim" style="margin-left:4px;">${dim}</span>` : '';
+
+    tr.innerHTML = `<td style="color:var(--text-muted); font-family:monospace">${dayjs(r.date).format('DD/MM/YY')}</td><td style="font-weight:600">${r.test}</td><td>${catBadge}${dimBadge}</td><td>${r.score}%</td><td style="text-align:center">${trend}</td><td>${r.stanine ? `<span class="badge badge-green">St ${r.stanine}</span>` : '<span class="badge badge-gray">-</span>'}</td><td><button class="btn btn-ghost" style="padding:4px; height:auto" onclick="window.deleteEntry('${r.id}')"><i class="ph ph-trash"></i></button></td>`;
     tbody.appendChild(tr);
   });
 };
 
 window.filterTable = function() { 
     const term = document.getElementById('tableSearch').value.toLowerCase(); 
-    const filtered = DB.filter(item => item.test.toLowerCase().includes(term)); 
+    const filtered = window.getDateFilteredDB().filter(item => 
+        item.test.toLowerCase().includes(term) || 
+        (TEST_DIMENSIONS[item.test] && TEST_DIMENSIONS[item.test].toLowerCase().includes(term))
+    ); 
     window.renderTable(filtered); 
 };
 
-window.calculateStreak = function() {
-  if (DB.length === 0) return 0;
-  const uniqueDates = [...new Set(DB.map(d => dayjs(d.date).format('YYYY-MM-DD')))].sort().reverse();
+window.calculateStreak = function(dbArray) {
+  if (!dbArray || dbArray.length === 0) return 0;
+  const uniqueDates = [...new Set(dbArray.map(d => dayjs(d.date).format('YYYY-MM-DD')))].sort().reverse();
   if (uniqueDates.length === 0) return 0;
   const today = dayjs().format('YYYY-MM-DD'); const yesterday = dayjs().subtract(1, 'day').format('YYYY-MM-DD');
   if (uniqueDates[0] !== today && uniqueDates[0] !== yesterday) return 0;
@@ -1776,11 +2823,11 @@ window.calculateStreak = function() {
   return streak;
 };
 
-window.updateCoachAI = function() {
+window.updateCoachAI = function(dbArray) {
   const titleEl = document.getElementById('coachRecommendation'); const reasonEl = document.getElementById('coachReason');
   const quotes = ["La persévérance est la clé du succès.", "Chaque entraînement vous rapproche du but."];
-  if (DB.length < 3) { titleEl.innerText = "Bienvenue !"; reasonEl.innerText = quotes[Math.floor(Math.random() * quotes.length)]; return; }
-  const stats = {}; const now = dayjs(); const dbSorted = [...DB].sort((a,b) => new Date(b.date) - new Date(a.date));
+  if (!dbArray || dbArray.length < 3) { titleEl.innerText = "Bienvenue !"; reasonEl.innerText = quotes[Math.floor(Math.random() * quotes.length)]; return; }
+  const stats = {}; const now = dayjs(); const dbSorted = [...dbArray].sort((a,b) => new Date(b.date) - new Date(a.date));
   dbSorted.forEach(r => {
     if (!stats[r.test]) { stats[r.test] = { name: r.test, count: 0, sum: 0, scores: [], lastDate: dayjs(r.date), totalCount: 0 }; }
     stats[r.test].totalCount++;
@@ -1815,13 +2862,15 @@ window.getChartColors = function() {
 };
 
 window.updateGlobalCharts = function() {
+  const activeDb = window.getFilteredDB();
+  const activeCats = window.getFilteredCategories();
   const cols = window.getChartColors();
-  const allUniqFreq = [...new Set([...DB.map(e => e.test), ...CATEGORIES])].sort();
+  const dashboardUniqFreq = [...new Set([...activeDb.map(e => e.test), ...activeCats])].sort();
   const stColorsMap = { 1: '#ef4444', 2: '#ea580c', 3: '#f97316', 4: '#eab308', 5: '#fde047', 6: '#84cc16', 7: '#10b981', 8: '#0ea5e9', 9: '#3b82f6' };
   
-  if(DB.length) {
+  if(activeDb.length) {
       const dailyStats = {};
-      DB.forEach(r => {
+      activeDb.forEach(r => {
         const d = dayjs(r.date).format('YYYY-MM-DD');
         if(!dailyStats[d]) dailyStats[d] = { sum: 0, count: 0 };
         dailyStats[d].sum += r.score; dailyStats[d].count++;
@@ -1844,8 +2893,8 @@ window.updateGlobalCharts = function() {
         });
       }
 
-      const recentScoresByTest = {}; allUniqFreq.forEach(t => recentScoresByTest[t] = []);
-      const dbSorted = [...DB].sort((a,b) => new Date(b.date) - new Date(a.date));
+      const recentScoresByTest = {}; dashboardUniqFreq.forEach(t => recentScoresByTest[t] = []);
+      const dbSorted = [...activeDb].sort((a,b) => new Date(b.date) - new Date(a.date));
       dbSorted.forEach(r => { if(RECENT_LIMIT === 0 || recentScoresByTest[r.test].length < RECENT_LIMIT) { recentScoresByTest[r.test].push(r); } });
       const sums={}; const dbCounts={};
       for(let t in recentScoresByTest) { sums[t] = 0; dbCounts[t] = recentScoresByTest[t].length; recentScoresByTest[t].forEach(r => sums[t] += r.score); }
@@ -1868,17 +2917,20 @@ window.updateGlobalCharts = function() {
         type: 'bar', data: { labels: sorted.map(x=>x.l), datasets:[{ label:'Moyenne %', data:sorted.map(x=>x.v), backgroundColor: barColors, borderRadius:6 }] },
         options: { indexAxis:'y', responsive:true, maintainAspectRatio:false, scales:{ x:{max:100, grid:{color:cols.grid}, ticks:{color:cols.text}}, y:{grid:{display:false}, ticks:{color:cols.text}} }, plugins:{legend:{display:false}} }
       });
+  } else {
+      if(chartInstances.globalTrend) chartInstances.globalTrend.destroy();
+      if(chartInstances.bar) chartInstances.bar.destroy();
   }
 
   // TREEMAP
-  const counts = {}; allUniqFreq.forEach(t => counts[t] = 0); DB.forEach(r => { counts[r.test]++; });
-  const distData = allUniqFreq.map(l => ({ label: l, value: counts[l] })).sort((a,b) => b.value - a.value);
+  const counts = {}; dashboardUniqFreq.forEach(t => counts[t] = 0); activeDb.forEach(r => { counts[r.test]++; });
+  const distData = dashboardUniqFreq.map(l => ({ label: l, value: counts[l] })).sort((a,b) => b.value - a.value);
   const distContainer = document.getElementById('squareDistribution'); const distLegend = document.getElementById('squareLegend');
 
   if(distContainer && distLegend) {
       distContainer.innerHTML = ''; distLegend.innerHTML = '';
       const colors = ['#4f46e5','#3b82f6','#10b981','#f59e0b','#ef4444', '#8b5cf6', '#ec4899', '#14b8a6', '#f43f5e', '#06b6d4', '#d946ef', '#84cc16', '#6366f1', '#eab308', '#f97316'];
-      distData.forEach((d, i) => { d.color = colors[allUniqFreq.indexOf(d.label) % colors.length]; });
+      distData.forEach((d) => { d.color = colors[dashboardUniqFreq.indexOf(d.label) % colors.length]; });
       distData.forEach((d) => {
           const legItem = document.createElement('div'); legItem.style.display = 'flex'; legItem.style.alignItems = 'center'; legItem.style.gap = '4px'; legItem.style.padding = '2px 6px'; legItem.style.borderRadius = '4px'; legItem.style.background = 'var(--bg-body)';
           legItem.innerHTML = `<span style="width:10px;height:10px;background:${d.value === 0 ? 'var(--text-muted)' : d.color};border-radius:2px; opacity:${d.value===0?'0.5':'1'}"></span> <span style="color:var(--text-main); font-weight:500;">${d.label}</span> <span style="color:var(--text-muted)">(${d.value})</span>`;
@@ -1904,9 +2956,9 @@ window.updateGlobalCharts = function() {
   }
 
   // FREQUENCY BAR CHART 
-  const freqStats = {}; allUniqFreq.forEach(t => freqStats[t] = { totalCount: 0, stSum: 0, stValidCount: 0 });
-  const dbSorted = [...DB].sort((a,b) => new Date(b.date) - new Date(a.date));
-  dbSorted.forEach(r => {
+  const freqStats = {}; dashboardUniqFreq.forEach(t => freqStats[t] = { totalCount: 0, stSum: 0, stValidCount: 0 });
+  const dbSortedFreq = [...activeDb].sort((a,b) => new Date(b.date) - new Date(a.date));
+  dbSortedFreq.forEach(r => {
       if(freqStats[r.test]) {
           freqStats[r.test].totalCount++;
           if(RECENT_LIMIT === 0 || freqStats[r.test].stValidCount < RECENT_LIMIT) {
@@ -1916,7 +2968,7 @@ window.updateGlobalCharts = function() {
       }
   });
 
-  const freqData = allUniqFreq.map(t => {
+  const freqData = dashboardUniqFreq.map(t => {
       const stat = freqStats[t]; let avgStanine = null; if (stat.stValidCount > 0) { avgStanine = Math.round(stat.stSum / stat.stValidCount); }
       return { label: t, count: stat.totalCount, stanine: avgStanine };
   }).sort((a,b) => { if (b.count !== a.count) return b.count - a.count; return a.label.localeCompare(b.label); });
@@ -1940,7 +2992,7 @@ window.updateGlobalCharts = function() {
 
 window.updateDetailCharts = function() {
   const name = document.getElementById('testSelector').value;
-  const data = DB.filter(d=>d.test===name).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const data = window.getDateFilteredDB().filter(d=>d.test===name).sort((a,b)=>new Date(a.date)-new Date(b.date));
   const etaBlock = document.getElementById('etalonnageFeedback');
   if(!data.length) {
     if(chartInstances.line) chartInstances.line.destroy(); if(chartInstances.stan) chartInstances.stan.destroy();
@@ -2001,7 +3053,9 @@ let tlDragging = null;
 window.saveTierList = function() { localStorage.setItem(TIERLIST_KEY, JSON.stringify(TIERLIST)); };
 window.loadTierList = function() { const stored = localStorage.getItem(TIERLIST_KEY); if (stored) { try { TIERLIST = JSON.parse(stored); } catch(e) { TIERLIST = {}; } } };
 window.renderTierList = function() {
-  window.loadTierList(); const allTests = getAllTestNames();
+  window.loadTierList(); 
+  const allTests = [...new Set([...window.getFilteredDB().map(e=>e.test), ...window.getFilteredCategories()])].sort();
+  
   allTests.forEach(t => { if (!TIERLIST[t]) TIERLIST[t] = 'unranked'; });
   const zones = ['unranked', 's', 'a', 'b', 'c', 'd'];
   zones.forEach(z => { const el = z === 'unranked' ? document.getElementById('tierlist-unranked') : document.getElementById('tier-' + z); if (el) el.innerHTML = ''; });
@@ -2034,8 +3088,10 @@ window.tlDrop = function(e, tierKey) {
   TIERLIST[name] = tierKey; window.saveTierList(); window.renderTierList();
 };
 window.resetTierList = function() { 
-  window.customConfirm('Remettre tous les tests en "Non classés" ?', () => { 
-      TIERLIST = {}; window.saveTierList(); window.renderTierList(); 
+  window.customConfirm('Remettre tous les tests affichés en "Non classés" ?', () => { 
+      const activeTests = [...new Set([...window.getFilteredDB().map(e=>e.test), ...window.getFilteredCategories()])];
+      activeTests.forEach(t => TIERLIST[t] = 'unranked');
+      window.saveTierList(); window.renderTierList(); 
   }); 
 };
 
