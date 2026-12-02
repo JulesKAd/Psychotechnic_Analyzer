@@ -103,6 +103,16 @@
     .kpi-val { font-size: 32px; font-weight: 800; color: var(--text-main); }
     .kpi-label { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
 
+    /* WORK TIME WIDGET */
+    .worktime-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: stretch; }
+    .worktime-mode-tabs { display: inline-flex; gap: 6px; background: var(--bg-body); padding: 4px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .worktime-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .worktime-kpi-box { background: var(--bg-body); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .worktime-kpi-val { font-size: 22px; font-weight: 800; color: var(--text-main); margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .worktime-kpi-lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .worktime-log-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .worktime-pill { background: var(--bg-body); border: 1px solid var(--border); border-radius: 20px; padding: 5px 11px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; color: var(--text-main); }
+
     /* DIMENSION KPI CARD */
     .dim-card { background: var(--bg-body); padding: 16px; border-radius: 14px; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: transform 0.2s, border-color 0.2s; }
     .dim-card:hover { transform: translateY(-2px); border-color: var(--primary-light); }
@@ -226,7 +236,7 @@
       .header-mobile { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 8px; }
       .header-mobile h1 { font-size: 20px; margin: 0; color: var(--text-main); }
       
-      .grid-dashboard, .bento-grid, .quick-add-grid { grid-template-columns: 1fr; }
+      .grid-dashboard, .bento-grid, .quick-add-grid, .worktime-grid { grid-template-columns: 1fr; }
       .grid-dimensions { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
       .desktop-only { display: none; }
     }
@@ -358,6 +368,85 @@
         <button onclick="addManualEntry()" class="btn btn-primary" style="height: 44px; margin-top: auto;">
           <i class="ph-bold ph-plus"></i> <span class="desktop-only">Ajouter</span>
         </button>
+      </div>
+
+      <!-- WIDGET TEMPS DE TRAVAIL & KPI -->
+      <div class="card" style="padding: 20px; margin-bottom: 25px; border-left: 4px solid var(--success);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px; flex-wrap:wrap; gap:10px;">
+          <h3 style="font-size: 16px; margin: 0; display: flex; align-items: center; gap: 8px;">
+            <i class="ph-fill ph-timer" style="color: var(--success)"></i> Suivi du Temps de Travail
+          </h3>
+          <div class="worktime-mode-tabs" style="margin-bottom: 0;">
+            <button type="button" class="btn btn-primary" id="wtModeDurationBtn" style="padding: 5px 12px; font-size: 12px;" onclick="setWorkTimeMode('duration')">En durée</button>
+            <button type="button" class="btn btn-ghost" id="wtModeRangeBtn" style="padding: 5px 12px; font-size: 12px; border:none;" onclick="setWorkTimeMode('range')">Début / Fin</button>
+          </div>
+        </div>
+
+        <div class="worktime-grid">
+          <!-- Formulaire de saisie -->
+          <div style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; align-items: end;">
+              <div>
+                <label class="form-label" style="font-size:12px;">Date</label>
+                <input type="date" id="wtDateInput" style="padding: 10px;">
+              </div>
+
+              <!-- Mode Durée -->
+              <div id="wtDurationFields" style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px; grid-column: span 2;">
+                <div>
+                  <label class="form-label" style="font-size:12px;">Heures</label>
+                  <input type="number" id="wtHoursInput" min="0" max="24" placeholder="Ex: 1" style="padding: 10px;">
+                </div>
+                <div>
+                  <label class="form-label" style="font-size:12px;">Minutes</label>
+                  <input type="number" id="wtMinutesInput" min="0" max="59" placeholder="Ex: 30" style="padding: 10px;">
+                </div>
+              </div>
+
+              <!-- Mode Plage Horaire -->
+              <div id="wtRangeFields" style="display:none; grid-template-columns: 1fr 1fr; gap: 8px; grid-column: span 2;">
+                <div>
+                  <label class="form-label" style="font-size:12px;">Heure début</label>
+                  <input type="time" id="wtStartInput" style="padding: 10px;">
+                </div>
+                <div>
+                  <label class="form-label" style="font-size:12px;">Heure fin</label>
+                  <input type="time" id="wtEndInput" style="padding: 10px;">
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; align-items:center; margin-top: 12px;">
+              <input type="text" id="wtNoteInput" placeholder="Note optionnelle (ex: Révision PSY 1, Cubes...)" style="padding: 10px; flex:1;" onkeydown="if(event.key==='Enter') addWorkTimeEntry()">
+              <button type="button" id="btnAddWorkTime" onclick="addWorkTimeEntry()" class="btn btn-primary" style="height: 41px; white-space:nowrap;">
+                <i class="ph-bold ph-plus"></i> Enregistrer
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Temps Travaillé -->
+          <div class="worktime-kpi-grid">
+            <div class="worktime-kpi-box">
+              <div class="worktime-kpi-lbl"><i class="ph-bold ph-sun" style="color:var(--warning)"></i> Aujourd'hui</div>
+              <div class="worktime-kpi-val" id="wtKpiDay">0h 00m</div>
+            </div>
+            <div class="worktime-kpi-box">
+              <div class="worktime-kpi-lbl"><i class="ph-bold ph-calendar" style="color:var(--info)"></i> Cette semaine</div>
+              <div class="worktime-kpi-val" id="wtKpiWeek">0h 00m</div>
+            </div>
+            <div class="worktime-kpi-box">
+              <div class="worktime-kpi-lbl"><i class="ph-bold ph-calendar-blank" style="color:var(--primary)"></i> Ce mois</div>
+              <div class="worktime-kpi-val" id="wtKpiMonth">0h 00m</div>
+            </div>
+            <div class="worktime-kpi-box">
+              <div class="worktime-kpi-lbl"><i class="ph-bold ph-hourglass-high" style="color:var(--success)"></i> Total cumulé</div>
+              <div class="worktime-kpi-val" id="wtKpiTotal">0h 00m</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dernières sessions enregistrées -->
+        <div id="wtRecentLogs" class="worktime-log-list" style="display:none;"></div>
       </div>
 
       <!-- KPIs -->
@@ -1250,6 +1339,7 @@
       dimensions: window.getAppState ? window.getAppState().DIMENSIONS : [],
       testDimensions: window.getAppState ? window.getAppState().TEST_DIMENSIONS : {},
       tierlist: window.getAppState ? window.getAppState().TIERLIST : {},
+      workLogs: window.getAppState ? window.getAppState().WORK_LOGS : [],
       updatedAt: Date.now()
     };
   }
@@ -1262,7 +1352,8 @@
       (s.ETALONNAGE && Object.keys(s.ETALONNAGE).length > 0) ||
       (s.ASTUCES && Object.keys(s.ASTUCES).length > 0) ||
       (s.CATEGORIES && s.CATEGORIES.length > 0) ||
-      (s.EXAMS && s.EXAMS.length > 0)
+      (s.EXAMS && s.EXAMS.length > 0) ||
+      (s.WORK_LOGS && s.WORK_LOGS.length > 0)
     );
   }
 
@@ -1476,6 +1567,7 @@ const EXAM_STATE_KEY = 'pilotest_current_exam_v1';
 const TEST_TYPES_KEY = 'pilotest_test_types_v1';
 const DIMENSIONS_KEY = 'pilotest_dimensions_v1';
 const TEST_DIMENSIONS_KEY = 'pilotest_test_dimensions_v1';
+const WORK_LOGS_KEY = 'pilotest_work_logs_v1';
 
 const DEFAULT_DIMENSIONS = [
   'Numérique',
@@ -1503,6 +1595,8 @@ let DIMENSIONS = [...DEFAULT_DIMENSIONS];
 let TEST_DIMENSIONS = {};
 let DASHBOARD_FILTER = 'ALL'; // ALL, PSY0, PSY1
 let renamingDimensionOldName = null;
+let WORK_LOGS = [];
+let WORK_TIME_MODE = 'duration'; // 'duration' | 'range'
 
 // Pont entre localStorage et Firebase Firestore (synchro transparente sans modifier les fonctionnalités)
 const _nativeSetItem = localStorage.setItem.bind(localStorage);
@@ -1510,7 +1604,8 @@ const _nativeRemoveItem = localStorage.removeItem.bind(localStorage);
 const SYNCED_STORAGE_KEYS = new Set([
   DB_KEY, ETA_KEY, ASTUCES_KEY, CATEGORIES_KEY, PSY_DATES_KEY,
   RECENT_LIMIT_KEY, START_DATE_KEY, EXAMS_KEY, EXAM_STATE_KEY,
-  TEST_TYPES_KEY, DIMENSIONS_KEY, TEST_DIMENSIONS_KEY, 'pilotest_tierlist_v1'
+  TEST_TYPES_KEY, DIMENSIONS_KEY, TEST_DIMENSIONS_KEY, 'pilotest_tierlist_v1',
+  WORK_LOGS_KEY
 ]);
 
 localStorage.setItem = function(key, value) {
@@ -1541,7 +1636,8 @@ window.getAppState = function() {
     TEST_TYPES,
     DIMENSIONS,
     TEST_DIMENSIONS,
-    TIERLIST: typeof TIERLIST !== 'undefined' ? TIERLIST : {}
+    TIERLIST: typeof TIERLIST !== 'undefined' ? TIERLIST : {},
+    WORK_LOGS
   };
 };
 
@@ -1612,6 +1708,10 @@ window.applyRemoteState = function(remoteData) {
   if (remoteData.tierlist && typeof remoteData.tierlist === 'object') {
     if (typeof TIERLIST !== 'undefined') TIERLIST = remoteData.tierlist;
     _nativeSetItem('pilotest_tierlist_v1', JSON.stringify(remoteData.tierlist));
+  }
+  if (Array.isArray(remoteData.workLogs)) {
+    WORK_LOGS = remoteData.workLogs;
+    _nativeSetItem(WORK_LOGS_KEY, JSON.stringify(WORK_LOGS));
   }
 
   window.updateUI();
@@ -1728,7 +1828,12 @@ window.init = function() {
   const storedCurExam = localStorage.getItem(EXAM_STATE_KEY);
   if(storedCurExam) { try { CURRENT_EXAM = JSON.parse(storedCurExam); } catch(e) { CURRENT_EXAM=null; } }
 
+  const storedWorkLogs = localStorage.getItem(WORK_LOGS_KEY);
+  if(storedWorkLogs) { try { WORK_LOGS = JSON.parse(storedWorkLogs); } catch(e) { WORK_LOGS=[]; } }
+
   document.getElementById('inputDate').valueAsDate = new Date();
+  const wtDateEl = document.getElementById('wtDateInput');
+  if (wtDateEl) wtDateEl.valueAsDate = new Date();
   document.getElementById('currentDateDisplay').innerText = dayjs().format('DD MMMM YYYY');
 
   document.getElementById('btnImport').onclick = () => document.getElementById('csvFile').click();
@@ -1757,6 +1862,183 @@ window.init = function() {
   });
 
   setInterval(window.updateExamTimer, 1000);
+};
+
+/**
+ * WORK TIME WIDGET & KPI
+ */
+window.setWorkTimeMode = function(mode) {
+    WORK_TIME_MODE = mode;
+    const durBtn = document.getElementById('wtModeDurationBtn');
+    const rngBtn = document.getElementById('wtModeRangeBtn');
+    const durFields = document.getElementById('wtDurationFields');
+    const rngFields = document.getElementById('wtRangeFields');
+
+    if (mode === 'duration') {
+        durBtn.className = 'btn btn-primary';
+        durBtn.style.border = '';
+        rngBtn.className = 'btn btn-ghost';
+        rngBtn.style.border = 'none';
+        durFields.style.display = 'grid';
+        rngFields.style.display = 'none';
+    } else {
+        rngBtn.className = 'btn btn-primary';
+        rngBtn.style.border = '';
+        durBtn.className = 'btn btn-ghost';
+        durBtn.style.border = 'none';
+        durFields.style.display = 'none';
+        rngFields.style.display = 'grid';
+    }
+};
+
+window.formatMinutesToHours = function(totalMinutes) {
+    const mins = Math.max(0, Math.round(totalMinutes || 0));
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return `${h}h ${m.toString().padStart(2, '0')}m`;
+};
+
+window.saveWorkLogs = function() {
+    WORK_LOGS.sort((a, b) => new Date(b.date) - new Date(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
+    localStorage.setItem(WORK_LOGS_KEY, JSON.stringify(WORK_LOGS));
+};
+
+window.addWorkTimeEntry = function() {
+    const dateVal = document.getElementById('wtDateInput').value || dayjs().format('YYYY-MM-DD');
+    const noteVal = document.getElementById('wtNoteInput').value.trim();
+    let durationMinutes = 0;
+    let detailLabel = '';
+
+    if (WORK_TIME_MODE === 'duration') {
+        const h = parseInt(document.getElementById('wtHoursInput').value, 10) || 0;
+        const m = parseInt(document.getElementById('wtMinutesInput').value, 10) || 0;
+        if (h < 0 || m < 0) {
+            window.customAlert("Veuillez saisir une durée valide.");
+            return;
+        }
+        durationMinutes = h * 60 + m;
+        if (durationMinutes <= 0) {
+            window.customAlert("Indiquez au moins 1 minute ou 1 heure de travail.");
+            return;
+        }
+        detailLabel = window.formatMinutesToHours(durationMinutes);
+    } else {
+        const startStr = document.getElementById('wtStartInput').value;
+        const endStr = document.getElementById('wtEndInput').value;
+        if (!startStr || !endStr) {
+            window.customAlert("Renseignez une heure de début et une heure de fin.");
+            return;
+        }
+        const [sh, sm] = startStr.split(':').map(Number);
+        const [eh, em] = endStr.split(':').map(Number);
+        let startMins = sh * 60 + sm;
+        let endMins = eh * 60 + em;
+        if (endMins <= startMins) {
+            // Gestion passage minuit (ex: 23:00 -> 01:00)
+            endMins += 24 * 60;
+        }
+        durationMinutes = endMins - startMins;
+        if (durationMinutes <= 0 || durationMinutes > 24 * 60) {
+            window.customAlert("Plage horaire invalide.");
+            return;
+        }
+        detailLabel = `${startStr}–${endStr} (${window.formatMinutesToHours(durationMinutes)})`;
+    }
+
+    const entry = {
+        id: 'wt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date: dateVal,
+        minutes: durationMinutes,
+        mode: WORK_TIME_MODE,
+        detail: detailLabel,
+        note: noteVal,
+        createdAt: Date.now()
+    };
+
+    WORK_LOGS.unshift(entry);
+    window.saveWorkLogs();
+    window.updateWorkTimeKPI();
+
+    document.getElementById('wtHoursInput').value = '';
+    document.getElementById('wtMinutesInput').value = '';
+    document.getElementById('wtNoteInput').value = '';
+
+    const btn = document.getElementById('btnAddWorkTime');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i class="ph-bold ph-check"></i> Enregistré';
+    btn.style.background = 'var(--success)';
+    setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.style.background = '';
+    }, 1400);
+};
+
+window.deleteWorkTimeEntry = function(id) {
+    window.customConfirm("Supprimer cette session de temps de travail ?", () => {
+        WORK_LOGS = WORK_LOGS.filter(w => w.id !== id);
+        window.saveWorkLogs();
+        window.updateWorkTimeKPI();
+    });
+};
+
+window.updateWorkTimeKPI = function() {
+    const today = dayjs().startOf('day');
+    // Lundi comme début de semaine (en France)
+    const dayOfWeek = today.day(); // 0 = Dimanche, 1 = Lundi...
+    const diffToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+    const startOfWeek = today.subtract(diffToMonday, 'day');
+    const startOfMonth = today.startOf('month');
+
+    let dayMins = 0;
+    let weekMins = 0;
+    let monthMins = 0;
+    let totalMins = 0;
+
+    WORK_LOGS.forEach(item => {
+        const mins = Number(item.minutes) || 0;
+        totalMins += mins;
+        const d = dayjs(item.date).startOf('day');
+        if (d.isValid()) {
+            if (d.isSame(today, 'day')) dayMins += mins;
+            if (!d.isBefore(startOfWeek)) weekMins += mins;
+            if (!d.isBefore(startOfMonth)) monthMins += mins;
+        }
+    });
+
+    const elDay = document.getElementById('wtKpiDay');
+    const elWeek = document.getElementById('wtKpiWeek');
+    const elMonth = document.getElementById('wtKpiMonth');
+    const elTotal = document.getElementById('wtKpiTotal');
+
+    if (elDay) elDay.innerText = window.formatMinutesToHours(dayMins);
+    if (elWeek) elWeek.innerText = window.formatMinutesToHours(weekMins);
+    if (elMonth) elMonth.innerText = window.formatMinutesToHours(monthMins);
+    if (elTotal) elTotal.innerText = window.formatMinutesToHours(totalMins);
+
+    const logsContainer = document.getElementById('wtRecentLogs');
+    if (!logsContainer) return;
+
+    if (WORK_LOGS.length === 0) {
+        logsContainer.style.display = 'none';
+        logsContainer.innerHTML = '';
+        return;
+    }
+
+    logsContainer.style.display = 'flex';
+    logsContainer.innerHTML = '<span style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; align-self:center; margin-right:4px;">Récent :</span>';
+
+    WORK_LOGS.slice(0, 6).forEach(w => {
+        const pill = document.createElement('div');
+        pill.className = 'worktime-pill';
+        const dStr = dayjs(w.date).isValid() ? dayjs(w.date).format('DD/MM') : w.date;
+        const notePart = w.note ? ` · <span style="color:var(--text-muted); font-weight:500;">${w.note}</span>` : '';
+        pill.innerHTML = `
+            <span style="color:var(--success);"><i class="ph-bold ph-clock"></i></span>
+            <span>${dStr} : ${window.formatMinutesToHours(w.minutes)}</span>${notePart}
+            <i class="ph-bold ph-x" style="cursor:pointer; color:var(--danger); margin-left:4px;" title="Supprimer" onclick="window.deleteWorkTimeEntry('${w.id}')"></i>
+        `;
+        logsContainer.appendChild(pill);
+    });
 };
 
 window.setDashboardFilter = function(filter) {
@@ -1976,7 +2258,8 @@ window.exportSettings = function() {
         startDateFilter: START_DATE_FILTER,
         testTypes: TEST_TYPES,
         dimensions: DIMENSIONS,
-        testDimensions: TEST_DIMENSIONS
+        testDimensions: TEST_DIMENSIONS,
+        workLogs: WORK_LOGS
     };
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(config, null, 2));
     const a = document.createElement("a");
@@ -2003,6 +2286,7 @@ document.getElementById('jsonFile').addEventListener('change', function(e) {
             if (config.psyDates) { PSY_DATES = config.psyDates; localStorage.setItem(PSY_DATES_KEY, JSON.stringify(PSY_DATES)); document.getElementById('datePsy0').value = PSY_DATES.psy0 || ''; document.getElementById('datePsy1').value = PSY_DATES.psy1 || ''; }
             if (config.recentLimit !== undefined) { RECENT_LIMIT = config.recentLimit; localStorage.setItem(RECENT_LIMIT_KEY, RECENT_LIMIT); document.getElementById('recentLimitSelect').value = RECENT_LIMIT; }
             if (config.startDateFilter !== undefined) { START_DATE_FILTER = config.startDateFilter; localStorage.setItem(START_DATE_KEY, START_DATE_FILTER); document.getElementById('startDateFilterInput').value = START_DATE_FILTER; }
+            if (Array.isArray(config.workLogs)) { WORK_LOGS = config.workLogs; localStorage.setItem(WORK_LOGS_KEY, JSON.stringify(WORK_LOGS)); }
             window.updateUI();
             document.getElementById('importSettingsLog').innerHTML = `<span style="color:var(--success)">Paramètres restaurés avec succès !</span>`;
         } catch (err) {
@@ -2161,7 +2445,7 @@ window.deleteEntry = function(id) {
 };
 
 window.resetDB = function() {
-  window.customConfirm("Tout effacer ? (Cela supprimera vos scores, vos étalonnages, catégories, dimensions, astuces et examens). Action irréversible.", () => {
+  window.customConfirm("Tout effacer ? (Cela supprimera vos scores, vos étalonnages, catégories, dimensions, astuces, temps de travail et examens). Action irréversible.", () => {
     window.createBackup();
     DB = []; localStorage.removeItem(DB_KEY); 
     ETALONNAGE = {}; localStorage.removeItem(ETA_KEY); 
@@ -2175,6 +2459,7 @@ window.resetDB = function() {
     EXAMS = []; localStorage.removeItem(EXAMS_KEY);
     CURRENT_EXAM = null; localStorage.removeItem(EXAM_STATE_KEY);
     TIERLIST = {}; localStorage.removeItem(TIERLIST_KEY);
+    WORK_LOGS = []; localStorage.removeItem(WORK_LOGS_KEY);
     window.updateUI();
   });
 };
@@ -2746,6 +3031,9 @@ window.updateUI = function() {
   const avg = globalCount > 0 ? (globalSum / globalCount).toFixed(1) : 0;
   document.getElementById('kpiGlobalAvg').innerText = avg+'%';
   document.getElementById('kpiStreak').innerText = window.calculateStreak(activeDb);
+
+  // Mise à jour des KPI temps de travail
+  window.updateWorkTimeKPI();
 
   // Mise à jour des KPI par dimension selon le filtre PSY 0 / PSY 1 / ALL
   window.renderDimensionsKPI(activeDb);
