@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>Pilotest – Smart Coach (v5.20)</title>
+  <title>Pilotest – Smart Coach (v5.25)</title>
   
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,7 +46,7 @@
       --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
     }
 
-    * { box-sizing: border-box; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; }
+    * { box-sizing: border-box; transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease; }
     body { margin: 0; font-family: var(--font-main); background: var(--bg-body); color: var(--text-main); height: 100vh; overflow: hidden; display: flex; }
 
     /* LAYOUT */
@@ -120,6 +120,201 @@
     .dim-title { font-size: 13px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
     .dim-score { font-size: 26px; font-weight: 800; color: var(--text-main); line-height: 1.1; }
     .dim-meta { font-size: 11px; color: var(--text-muted); margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
+
+    /* SCRATCH-LIKE VISUAL BUILDER (CLASSIFICATION DRAG & DROP) */
+    .scratch-studio {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-top: 15px;
+    }
+    .scratch-palette {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      position: sticky;
+      top: 10px;
+      max-height: 75vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .scratch-palette-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-top: 10px;
+      max-height: 55vh;
+      align-content: flex-start;
+    }
+    /* Bloc style Scratch */
+    .scratch-block {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      color: #ffffff;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: grab;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 3px 0 #3730a3, 0 4px 10px rgba(79, 70, 229, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s;
+      position: relative;
+    }
+    .scratch-block:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 #3730a3, 0 8px 15px rgba(79, 70, 229, 0.35);
+    }
+    .scratch-block:active, .scratch-block.dragging {
+      cursor: grabbing;
+      opacity: 0.55;
+      transform: scale(0.97);
+    }
+    .scratch-block.selected-for-eta {
+      outline: 3px solid var(--warning);
+      outline-offset: 2px;
+    }
+    .scratch-block .block-dots {
+      display: flex;
+      gap: 3px;
+      margin-left: 2px;
+    }
+    .scratch-block .dot-psy0 { width: 7px; height: 7px; border-radius: 50%; background: #a855f7; border: 1px solid #fff; }
+    .scratch-block .dot-psy1 { width: 7px; height: 7px; border-radius: 50%; background: #ec4899; border: 1px solid #fff; }
+
+    .scratch-workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .scratch-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .scratch-phases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .scratch-dims-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .scratch-zone {
+      background: var(--bg-body);
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 115px;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .scratch-zone.drag-over {
+      background: rgba(79, 70, 229, 0.1);
+      border-color: var(--primary);
+      border-style: solid;
+      transform: scale(1.01);
+    }
+    .scratch-zone.zone-psy0 { border-top: 4px solid #8b5cf6; }
+    .scratch-zone.zone-psy1 { border-top: 4px solid #ec4899; }
+    .scratch-zone.zone-dim { border-top: 4px solid #0ea5e9; }
+
+    .scratch-zone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .scratch-zone-title {
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-main);
+    }
+    .scratch-zone-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .scratch-zone-body {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      flex: 1;
+      align-content: flex-start;
+    }
+    .scratch-assigned-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s;
+    }
+    .scratch-assigned-chip:hover {
+      transform: translateY(-1px);
+    }
+    .scratch-assigned-chip.chip-psy0 { background: #8b5cf6; }
+    .scratch-assigned-chip.chip-psy1 { background: #ec4899; }
+    .scratch-assigned-chip.chip-dim { background: #0284c7; }
+    .scratch-assigned-chip .remove-x {
+      opacity: 0.75;
+      font-size: 13px;
+      margin-left: 2px;
+    }
+    .scratch-assigned-chip .remove-x:hover {
+      opacity: 1;
+      color: #fecaca;
+    }
+
+    /* Multi-select checkboxes pour familles dans l'éditeur détaillé */
+    .dim-checkbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .dim-checkbox-pill.checked {
+      background: rgba(14, 165, 233, 0.15);
+      border-color: var(--info);
+      color: var(--info);
+    }
 
     /* COACH AI CARD */
     .card-coach { background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%); color: white; border: none; }
@@ -222,6 +417,10 @@
     .sync-indicator.error { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
 
     /* MOBILE ADAPTATION */
+    @media (max-width: 900px) {
+      .scratch-studio { grid-template-columns: 1fr; }
+      .scratch-palette { position: static; max-height: none; }
+    }
     @media (max-width: 768px) {
       .app-shell { flex-direction: column; }
       .sidebar { position: fixed; bottom: 0; left: 0; width: 100%; height: auto; border-right: none; border-top: 1px solid var(--border); flex-direction: row; padding: 10px 10px; justify-content: space-between; background: var(--bg-card); box-shadow: 0 -4px 20px rgba(0,0,0,0.1); overflow-y: visible; overflow-x: auto; gap: 10px; z-index: 100; }
@@ -477,7 +676,7 @@
       <div class="card" style="padding: 20px; margin-bottom: 25px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
           <h3 style="font-size: 16px; margin: 0; display: flex; align-items: center; gap: 8px;">
-            <i class="ph-fill ph-squares-four" style="color: var(--info)"></i> Scores par Dimension Cognitive
+            <i class="ph-fill ph-squares-four" style="color: var(--info)"></i> Scores par Dimension Cognitive (Multi-familles)
           </h3>
           <button class="btn btn-ghost" style="font-size: 12px; padding: 6px 12px;" onclick="switchTab('settings')">
             <i class="ph ph-sliders"></i> Configurer les familles
@@ -725,7 +924,7 @@
               <tr>
                 <th>Date</th>
                 <th>Test</th>
-                <th>Phase / Dimension</th>
+                <th>Phase / Dimensions</th>
                 <th>Score</th>
                 <th>Trend</th>
                 <th>Stanine</th>
@@ -978,7 +1177,7 @@
       <!-- FAMILLES DE DIMENSIONS -->
       <div class="card" style="border-left: 4px solid #0ea5e9;">
         <h3 style="display:flex; align-items:center; gap:8px;"><i class="ph-fill ph-squares-four" style="color:#0ea5e9"></i> Familles de Dimensions Cognitives</h3>
-        <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Ajoutez, renommez ou supprimez des familles de dimensions pour regrouper vos épreuves sur les Dashboards PSY 0 et PSY 1.</p>
+        <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Créez vos familles de dimensions (ex: Spatiale, Numérique, Attention...). <strong>Un même test peut appartenir à plusieurs familles à la fois.</strong></p>
         
         <div class="form-group" style="display: flex; gap: 10px; max-width: 420px;">
           <input type="text" id="newDimensionInput" placeholder="Nouvelle dimension (ex: Raisonnement...)" onkeydown="if(event.key==='Enter') addDimension()">
@@ -990,17 +1189,88 @@
         </div>
       </div>
 
-      <!-- ÉTALONNAGE & CLASSIFICATION DES TESTS -->
-      <div class="card" style="border-left: 4px solid var(--primary);">
-        <h3 style="display:flex; align-items:center; gap:8px;"><i class="ph-fill ph-crosshair" style="color:var(--primary)"></i> Étalonnage & Classification des tests</h3>
-        <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Pour chaque test, renseignez sa phase (PSY 0 ou PSY 1), sa famille de dimension cognitive, ainsi que le score minimum (%) correspondant à chaque classe.</p>
+      <!-- ATELIER VISUEL DE CLASSIFICATION (GLISSER-DÉPOSER FAÇON SCRATCH) -->
+      <div class="card" style="border-left: 4px solid #8b5cf6;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+          <h3 style="display:flex; align-items:center; gap:8px; margin:0;">
+            <i class="ph-fill ph-puzzle-piece" style="color:#8b5cf6"></i> Atelier Visuel de Classification (Glisser-Déposer)
+          </h3>
+          <span class="badge badge-psy"><i class="ph-bold ph-hand-grabbing"></i> Glissez les blocs de tests dans les zones</span>
+        </div>
+        <p class="text-muted" style="margin-bottom:15px; font-size:14px;">
+          Faites glisser vos blocs d'épreuves depuis la palette de gauche vers <strong>PSY 0</strong>, <strong>PSY 1</strong> et/ou vers <strong>une ou plusieurs familles de dimensions</strong> (ex: un test peut être déposé dans <em>Spatiale</em> ET <em>Numérique</em>). Cliquez sur un bloc pour ouvrir son étalonnage juste en dessous.
+        </p>
+
+        <div class="scratch-studio">
+          <!-- PALETTE DE BLOCS DE TESTS -->
+          <div class="scratch-palette">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:13px; font-weight:800; color:var(--text-main); display:flex; align-items:center; gap:6px;">
+                <i class="ph-fill ph-cube" style="color:var(--primary)"></i> Blocs d'Épreuves (<span id="scratchTotalCount">0</span>)
+              </span>
+            </div>
+            <input type="text" id="scratchSearchInput" placeholder="Filtrer les tests..." style="padding: 8px 12px; font-size: 13px;" oninput="window.renderScratchClassificationBoard()">
+            
+            <div style="display:flex; gap:10px; font-size:11px; color:var(--text-muted); margin-top:8px;">
+              <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:8px;height:8px;border-radius:50%;background:#a855f7;"></span> PSY 0</span>
+              <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:8px;height:8px;border-radius:50%;background:#ec4899;"></span> PSY 1</span>
+            </div>
+
+            <div id="scratchPaletteList" class="scratch-palette-list">
+              <!-- Blocs draggables injectés en JS -->
+            </div>
+          </div>
+
+          <!-- ZONES DE DÉPÔT (PHASES + FAMILLES) -->
+          <div class="scratch-workspace">
+            <!-- ZONE PHASES PSY 0 / PSY 1 -->
+            <div>
+              <div class="scratch-section-title">
+                <i class="ph-fill ph-flag-checkered" style="color:#8b5cf6"></i> 1. Phases de Sélection (Glissez un test pour l'affecter)
+              </div>
+              <div class="scratch-phases-grid">
+                <div class="scratch-zone zone-psy0" ondragover="window.scratchDragOver(event, this)" ondragleave="window.scratchDragLeave(this)" ondrop="window.scratchDropPhase(event, 'PSY0')">
+                  <div class="scratch-zone-header">
+                    <span class="scratch-zone-title"><i class="ph-fill ph-number-circle-zero" style="color:#8b5cf6; font-size:18px;"></i> Phase PSY 0</span>
+                    <span class="scratch-zone-count" id="scratchCountPSY0">0</span>
+                  </div>
+                  <div class="scratch-zone-body" id="scratchZonePSY0"></div>
+                </div>
+
+                <div class="scratch-zone zone-psy1" ondragover="window.scratchDragOver(event, this)" ondragleave="window.scratchDragLeave(this)" ondrop="window.scratchDropPhase(event, 'PSY1')">
+                  <div class="scratch-zone-header">
+                    <span class="scratch-zone-title"><i class="ph-fill ph-number-circle-one" style="color:#ec4899; font-size:18px;"></i> Phase PSY 1</span>
+                    <span class="scratch-zone-count" id="scratchCountPSY1">0</span>
+                  </div>
+                  <div class="scratch-zone-body" id="scratchZonePSY1"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ZONE FAMILLES DE DIMENSIONS (MULTI-APPARTENANCE) -->
+            <div>
+              <div class="scratch-section-title">
+                <i class="ph-fill ph-squares-four" style="color:#0ea5e9"></i> 2. Familles de Dimensions (Un test peut être glissé dans plusieurs familles)
+              </div>
+              <div class="scratch-dims-grid" id="scratchDimsContainer">
+                <!-- Zones de familles injectées dynamiquement -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ÉTALONNAGE DÉTAILLÉ DES TESTS -->
+      <div class="card" style="border-left: 4px solid var(--primary);" id="etalonnageDetailCard">
+        <h3 style="display:flex; align-items:center; gap:8px;"><i class="ph-fill ph-crosshair" style="color:var(--primary)"></i> Étalonnage (Seuils Stanines 1 à 9)</h3>
+        <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Renseignez le score minimum (%) correspondant à chaque classe (1 à 9) pour le test sélectionné.</p>
         
-        <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px;">
-            <div class="form-group" style="flex: 2; min-width: 200px; margin-bottom: 0;">
+        <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px;">
+            <div class="form-group" style="flex: 2; min-width: 220px; margin-bottom: 0;">
                 <label class="form-label">Sélectionnez le test</label>
                 <select id="etalonnageTest" onchange="loadEtalonnageForm()"></select>
             </div>
-            <div class="form-group" style="flex: 1; min-width: 150px; margin-bottom: 0;">
+            <div class="form-group" style="flex: 1; min-width: 160px; margin-bottom: 0;">
                 <label class="form-label">Phase de l'épreuve</label>
                 <select id="etalonnageType">
                     <option value="ALL">Non défini / Les deux</option>
@@ -1008,11 +1278,12 @@
                     <option value="PSY1">PSY 1</option>
                 </select>
             </div>
-            <div class="form-group" style="flex: 1.5; min-width: 180px; margin-bottom: 0;">
-                <label class="form-label">Famille de Dimension</label>
-                <select id="etalonnageDimension">
-                    <option value="">-- Non classé --</option>
-                </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label class="form-label">Familles de Dimensions associées (choix multiple)</label>
+            <div id="etalonnageDimensionsCheckboxes" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <!-- Cases à cocher multiples injectées en JS -->
             </div>
         </div>
 
@@ -1027,7 +1298,7 @@
       <!-- CATEGORIES SETUP -->
       <div class="card" style="border-left: 4px solid var(--success);">
         <h3 style="display:flex; align-items:center; gap:8px;"><i class="ph-fill ph-list-plus" style="color:var(--success)"></i> Ajouter un test manuel</h3>
-        <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Ajoutez le nom d'un test que vous n'avez pas encore passé pour qu'il apparaisse dans l'étalonnage et les listes.</p>
+        <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Ajoutez le nom d'un test que vous n'avez pas encore passé pour qu'il apparaisse dans l'atelier de classification et l'étalonnage.</p>
         
         <div class="form-group" style="display: flex; gap: 10px; max-width: 400px;">
           <input type="text" id="newCategoryInput" placeholder="Nouveau test (ex: M2 Back...)" onkeydown="if(event.key==='Enter') addCustomCategory()">
@@ -1062,7 +1333,7 @@
 
         <div class="card">
           <h3><i class="ph-fill ph-sliders" style="color:var(--text-main)"></i> Paramètres (JSON)</h3>
-          <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Sauvegardez ou restaurez l'intégralité de vos réglages (Étalo., classifications PSY, dimensions, fiches d'astuces, dates).</p>
+          <p class="text-muted" style="margin-bottom:20px; font-size:14px;">Sauvegardez ou restaurez l'intégralité de vos réglages (Étalo., classifications PSY, multi-dimensions, fiches d'astuces, dates).</p>
           
           <button id="btnImportSettings" class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:10px;">
              <i class="ph-bold ph-upload-simple"></i> Importer paramètres
@@ -1085,7 +1356,7 @@
       </div>
       
       <div class="text-center text-muted" style="text-align:center; font-size:12px; margin-top:20px;">
-        Pilotest Smart Coach v5.20 • Synchronisation Cloud Firebase & Stockage Local
+        Pilotest Smart Coach v5.25 • Multi-Dimensions, Atelier Scratch & Synchronisation Cloud
       </div>
     </div>
 
@@ -1416,7 +1687,6 @@
         }
         updateSyncStatus('synced', 'Synchronisé');
       } else {
-        // Premier accès au Cloud : si l'utilisateur a des données locales, on les migre vers Firestore
         if (hasLocalData()) {
           await saveStateToFirestore(true);
         } else {
@@ -1443,7 +1713,6 @@
     }
   });
 
-  // UI Handlers Auth Modal
   window.openAuthModal = function() {
     const errBox = document.getElementById('authErrorBox');
     if (errBox) { errBox.style.display = 'none'; errBox.innerText = ''; }
@@ -1592,13 +1861,36 @@ let CURRENT_EXAM = null;
 let PENDING_EXAM_RESULTS = null; 
 let TEST_TYPES = {};
 let DIMENSIONS = [...DEFAULT_DIMENSIONS];
-let TEST_DIMENSIONS = {};
+let TEST_DIMENSIONS = {}; // { [testName]: string[] } (supports multi-dimensions!)
 let DASHBOARD_FILTER = 'ALL'; // ALL, PSY0, PSY1
 let renamingDimensionOldName = null;
 let WORK_LOGS = [];
 let WORK_TIME_MODE = 'duration'; // 'duration' | 'range'
 
-// Pont entre localStorage et Firebase Firestore (synchro transparente sans modifier les fonctionnalités)
+// Normalisation rétrocompatible : transforme string -> [string] et garantit un tableau de dimensions par test
+window.normalizeTestDimensionsMap = function(rawMap) {
+  const normalized = {};
+  if (!rawMap || typeof rawMap !== 'object') return normalized;
+  Object.keys(rawMap).forEach(test => {
+    const val = rawMap[test];
+    if (Array.isArray(val)) {
+      const clean = [...new Set(val.filter(v => typeof v === 'string' && v.trim() !== ''))];
+      if (clean.length > 0) normalized[test] = clean;
+    } else if (typeof val === 'string' && val.trim() !== '') {
+      normalized[test] = [val.trim()];
+    }
+  });
+  return normalized;
+};
+
+window.getTestDimensions = function(testName) {
+  const val = TEST_DIMENSIONS[testName];
+  if (Array.isArray(val)) return val;
+  if (typeof val === 'string' && val.trim() !== '') return [val.trim()];
+  return [];
+};
+
+// Pont entre localStorage et Firebase Firestore
 const _nativeSetItem = localStorage.setItem.bind(localStorage);
 const _nativeRemoveItem = localStorage.removeItem.bind(localStorage);
 const SYNCED_STORAGE_KEYS = new Set([
@@ -1702,7 +1994,7 @@ window.applyRemoteState = function(remoteData) {
     _nativeSetItem(DIMENSIONS_KEY, JSON.stringify(DIMENSIONS));
   }
   if (remoteData.testDimensions && typeof remoteData.testDimensions === 'object') {
-    TEST_DIMENSIONS = remoteData.testDimensions;
+    TEST_DIMENSIONS = window.normalizeTestDimensionsMap(remoteData.testDimensions);
     _nativeSetItem(TEST_DIMENSIONS_KEY, JSON.stringify(TEST_DIMENSIONS));
   }
   if (remoteData.tierlist && typeof remoteData.tierlist === 'object') {
@@ -1801,7 +2093,11 @@ window.init = function() {
   }
 
   const storedTestDims = localStorage.getItem(TEST_DIMENSIONS_KEY);
-  if (storedTestDims) { try { TEST_DIMENSIONS = JSON.parse(storedTestDims); } catch (e) { TEST_DIMENSIONS={}; } }
+  if (storedTestDims) {
+    try {
+      TEST_DIMENSIONS = window.normalizeTestDimensionsMap(JSON.parse(storedTestDims));
+    } catch (e) { TEST_DIMENSIONS={}; }
+  }
 
   const storedAstuces = localStorage.getItem(ASTUCES_KEY);
   if (storedAstuces) { try { ASTUCES = JSON.parse(storedAstuces); } catch (e) { ASTUCES={}; } }
@@ -1934,7 +2230,6 @@ window.addWorkTimeEntry = function() {
         let startMins = sh * 60 + sm;
         let endMins = eh * 60 + em;
         if (endMins <= startMins) {
-            // Gestion passage minuit (ex: 23:00 -> 01:00)
             endMins += 24 * 60;
         }
         durationMinutes = endMins - startMins;
@@ -1983,8 +2278,7 @@ window.deleteWorkTimeEntry = function(id) {
 
 window.updateWorkTimeKPI = function() {
     const today = dayjs().startOf('day');
-    // Lundi comme début de semaine (en France)
-    const dayOfWeek = today.day(); // 0 = Dimanche, 1 = Lundi...
+    const dayOfWeek = today.day();
     const diffToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
     const startOfWeek = today.subtract(diffToMonday, 'day');
     const startOfMonth = today.startOf('month');
@@ -2068,7 +2362,7 @@ window.getFilteredCategories = function() {
 };
 
 /**
- * DIMENSIONS MANAGEMENT & KPI
+ * MULTI-DIMENSIONS MANAGEMENT & SCRATCH VISUAL BUILDER
  */
 window.saveDimensions = function() {
     localStorage.setItem(DIMENSIONS_KEY, JSON.stringify(DIMENSIONS));
@@ -2117,8 +2411,9 @@ window.confirmRenameDim = function() {
     const idx = DIMENSIONS.indexOf(renamingDimensionOldName);
     if (idx !== -1) DIMENSIONS[idx] = newName;
     Object.keys(TEST_DIMENSIONS).forEach(test => {
-        if (TEST_DIMENSIONS[test] === renamingDimensionOldName) {
-            TEST_DIMENSIONS[test] = newName;
+        const dims = window.getTestDimensions(test);
+        if (dims.includes(renamingDimensionOldName)) {
+            TEST_DIMENSIONS[test] = [...new Set(dims.map(d => d === renamingDimensionOldName ? newName : d))];
         }
     });
     window.saveDimensions();
@@ -2127,10 +2422,13 @@ window.confirmRenameDim = function() {
 };
 
 window.removeDimension = function(dimName) {
-    window.customConfirm(`Supprimer la dimension "${dimName}" ? Les tests associés deviendront "Non classés".`, () => {
+    window.customConfirm(`Supprimer la dimension "${dimName}" ? Les tests associés seront simplement retirés de cette famille.`, () => {
         DIMENSIONS = DIMENSIONS.filter(d => d !== dimName);
         Object.keys(TEST_DIMENSIONS).forEach(test => {
-            if (TEST_DIMENSIONS[test] === dimName) {
+            const updated = window.getTestDimensions(test).filter(d => d !== dimName);
+            if (updated.length > 0) {
+                TEST_DIMENSIONS[test] = updated;
+            } else {
                 delete TEST_DIMENSIONS[test];
             }
         });
@@ -2144,7 +2442,7 @@ window.renderDimensionsSettings = function() {
     if (!container) return;
     container.innerHTML = '';
     DIMENSIONS.forEach(dim => {
-        const countTests = Object.values(TEST_DIMENSIONS).filter(d => d === dim).length;
+        const countTests = Object.keys(TEST_DIMENSIONS).filter(t => window.getTestDimensions(t).includes(dim)).length;
         const badge = document.createElement('div');
         badge.style.cssText = 'background: var(--bg-body); padding: 8px 14px; border-radius: 20px; border: 1px solid var(--border); display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;';
         badge.innerHTML = `
@@ -2156,6 +2454,190 @@ window.renderDimensionsSettings = function() {
         `;
         container.appendChild(badge);
     });
+};
+
+// SCRATCH-LIKE VISUAL CLASSIFICATION BOARD
+window.scratchDragStart = function(e, testName) {
+    e.dataTransfer.effectAllowed = 'copyMove';
+    e.dataTransfer.setData('text/plain', testName);
+    e.currentTarget.classList.add('dragging');
+};
+
+window.scratchDragEnd = function(e) {
+    e.currentTarget.classList.remove('dragging');
+};
+
+window.scratchDragOver = function(e, zoneEl) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+    zoneEl.classList.add('drag-over');
+};
+
+window.scratchDragLeave = function(zoneEl) {
+    zoneEl.classList.remove('drag-over');
+};
+
+window.scratchDropPhase = function(e, phase) {
+    e.preventDefault();
+    e.currentTarget.classList.remove('drag-over');
+    const testName = e.dataTransfer.getData('text/plain');
+    if (!testName) return;
+    TEST_TYPES[testName] = phase;
+    localStorage.setItem(TEST_TYPES_KEY, JSON.stringify(TEST_TYPES));
+    window.updateUI();
+};
+
+window.scratchRemovePhase = function(testName) {
+    delete TEST_TYPES[testName];
+    localStorage.setItem(TEST_TYPES_KEY, JSON.stringify(TEST_TYPES));
+    window.updateUI();
+};
+
+window.scratchDropDimension = function(e, dimName) {
+    e.preventDefault();
+    e.currentTarget.classList.remove('drag-over');
+    const testName = e.dataTransfer.getData('text/plain');
+    if (!testName) return;
+    const currentDims = window.getTestDimensions(testName);
+    if (!currentDims.includes(dimName)) {
+        TEST_DIMENSIONS[testName] = [...currentDims, dimName];
+        window.saveDimensions();
+        window.updateUI();
+    }
+};
+
+window.scratchRemoveDimension = function(testName, dimName) {
+    const updated = window.getTestDimensions(testName).filter(d => d !== dimName);
+    if (updated.length > 0) {
+        TEST_DIMENSIONS[testName] = updated;
+    } else {
+        delete TEST_DIMENSIONS[testName];
+    }
+    window.saveDimensions();
+    window.updateUI();
+};
+
+window.selectTestForEtalonnage = function(testName) {
+    const sel = document.getElementById('etalonnageTest');
+    if (sel) {
+        sel.value = testName;
+        window.loadEtalonnageForm();
+        window.renderScratchClassificationBoard();
+    }
+};
+
+window.renderScratchClassificationBoard = function() {
+    const paletteList = document.getElementById('scratchPaletteList');
+    const zonePsy0 = document.getElementById('scratchZonePSY0');
+    const zonePsy1 = document.getElementById('scratchZonePSY1');
+    const dimsContainer = document.getElementById('scratchDimsContainer');
+    if (!paletteList || !zonePsy0 || !zonePsy1 || !dimsContainer) return;
+
+    const allTests = [...new Set([...DB.map(e => e.test), ...CATEGORIES])].sort();
+    const totalCountEl = document.getElementById('scratchTotalCount');
+    if (totalCountEl) totalCountEl.innerText = allTests.length;
+
+    const searchInput = document.getElementById('scratchSearchInput');
+    const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    const filteredPaletteTests = query ? allTests.filter(t => t.toLowerCase().includes(query)) : allTests;
+
+    const selectedEtaTest = document.getElementById('etalonnageTest') ? document.getElementById('etalonnageTest').value : '';
+
+    // 1. Remplir la palette de blocs Scratch
+    paletteList.innerHTML = '';
+    if (filteredPaletteTests.length === 0) {
+        paletteList.innerHTML = `<div class="text-muted" style="font-size:12px; padding:8px;">Aucun test trouvé.</div>`;
+    } else {
+        filteredPaletteTests.forEach(test => {
+            const phase = TEST_TYPES[test];
+            const dimsCount = window.getTestDimensions(test).length;
+            const block = document.createElement('div');
+            block.className = 'scratch-block' + (test === selectedEtaTest ? ' selected-for-eta' : '');
+            block.draggable = true;
+            block.title = `${test} • Glissez vers PSY 0, PSY 1 ou une famille (Cliquez pour étalonner)`;
+            block.ondragstart = (e) => window.scratchDragStart(e, test);
+            block.ondragend = (e) => window.scratchDragEnd(e);
+            block.onclick = () => window.selectTestForEtalonnage(test);
+
+            let dotsHtml = '';
+            if (phase === 'PSY0' || phase === 'PSY1') {
+                dotsHtml += `<span class="block-dots"><span class="${phase === 'PSY0' ? 'dot-psy0' : 'dot-psy1'}"></span></span>`;
+            }
+            const badgeDims = dimsCount > 0 ? `<span style="background:rgba(255,255,255,0.22); padding:1px 6px; border-radius:8px; font-size:10px;">${dimsCount}</span>` : '';
+
+            block.innerHTML = `<i class="ph-bold ph-dots-six-vertical" style="opacity:0.75"></i><span>${test}</span>${dotsHtml}${badgeDims}`;
+            paletteList.appendChild(block);
+        });
+    }
+
+    // 2. Remplir les zones PSY 0 et PSY 1
+    const psy0Tests = allTests.filter(t => TEST_TYPES[t] === 'PSY0');
+    const psy1Tests = allTests.filter(t => TEST_TYPES[t] === 'PSY1');
+
+    document.getElementById('scratchCountPSY0').innerText = psy0Tests.length;
+    document.getElementById('scratchCountPSY1').innerText = psy1Tests.length;
+
+    zonePsy0.innerHTML = psy0Tests.length === 0
+        ? '<span class="text-muted" style="font-size:12px;">Déposez des tests PSY 0 ici...</span>'
+        : '';
+    psy0Tests.forEach(t => {
+        const chip = document.createElement('div');
+        chip.className = 'scratch-assigned-chip chip-psy0';
+        chip.title = 'Cliquer sur la croix pour retirer de PSY 0';
+        chip.innerHTML = `<span onclick="window.selectTestForEtalonnage('${t.replace(/'/g, "\\'")}')">${t}</span><i class="ph-bold ph-x remove-x" onclick="window.scratchRemovePhase('${t.replace(/'/g, "\\'")}')"></i>`;
+        zonePsy0.appendChild(chip);
+    });
+
+    zonePsy1.innerHTML = psy1Tests.length === 0
+        ? '<span class="text-muted" style="font-size:12px;">Déposez des tests PSY 1 ici...</span>'
+        : '';
+    psy1Tests.forEach(t => {
+        const chip = document.createElement('div');
+        chip.className = 'scratch-assigned-chip chip-psy1';
+        chip.title = 'Cliquer sur la croix pour retirer de PSY 1';
+        chip.innerHTML = `<span onclick="window.selectTestForEtalonnage('${t.replace(/'/g, "\\'")}')">${t}</span><i class="ph-bold ph-x remove-x" onclick="window.scratchRemovePhase('${t.replace(/'/g, "\\'")}')"></i>`;
+        zonePsy1.appendChild(chip);
+    });
+
+    // 3. Remplir les zones de familles de dimensions (Multi-appartenance)
+    dimsContainer.innerHTML = '';
+    if (DIMENSIONS.length === 0) {
+        dimsContainer.innerHTML = '<div class="text-muted" style="font-size:13px;">Ajoutez des familles de dimensions ci-dessus pour pouvoir y glisser des tests.</div>';
+    } else {
+        DIMENSIONS.forEach(dim => {
+            const dimTests = allTests.filter(t => window.getTestDimensions(t).includes(dim));
+            const zone = document.createElement('div');
+            zone.className = 'scratch-zone zone-dim';
+            zone.ondragover = (e) => window.scratchDragOver(e, zone);
+            zone.ondragleave = () => window.scratchDragLeave(zone);
+            zone.ondrop = (e) => window.scratchDropDimension(e, dim);
+
+            const header = document.createElement('div');
+            header.className = 'scratch-zone-header';
+            header.innerHTML = `
+                <span class="scratch-zone-title"><i class="ph-fill ph-tag" style="color:#0ea5e9"></i> ${dim}</span>
+                <span class="scratch-zone-count">${dimTests.length}</span>
+            `;
+
+            const body = document.createElement('div');
+            body.className = 'scratch-zone-body';
+
+            if (dimTests.length === 0) {
+                body.innerHTML = '<span class="text-muted" style="font-size:12px;">Glissez un test ici...</span>';
+            } else {
+                dimTests.forEach(t => {
+                    const chip = document.createElement('div');
+                    chip.className = 'scratch-assigned-chip chip-dim';
+                    chip.innerHTML = `<span onclick="window.selectTestForEtalonnage('${t.replace(/'/g, "\\'")}')">${t}</span><i class="ph-bold ph-x remove-x" title="Retirer de ${dim}" onclick="window.scratchRemoveDimension('${t.replace(/'/g, "\\'")}', '${dim.replace(/'/g, "\\'")}')"></i>`;
+                    body.appendChild(chip);
+                });
+            }
+
+            zone.appendChild(header);
+            zone.appendChild(body);
+            dimsContainer.appendChild(zone);
+        });
+    }
 };
 
 window.renderDimensionsKPI = function(activeDb) {
@@ -2179,7 +2661,6 @@ window.renderDimensionsKPI = function(activeDb) {
         'Mémorisation': 'ph-memory'
     };
 
-    // Regrouper les sessions récentes par test dans activeDb
     const dbSorted = [...activeDb].sort((a, b) => new Date(b.date) - new Date(a.date));
     const recentByTest = {};
     dbSorted.forEach(r => {
@@ -2193,7 +2674,8 @@ window.renderDimensionsKPI = function(activeDb) {
     const allPhaseTests = [...new Set([...activeDb.map(e => e.test), ...activeCats])];
 
     DIMENSIONS.forEach(dim => {
-        const testsInDim = allPhaseTests.filter(t => TEST_DIMENSIONS[t] === dim);
+        // Un test peut appartenir à plusieurs dimensions : on l'inclut dans chaque dimension associée
+        const testsInDim = allPhaseTests.filter(t => window.getTestDimensions(t).includes(dim));
         let scoreSum = 0;
         let scoreCount = 0;
         let stSum = 0;
@@ -2280,7 +2762,7 @@ document.getElementById('jsonFile').addEventListener('change', function(e) {
             if (config.etalonnage) { ETALONNAGE = config.etalonnage; localStorage.setItem(ETA_KEY, JSON.stringify(ETALONNAGE)); }
             if (config.testTypes) { TEST_TYPES = config.testTypes; localStorage.setItem(TEST_TYPES_KEY, JSON.stringify(TEST_TYPES)); }
             if (config.dimensions && Array.isArray(config.dimensions)) { DIMENSIONS = config.dimensions; localStorage.setItem(DIMENSIONS_KEY, JSON.stringify(DIMENSIONS)); }
-            if (config.testDimensions) { TEST_DIMENSIONS = config.testDimensions; localStorage.setItem(TEST_DIMENSIONS_KEY, JSON.stringify(TEST_DIMENSIONS)); }
+            if (config.testDimensions) { TEST_DIMENSIONS = window.normalizeTestDimensionsMap(config.testDimensions); localStorage.setItem(TEST_DIMENSIONS_KEY, JSON.stringify(TEST_DIMENSIONS)); }
             if (config.astuces) { ASTUCES = config.astuces; localStorage.setItem(ASTUCES_KEY, JSON.stringify(ASTUCES)); }
             if (config.categories) { CATEGORIES = config.categories; localStorage.setItem(CATEGORIES_KEY, JSON.stringify(CATEGORIES)); }
             if (config.psyDates) { PSY_DATES = config.psyDates; localStorage.setItem(PSY_DATES_KEY, JSON.stringify(PSY_DATES)); document.getElementById('datePsy0').value = PSY_DATES.psy0 || ''; document.getElementById('datePsy1').value = PSY_DATES.psy1 || ''; }
@@ -2535,28 +3017,35 @@ window.updateEtalonnageSelect = function() {
   uniq.forEach(t => { const o = document.createElement('option'); o.value = t; o.innerText = t; sel.appendChild(o); });
   if (old && uniq.includes(old)) { sel.value = old; } else if (uniq.length > 0) { sel.value = uniq[0]; }
 
-  // Mettre à jour le sélecteur de dimension dans les réglages
-  const dimSel = document.getElementById('etalonnageDimension');
-  if (dimSel) {
-      dimSel.innerHTML = '<option value="">-- Non classé --</option>';
-      DIMENSIONS.forEach(d => {
-          const opt = document.createElement('option');
-          opt.value = d;
-          opt.innerText = d;
-          dimSel.appendChild(opt);
-      });
-  }
-
   window.loadEtalonnageForm();
 };
 
 window.loadEtalonnageForm = function() {
-  const t = document.getElementById('etalonnageTest').value; const grid = document.getElementById('etalonnageGrid'); grid.innerHTML = ''; if(!t) return;
+  const t = document.getElementById('etalonnageTest').value;
+  const grid = document.getElementById('etalonnageGrid');
+  const dimBoxesContainer = document.getElementById('etalonnageDimensionsCheckboxes');
+  grid.innerHTML = '';
+  if (dimBoxesContainer) dimBoxesContainer.innerHTML = '';
+  if(!t) return;
   
   document.getElementById('etalonnageType').value = TEST_TYPES[t] || 'ALL';
-  const dimSel = document.getElementById('etalonnageDimension');
-  if (dimSel) {
-      dimSel.value = (TEST_DIMENSIONS[t] && DIMENSIONS.includes(TEST_DIMENSIONS[t])) ? TEST_DIMENSIONS[t] : '';
+  const assignedDims = window.getTestDimensions(t);
+
+  if (dimBoxesContainer) {
+      if (DIMENSIONS.length === 0) {
+          dimBoxesContainer.innerHTML = '<span class="text-muted" style="font-size:12px;">Aucune dimension disponible.</span>';
+      } else {
+          DIMENSIONS.forEach(dim => {
+              const isChecked = assignedDims.includes(dim);
+              const pill = document.createElement('label');
+              pill.className = 'dim-checkbox-pill' + (isChecked ? ' checked' : '');
+              pill.innerHTML = `
+                  <input type="checkbox" value="${dim}" ${isChecked ? 'checked' : ''} style="width:auto; margin:0; accent-color: var(--info);" onchange="this.parentElement.classList.toggle('checked', this.checked)">
+                  <span>${dim}</span>
+              `;
+              dimBoxesContainer.appendChild(pill);
+          });
+      }
   }
 
   const data = ETALONNAGE[t] || {};
@@ -2567,12 +3056,17 @@ window.saveEtalonnage = function() {
   const t = document.getElementById('etalonnageTest').value; if(!t) return window.customAlert("Sélectionnez un test d'abord.");
   const data = {}; for(let i=1; i<=9; i++) { const val = parseFloat(document.getElementById(`eta_c${i}`).value); if(!isNaN(val)) data[i] = val; }
   
-  TEST_TYPES[t] = document.getElementById('etalonnageType').value;
+  const phaseVal = document.getElementById('etalonnageType').value;
+  if (phaseVal === 'ALL') {
+      delete TEST_TYPES[t];
+  } else {
+      TEST_TYPES[t] = phaseVal;
+  }
   localStorage.setItem(TEST_TYPES_KEY, JSON.stringify(TEST_TYPES));
 
-  const selectedDim = document.getElementById('etalonnageDimension').value;
-  if (selectedDim) {
-      TEST_DIMENSIONS[t] = selectedDim;
+  const checkedDims = [...document.querySelectorAll('#etalonnageDimensionsCheckboxes input[type="checkbox"]:checked')].map(cb => cb.value);
+  if (checkedDims.length > 0) {
+      TEST_DIMENSIONS[t] = checkedDims;
   } else {
       delete TEST_DIMENSIONS[t];
   }
@@ -3049,7 +3543,8 @@ window.updateUI = function() {
   allUniq.forEach(t => { const o=document.createElement('option'); o.value=t; o.innerText=t; sel.appendChild(o); });
   if(oldVal && allUniq.includes(oldVal)) sel.value = oldVal;
   
-  window.updateEtalonnageSelect(); 
+  window.updateEtalonnageSelect();
+  window.renderScratchClassificationBoard();
   window.updateGlobalCharts(); 
   window.updateDetailCharts(); 
   window.updateCoachAI(activeDb);
@@ -3080,10 +3575,10 @@ window.renderTable = function(dataArray) {
     else if (cat === 'PSY1') catBadge = '<span class="badge badge-psy" style="background:rgba(236,72,153,0.15); color:#ec4899">PSY 1</span>';
     else catBadge = '<span class="badge badge-gray" style="font-size:10px">Non défini</span>';
 
-    const dim = TEST_DIMENSIONS[r.test];
-    const dimBadge = dim ? `<span class="badge badge-dim" style="margin-left:4px;">${dim}</span>` : '';
+    const dims = window.getTestDimensions(r.test);
+    const dimsBadges = dims.map(dim => `<span class="badge badge-dim" style="margin-left:4px;">${dim}</span>`).join('');
 
-    tr.innerHTML = `<td style="color:var(--text-muted); font-family:monospace">${dayjs(r.date).format('DD/MM/YY')}</td><td style="font-weight:600">${r.test}</td><td>${catBadge}${dimBadge}</td><td>${r.score}%</td><td style="text-align:center">${trend}</td><td>${r.stanine ? `<span class="badge badge-green">St ${r.stanine}</span>` : '<span class="badge badge-gray">-</span>'}</td><td><button class="btn btn-ghost" style="padding:4px; height:auto" onclick="window.deleteEntry('${r.id}')"><i class="ph ph-trash"></i></button></td>`;
+    tr.innerHTML = `<td style="color:var(--text-muted); font-family:monospace">${dayjs(r.date).format('DD/MM/YY')}</td><td style="font-weight:600">${r.test}</td><td>${catBadge}${dimsBadges}</td><td>${r.score}%</td><td style="text-align:center">${trend}</td><td>${r.stanine ? `<span class="badge badge-green">St ${r.stanine}</span>` : '<span class="badge badge-gray">-</span>'}</td><td><button class="btn btn-ghost" style="padding:4px; height:auto" onclick="window.deleteEntry('${r.id}')"><i class="ph ph-trash"></i></button></td>`;
     tbody.appendChild(tr);
   });
 };
@@ -3092,7 +3587,7 @@ window.filterTable = function() {
     const term = document.getElementById('tableSearch').value.toLowerCase(); 
     const filtered = window.getDateFilteredDB().filter(item => 
         item.test.toLowerCase().includes(term) || 
-        (TEST_DIMENSIONS[item.test] && TEST_DIMENSIONS[item.test].toLowerCase().includes(term))
+        window.getTestDimensions(item.test).some(d => d.toLowerCase().includes(term))
     ); 
     window.renderTable(filtered); 
 };
