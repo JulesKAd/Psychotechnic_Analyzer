@@ -1734,6 +1734,12 @@
     // =========================================================================
     // STATE ACCESSORS & NORMALIZATION
     // =========================================================================
+    window.escapeHtmlAttr = (str) => String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
     window.normalizeTestDimensionsMap = function(raw) {
       const out = {};
       if (!raw || typeof raw !== 'object') return out;
@@ -2457,7 +2463,11 @@
       }).join('');
     };
 
-    window.scratchDragStart = (e, test) => { e.dataTransfer.setData('text/plain', test); e.currentTarget.classList.add('dragging'); };
+    window.scratchDragStart = (e, el) => {
+      const test = el.dataset.test;
+      e.dataTransfer.setData('text/plain', test);
+      el.classList.add('dragging');
+    };
     window.scratchDragEnd = (e) => e.currentTarget.classList.remove('dragging');
     window.scratchDragOver = (e, el) => { e.preventDefault(); el.classList.add('drop-zone-active'); };
     window.scratchDragLeave = (el) => el.classList.remove('drop-zone-active');
@@ -2468,9 +2478,10 @@
       window.updateUI();
     };
     window.scratchRemovePhase = (t) => { delete TEST_TYPES[t]; localStorage.setItem(TEST_TYPES_KEY, JSON.stringify(TEST_TYPES)); window.updateUI(); };
-    window.scratchDropDimension = (e, dim) => {
+    window.scratchDropDimension = (e, el) => {
       e.preventDefault(); e.currentTarget.classList.remove('drop-zone-active');
-      const t = e.dataTransfer.getData('text/plain'); if (!t) return;
+      const dim = el.dataset.dim;
+      const t = e.dataTransfer.getData('text/plain'); if (!t || !dim) return;
       const cur = window.getTestDimensions(t);
       if (!cur.includes(dim)) { TEST_DIMENSIONS[t] = [...cur, dim]; window.saveDimensions(); window.updateUI(); }
     };
@@ -2493,10 +2504,10 @@
       const shown = q ? allTests.filter(t => t.toLowerCase().includes(q)) : allTests;
 
       palette.innerHTML = shown.length ? shown.map(t => {
-        const safe = t.replace(/'/g, "\\'");
+        const safeAttr = window.escapeHtmlAttr(t);
         const dCnt = window.getTestDimensions(t).length;
         return `
-          <div draggable="true" ondragstart="scratchDragStart(event, '${safe}')" ondragend="scratchDragEnd(event)" onclick="SELECTED_TEST='${safe}'; switchTestsSubTab('hub'); switchDetailInnerTab('eta');" class="scratch-block px-3 py-1.5 rounded-xl text-xs font-bold cursor-grab select-none inline-flex items-center gap-1.5">
+          <div draggable="true" data-test="${safeAttr}" ondragstart="scratchDragStart(event, this)" ondragend="scratchDragEnd(event)" onclick="SELECTED_TEST=this.dataset.test; switchTestsSubTab('hub'); switchDetailInnerTab('eta');" class="scratch-block px-3 py-1.5 rounded-xl text-xs font-bold cursor-grab select-none inline-flex items-center gap-1.5">
             <i class="ph-bold ph-dots-six-vertical opacity-70"></i>
             <span>${t}</span>
             ${dCnt ? `<span class="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px]">${dCnt}</span>` : ''}
@@ -2508,8 +2519,8 @@
         const list = allTests.filter(t => TEST_TYPES[t] === phase);
         document.getElementById('scratchCount' + phase).innerText = list.length;
         zone.innerHTML = list.length ? list.map(t => {
-          const safe = t.replace(/'/g, "\\'");
-          return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg ${bgCls} text-white text-xs font-bold"><span>${t}</span><i onclick="scratchRemovePhase('${safe}')" class="ph-bold ph-x cursor-pointer opacity-80 hover:opacity-100"></i></span>`;
+          const safeAttr = window.escapeHtmlAttr(t);
+          return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg ${bgCls} text-white text-xs font-bold"><span>${t}</span><i data-test="${safeAttr}" onclick="scratchRemovePhase(this.dataset.test)" class="ph-bold ph-x cursor-pointer opacity-80 hover:opacity-100"></i></span>`;
         }).join('') : '<span class="text-xs text-slate-400">Déposez ici...</span>';
       };
       renderPhaseChips(z0, 'PSY0', 'bg-purple-600');
@@ -2517,15 +2528,15 @@
 
       dimsBox.innerHTML = DIMENSIONS.map(dim => {
         const list = allTests.filter(t => window.getTestDimensions(t).includes(dim));
-        const safeDim = dim.replace(/'/g, "\\'");
+        const safeDimAttr = window.escapeHtmlAttr(dim);
         return `
-          <div ondragover="scratchDragOver(event, this)" ondragleave="scratchDragLeave(this)" ondrop="scratchDropDimension(event, '${safeDim}')" class="bg-white dark:bg-cockpit-card rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 border-t-4 border-t-sky-500 p-4 min-h-[110px] transition">
+          <div data-dim="${safeDimAttr}" ondragover="scratchDragOver(event, this)" ondragleave="scratchDragLeave(this)" ondrop="scratchDropDimension(event, this)" class="bg-white dark:bg-cockpit-card rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 border-t-4 border-t-sky-500 p-4 min-h-[110px] transition">
             <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-100 dark:border-slate-800">
               <span class="text-xs font-extrabold flex items-center gap-1.5"><i class="ph-fill ph-tag text-sky-500"></i> ${dim}</span>
               <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-500">${list.length}</span>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              ${list.length ? list.map(t => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold"><span>${t}</span><i onclick="scratchRemoveDimension('${t.replace(/'/g, "\\'")}', '${safeDim}')" class="ph-bold ph-x cursor-pointer opacity-80 hover:opacity-100"></i></span>`).join('') : '<span class="text-xs text-slate-400">Glissez un test ici...</span>'}
+              ${list.length ? list.map(t => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold"><span>${t}</span><i data-test="${window.escapeHtmlAttr(t)}" data-dim="${safeDimAttr}" onclick="scratchRemoveDimension(this.dataset.test, this.dataset.dim)" class="ph-bold ph-x cursor-pointer opacity-80 hover:opacity-100"></i></span>`).join('') : '<span class="text-xs text-slate-400">Glissez un test ici...</span>'}
             </div>
           </div>
         `;
@@ -2974,10 +2985,11 @@
         const dBadges = window.getTestDimensions(r.test).map(d => `<span class="px-2 py-0.5 rounded bg-sky-500/10 text-sky-500 font-bold text-[10px]">${d}</span>`).join('');
         let st = window.getClassForScore(r.score, ETALONNAGE[r.test] || {});
         if (!st && r.stanine) st = r.stanine;
+        const safeTestAttr = window.escapeHtmlAttr(r.test);
         return `
           <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
             <td class="px-4 py-3 font-mono text-slate-500">${dayjs(r.date).format('DD/MM/YY')}</td>
-            <td class="px-4 py-3 font-bold cursor-pointer hover:text-brand-500" onclick="SELECTED_TEST='${r.test.replace(/'/g, "\\'")}'; switchTab('tests'); switchTestsSubTab('hub');">${r.test}</td>
+            <td class="px-4 py-3 font-bold cursor-pointer hover:text-brand-500" data-test="${safeTestAttr}" onclick="SELECTED_TEST=this.dataset.test; switchTab('tests'); switchTestsSubTab('hub');">${r.test}</td>
             <td class="px-4 py-3 flex flex-wrap gap-1">${pBadge}${dBadges || (!pBadge ? '<span class="text-slate-400">—</span>' : '')}</td>
             <td class="px-4 py-3 font-mono font-bold">${r.score}%</td>
             <td class="px-4 py-3 text-center">${trend}</td>
